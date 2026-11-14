@@ -76,7 +76,7 @@ jobs:
       - name: Upload Debug Artifact
         if: ${{ contains(github.ref_name, 'feature') }}
         # At the moment self-hosted Gitea runners do not support the v4 protocol
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: sugarCounter-${{ env.SHORT_SHA }}-debug
           path: app/build/outputs/
@@ -125,7 +125,7 @@ jobs:
 
       - name: Upload Release Artifact
         if: ${{ contains(github.ref_name, 'release') }}
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: sugarCounter-${{ env.SHORT_SHA }}-release
           path: app/build/outputs/
