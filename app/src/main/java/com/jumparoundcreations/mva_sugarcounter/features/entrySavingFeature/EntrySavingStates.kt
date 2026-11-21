@@ -24,6 +24,7 @@ data class EntrySavingStates(
     val savingProcessMissingSugarData: Boolean = false,
     val savingProcessDailyGramThreshold: CheckThresholdResult =
         CheckThresholdResult.WithinDailyThresholdBoundaries,
+    val dataSourceBottomSheetShown: Boolean = false,
 ) {
     val entrySavingButtonDisabled: Boolean
         get() = categoryInField.length > NumberConstants.CATEGORY_MAX_INPUT_CHARACTERS

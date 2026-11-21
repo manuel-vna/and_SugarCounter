@@ -159,4 +159,7 @@
     <string name="weekday_fri">Vi</string>
     <string name="weekday_sat">Sá</string>
     <string name="weekday_sun">Do</string>
+    <string name="accessibility_data_source_info">Información sobre la fuente de datos</string>
+    <string name="data_source_info_title">Información sobre la fuente de datos</string>
+    <string name="data_source_info_description">Hay dos opciones generales de las que proceden los datos sobre el azúcar de esta aplicación.\n\nO bien has introducido tú mismo esos datos al añadir una nueva entrada de azúcar, o bien has utilizado la función «Escanear código de barras», situada en la parte superior de esta pantalla, que recupera automáticamente los datos sobre el azúcar del producto que has escaneado y, además, has guardado estos datos sin editarlos.\n\nLos datos sobre el azúcar del proceso de escaneo de códigos de barras se obtienen de Open Food Facts. Se trata de un proyecto colaborativo que recopila información y datos sobre productos alimenticios de todo el mundo a través de sus colaboradores. Si quieres saber más sobre Open Food Facts, puedes visitar su página web: https://world.openfoodfacts.org/</string>
 </resources>
