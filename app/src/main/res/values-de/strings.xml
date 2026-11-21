@@ -159,4 +159,7 @@
     <string name="weekday_fri">Fr</string>
     <string name="weekday_sat">Sa</string>
     <string name="weekday_sun">So</string>
+    <string name="accessibility_data_source_info">Informationen zur Datenquelle</string>
+    <string name="data_source_info_title">Informationen zur Datenquelle</string>
+    <string name="data_source_info_description">Es gibt zwei Möglichkeiten, wie die Zuckerangaben in dieser App entstanden sind.\n\nEntweder haben Sie diese Angaben selbst eingegeben, als Sie einen neuen Zuckereintrag hinzugefügt haben. Oder Sie haben die Funktion „Barcode scannen“ oben auf diesem Bildschirm verwendet, die automatisch die Zuckerangaben zu dem von Ihnen gescannten Produkt abruft, und Sie haben diese Angaben anschließend ohne Bearbeitung gespeichert.\n\nDie Zuckerangaben aus dem Barcode-Scan stammen von Open Food Facts. Dabei handelt es sich um ein gemeinschaftliches Projekt, das Informationen und Daten zu Lebensmitteln aus aller Welt von seinen Mitwirkenden sammelt. Wenn Sie mehr über Open Food Facts erfahren möchten, können Sie die Website besuchen: https://world.openfoodfacts.org/</string>
 </resources>

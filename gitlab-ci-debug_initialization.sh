@@ -11,11 +11,11 @@ export KEY_ALIAS=$(security find-generic-password \
   -w)
 export KEY_PASSWORD=$(security find-generic-password \
   -a "$USER" \
-  -s "SUGAR_COUNTER_KEY" \
+  -s "SUGAR_COUNTER_KEY_PASSWORD" \
   -w)
 export KEYSTORE_PASSWORD=$(security find-generic-password \
   -a "$USER" \
-  -s "RELEASE_PLAY_CONSOLE_MVA_KEYSTORE" \
+  -s "SUGAR_COUNTER_KEYSTORE_PASSWORD" \
   -w)
 
 # The secure files stored in 'Settings->CI/CD->Secure Files' are retrieved from a local directory

@@ -118,6 +118,9 @@ class EntrySavingViewModel(
                 actionHandleUserThresholdBreachReaction(
                     action.userThresholdBreachReaction,
                 )
+
+            is EntrySavingIntents.ShowDataSourceBottomSheet ->
+                actionChangeDataSourceBottomSheetVisibility(action.isShown)
         }
     }
 
@@ -483,6 +486,14 @@ class EntrySavingViewModel(
                     )
                 }
             }
+        }
+    }
+
+    private fun actionChangeDataSourceBottomSheetVisibility(isShown: Boolean) {
+        _entrySavingStates.update { current ->
+            current.copy(
+                dataSourceBottomSheetShown = isShown,
+            )
         }
     }
 }

@@ -66,4 +66,8 @@ sealed interface EntrySavingIntents {
     data class UserThresholdReaction(
         val userThresholdBreachReaction: UserThresholdBreachReaction,
     ) : EntrySavingIntents
+
+    data class ShowDataSourceBottomSheet(
+        val isShown: Boolean,
+    ) : EntrySavingIntents
 }
