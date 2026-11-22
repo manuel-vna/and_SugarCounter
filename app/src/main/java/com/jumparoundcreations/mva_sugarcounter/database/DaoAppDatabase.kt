@@ -8,6 +8,7 @@ import androidx.room.Update
 import com.jumparoundcreations.mva_sugarcounter.data.SugarEntry
 import com.jumparoundcreations.mva_sugarcounter.data.categoryData.Category
 import com.jumparoundcreations.mva_sugarcounter.data.historyData.DateGramSummary
+import com.jumparoundcreations.mva_sugarcounter.data.productData.Product
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -111,6 +112,45 @@ interface DaoAppDatabase {
     GROUP BY date
 """)
     fun getGramSummariesByDate(sinceTimestamp: Long): Flow<List<DateGramSummary>>
+
+    // Products
+
+    @Insert
+    suspend fun insertProduct(vararg product: Product)
+
+    @Update
+    suspend fun updateProduct(vararg product: Product)
+
+    @Query("UPDATE product_table SET productName = :newProduct WHERE productName = :oldProduct ")
+    suspend fun updateProductOnEdit(
+        oldProduct: String,
+        newProduct: String,
+    )
+
+    @Query("""SELECT * FROM product_table""")
+    fun getAllProducts(): LiveData<List<Product>>
+
+    @Query("""SELECT * FROM product_table""")
+    fun observeAllProducts(): Flow<List<Product>>
+
+    @Query("""DELETE FROM product_table WHERE id = :id""")
+    fun deleteSpecificProduct(id: Int)
+
+    @Query("""DELETE FROM product_table WHERE productName = :productName""")
+    suspend fun deleteSpecificProductByName(productName: String)
+
+    @Query("""DELETE FROM product_table WHERE deletionCheckbox = 1""") // 1 = Boolean: true
+    fun deleteCheckedProducts()
+
+    @Query("""SELECT * from product_table WHERE productName = :productName LIMIT 1""")
+    suspend fun getProductByProductName(productName: String): Product
+
+    @Query("""SELECT productName from product_table WHERE barcodeNumber = :barcodeNumber""")
+    suspend fun getProductByBarcodeNumber(barcodeNumber: String): String?
+
+    @Query("SELECT COUNT(*) FROM product_table")
+    suspend fun getProductTableRowCount(): Int
+
 
     // Categories
 

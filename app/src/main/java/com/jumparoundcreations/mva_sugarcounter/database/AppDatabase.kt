@@ -9,9 +9,10 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.jumparoundcreations.mva_sugarcounter.data.SugarEntry
 import com.jumparoundcreations.mva_sugarcounter.data.categoryData.Category
+import com.jumparoundcreations.mva_sugarcounter.data.productData.Product
 import com.jumparoundcreations.mva_sugarcounter.util.CustomTypeConverter
 
-@Database(entities = [SugarEntry::class, Category::class], version = 12)
+@Database(entities = [SugarEntry::class, Category::class, Product::class], version = 13)
 @TypeConverters(CustomTypeConverter::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun appDao(): DaoAppDatabase
@@ -135,6 +136,52 @@ abstract class AppDatabase : RoomDatabase() {
                 }
             }
 
+        val migration_12_13 =
+            object : Migration(12, 13) {
+                override fun migrate(db: SupportSQLiteDatabase) {
+                    // Create the new "product_table"
+                    db.execSQL(
+                        """
+                        CREATE TABLE IF NOT EXISTS `product_table` (
+                            `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                            `productName` TEXT NOT NULL,
+                            `brand` TEXT NOT NULL,
+                            `barcodeNumber` TEXT NOT NULL,
+                            `countriesAvailableIn` TEXT NOT NULL,
+                            `deletionCheckbox` INTEGER NOT NULL
+                        )
+                        """.trimIndent(),
+                    )
+
+                    // Create unique index on productName
+                    db.execSQL(
+                        "CREATE UNIQUE INDEX IF NOT EXISTS `index_product_table_productName` ON `product_table` (`productName`)",
+                    )
+
+                    // Copy all fields from category_table to product_table
+                    db.execSQL(
+                        """
+                        INSERT INTO `product_table` (
+                            `id`,
+                            `productName`,
+                            `brand`,
+                            `barcodeNumber`,
+                            `countriesAvailableIn`,
+                            `deletionCheckbox`
+                        )
+                        SELECT
+                            `id`,
+                            `category` AS `productName`,
+                            '' AS `brand`,
+                            `barcodeNumber`,
+                            '' AS `countriesAvailableIn`,
+                            `deletionCheckbox`
+                        FROM `category_table`
+                        """.trimIndent(),
+                    )
+                }
+            }
+
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
@@ -149,7 +196,7 @@ abstract class AppDatabase : RoomDatabase() {
                                 application.applicationContext,
                                 AppDatabase::class.java,
                                 "app_database",
-                            ).addMigrations(migration_8_9, migration_10_11, migration_11_12)
+                            ).addMigrations(migration_8_9, migration_10_11, migration_11_12, migration_12_13)
                             .fallbackToDestructiveMigration(false)
                             .build()
 

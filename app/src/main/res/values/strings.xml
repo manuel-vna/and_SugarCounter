@@ -12,6 +12,7 @@
     <string name="counterTitle">Counter</string>
     <string name="historyTitle">History</string>
     <string name="categoryPlural">Categories</string>
+    <string name="productPlural">Products</string>
     <string name="settingsTitle">Settings</string>
     <string name="categoryMaxInput">Category text too long. Please shorten.</string>
     <string name="categoryInputOnlyDescription">Only a food category without a corresponding sugar entry was added, as no complete information was entered for this.</string>
@@ -83,6 +84,12 @@
     <string name="category_bottom_sheet_no_entry_yet">There is no entry for this category yet</string>
     <string name="category_bottom_sheet_date">Last usage</string>
     <string name="category_bottom_sheet_sugar_value">Sugar value</string>
+    <string name="product_bottom_sheet_barcode">Barcode (EAN)</string>
+    <string name="product_bottom_sheet_per_piece_gram"> %1$s g sugar per piece</string>
+    <string name="product_bottom_sheet_per_hundred_gram"> %1$s g sugar per 100 gram</string>
+    <string name="product_bottom_sheet_no_entry_yet">There is no entry for this category yet</string>
+    <string name="product_bottom_sheet_date">Last usage</string>
+    <string name="product_bottom_sheet_sugar_value">Sugar value</string>
     <string name="export__pre_bottom_sheet_description">The sugar entries can be saved in text files in CSV format. Two separate files are saved in the Downloads folder of your device.</string>
     <string name="export_bottom_sheet_success">Your data was successfully saved to the Downloads folder.</string>
     <string name="export_bottom_sheet_button">Go to the files</string>
@@ -145,6 +152,7 @@
     <string name="accessibility_search">Search</string>
     <string name="accessibility_categories_srolling">Scroll to a specific letter</string>
     <string name="accessibility_delete_categories">Delete selected categories</string>
+    <string name="accessibility_delete_products">Delete selected products</string>
     <string name="accessibility_number_of_entries">Number of entries</string>
     <string name="accessibility_card_status">Card status</string>
     <string name="snackbar_threshold_change_success">New threshold successfully changed to %1$s</string>

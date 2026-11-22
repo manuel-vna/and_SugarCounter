@@ -12,11 +12,11 @@ class GetEntryFromApiUseCase(
             foodApiService.getProductByBarcode(barcode)
                 .onSuccess { productResponse ->
 
-                    val category = productResponse.product?.productName
-                    val servingQuantity = productResponse.product?.servingQuantity
-                    val sugarsServing = productResponse.product?.nutriments?.sugarsServing
-                    val sugars100g = productResponse.product?.nutriments?.sugars100g
-                    println("Product Response: $productResponse")
+                    val category = productResponse.productOFF?.productName
+                    val servingQuantity = productResponse.productOFF?.servingQuantity
+                    val sugarsServing = productResponse.productOFF?.nutriments?.sugarsServing
+                    val sugars100g = productResponse.productOFF?.nutriments?.sugars100g
+                    println("ProductOFF Response: $productResponse")
 
                     if (category.isNullOrEmpty()) {
                         return GetEntryByApiResult.ProductNotFound
@@ -42,7 +42,7 @@ class GetEntryFromApiUseCase(
 
                 }
                 .onFailure { error ->
-                    println("Failed to fetch product: ${error.message}")
+                    println("Failed to fetch productOFF: ${error.message}")
                     return GetEntryByApiResult.ProductNotFound
                 }
         return GetEntryByApiResult.ProductNotFound
