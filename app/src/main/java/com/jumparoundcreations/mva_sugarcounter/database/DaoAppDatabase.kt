@@ -143,7 +143,7 @@ interface DaoAppDatabase {
     fun deleteCheckedProducts()
 
     @Query("""SELECT * from product_table WHERE productName = :productName LIMIT 1""")
-    suspend fun getProductByProductName(productName: String): Product
+    suspend fun getProductByProductName(productName: String): Product?
 
     @Query("""SELECT productName from product_table WHERE barcodeNumber = :barcodeNumber""")
     suspend fun getProductByBarcodeNumber(barcodeNumber: String): String?

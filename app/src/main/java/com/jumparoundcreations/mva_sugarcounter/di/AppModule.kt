@@ -8,6 +8,8 @@ import com.google.mlkit.vision.codescanner.GmsBarcodeScanner
 import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import com.jumparoundcreations.mva_sugarcounter.R
+import com.jumparoundcreations.mva_sugarcounter.api.useCases.GetDataFromApiUseCase
+import com.jumparoundcreations.mva_sugarcounter.api.useCases.GetEntryFromApiUseCase
 import com.jumparoundcreations.mva_sugarcounter.database.AppDatabase
 import com.jumparoundcreations.mva_sugarcounter.features.entryCalendarFeature.EntryCalendarViewModel
 import com.jumparoundcreations.mva_sugarcounter.features.entryCalendarFeature.GetGramSummaryPerDateUseCase
@@ -23,10 +25,11 @@ import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useC
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckUserInputUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.DisplayAllCategoriesUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.GetEntryByCategoryUseCase
-import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.GetEntryFromApiUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveCategoryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveEntryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.ScanBarcodeUseCase
+import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.ProductSavingViewModel
+import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.SaveProductInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.settingsFeature.SettingsVM
 import com.jumparoundcreations.mva_sugarcounter.features.settingsFeature.useCases.ExportEntriesUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.useCases.GetEntryGroupPerDayUseCase
@@ -79,6 +82,7 @@ val appModule =
         }
         viewModel { CategoryVM() }
         viewModel { HistoryVM(get()) }
+        viewModel { ProductSavingViewModel(get(), get()) }
         single { provideSharedPrefsMain(androidApplication()) }
         single(named("barcodeScanner")) { provideBarcodeScanner(androidApplication()) }
         single(named("termsAndConditions")) { provideHtmlContent(get(), R.raw.terms_and_conditions) }
@@ -87,8 +91,10 @@ val appModule =
         single { ScanBarcodeUseCase() }
         single { GetEntryByCategoryUseCase(get()) }
         single { GetEntryFromApiUseCase(get()) }
+        single { GetDataFromApiUseCase(get()) }
         single { SaveEntryInDatabaseUseCase(get()) }
         single { SaveCategoryInDatabaseUseCase(get()) }
+        single { SaveProductInDatabaseUseCase(get()) }
         single { CheckUserInputUseCase() }
         single { CheckForDefaultSavingValuesUseCase() }
         single { DisplayAllCategoriesUseCase(get()) }

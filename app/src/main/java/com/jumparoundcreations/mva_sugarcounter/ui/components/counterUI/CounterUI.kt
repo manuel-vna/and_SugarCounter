@@ -40,6 +40,7 @@ import com.jumparoundcreations.mva_sugarcounter.features.entryListDisplayingFeat
 import com.jumparoundcreations.mva_sugarcounter.features.entryListDisplayingFeature.EntryListDisplayingViewModel
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.EntrySavingIntents
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.EntrySavingViewModel
+import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.ProductSavingViewModel
 import com.jumparoundcreations.mva_sugarcounter.ui.components.entryListUI.EntryListBottomSheet
 import com.jumparoundcreations.mva_sugarcounter.ui.components.entryListUI.entryListItems
 import com.jumparoundcreations.mva_sugarcounter.util.HelperMethods
@@ -52,6 +53,7 @@ fun Counter(
     snackbarHostState: SnackbarHostState,
     entrySavingViewModel: EntrySavingViewModel = koinViewModel(),
     entryListDisplayingViewModel: EntryListDisplayingViewModel,
+    productSavingViewModel: ProductSavingViewModel = koinViewModel(),
     sharedPrefsMain: SharedPreferences = koinInject(),
 ) {
     // States
@@ -143,6 +145,10 @@ fun Counter(
                             .width(160.dp),
                     onClick = {
                         entrySavingViewModel.onAction(EntrySavingIntents.SaveSugarEntry)
+                        productSavingViewModel.actionSaveProduct(
+                            productName = entrySavingStates.categoryInField,
+                            barcode = entrySavingStates.barcodeNumber
+                        )
                         // clearing fields by an empty value / setting fields back to default
                         entrySavingViewModel.onAction(EntrySavingIntents.ClearInputFields)
                         keyboardController?.hide()

@@ -1,4 +1,6 @@
-package com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data
+package com.jumparoundcreations.mva_sugarcounter.api.data
+
+import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.GramCountMode
 
 sealed class GetEntryByApiResult {
 

@@ -13,6 +13,7 @@ class AppModuleTest : KoinTest {
         appModule.verify(
             extraTypes = listOf(
                 com.jumparoundcreations.mva_sugarcounter.api.FoodApiService::class,
+                com.jumparoundcreations.mva_sugarcounter.api.FoodApiRepository::class,
                 android.app.Application::class,
                 android.content.Context::class,
                 android.content.SharedPreferences::class,

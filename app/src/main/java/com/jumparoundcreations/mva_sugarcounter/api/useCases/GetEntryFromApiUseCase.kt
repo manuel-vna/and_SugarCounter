@@ -1,7 +1,7 @@
-package com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases
+package com.jumparoundcreations.mva_sugarcounter.api.useCases
 
 import com.jumparoundcreations.mva_sugarcounter.api.FoodApiService
-import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.GetEntryByApiResult
+import com.jumparoundcreations.mva_sugarcounter.api.data.GetEntryByApiResult
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.GramCountMode
 
 class GetEntryFromApiUseCase(

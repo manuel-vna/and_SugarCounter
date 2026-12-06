@@ -31,4 +31,5 @@ val networkModule = module {
         }
     }
     single<FoodApiService> { FoodApiServiceImpl(get()) }
+    single { FoodApiRepository(get()) }
 }

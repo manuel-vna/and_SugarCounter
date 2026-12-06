@@ -3,10 +3,11 @@ package com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.jumparoundcreations.mva_sugarcounter.api.data.GetEntryByApiResult
+import com.jumparoundcreations.mva_sugarcounter.api.useCases.GetEntryFromApiUseCase
 import com.jumparoundcreations.mva_sugarcounter.database.AppDatabase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.CheckThresholdResult
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.CheckUserInputResult
-import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.GetEntryByApiResult
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.GetEntryByCategoryResult
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.GramCountMode
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.ScanResult
@@ -16,7 +17,6 @@ import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useC
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckUserInputUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.DisplayAllCategoriesUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.GetEntryByCategoryUseCase
-import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.GetEntryFromApiUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveCategoryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveEntryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.ScanBarcodeUseCase
@@ -395,7 +395,7 @@ class EntrySavingViewModel(
                 viewModelScope.launch {
                     val currentState = entrySavingStates.value
                     withContext(Dispatchers.IO) {
-                        saveCategoryInDatabaseUseCase(state = currentState)
+                        //saveCategoryInDatabaseUseCase(state = currentState)
                     }
                 }
                 actionSetBarcodeState(barcodeNumber = "")
@@ -414,7 +414,7 @@ class EntrySavingViewModel(
                     // Otherwise timing issues concerning state updates might appear
                     withContext(Dispatchers.IO) {
                         saveEntryInDatabaseUseCase(currentState)
-                        saveCategoryInDatabaseUseCase(currentState)
+                        //saveCategoryInDatabaseUseCase(currentState)
                         val result = checkDailyGramThresholdUseCase(currentState)
                         if (result is CheckThresholdResult.DailyThresholdBreached) {
                             _entrySavingStates.update { current ->
