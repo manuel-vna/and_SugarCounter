@@ -179,6 +179,9 @@ abstract class AppDatabase : RoomDatabase() {
                         FROM `category_table`
                         """.trimIndent(),
                     )
+
+                    // Drop the old table now that data has been migrated
+                    db.execSQL("DROP TABLE category_table")
                 }
             }
 
