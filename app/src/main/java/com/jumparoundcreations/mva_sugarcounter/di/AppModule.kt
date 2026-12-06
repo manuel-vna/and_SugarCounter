@@ -28,12 +28,12 @@ import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useC
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveCategoryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveEntryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.ScanBarcodeUseCase
+import com.jumparoundcreations.mva_sugarcounter.features.productListDisplayingFeature.ProductVM
 import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.ProductSavingViewModel
 import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.SaveProductInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.settingsFeature.SettingsVM
 import com.jumparoundcreations.mva_sugarcounter.features.settingsFeature.useCases.ExportEntriesUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.useCases.GetEntryGroupPerDayUseCase
-import com.jumparoundcreations.mva_sugarcounter.viewModels.CategoryVM
 import com.jumparoundcreations.mva_sugarcounter.viewModels.HistoryVM
 import org.koin.android.ext.koin.androidApplication
 import org.koin.core.module.dsl.viewModel
@@ -80,9 +80,9 @@ val appModule =
                 exportEntriesUseCase = get(),
             )
         }
-        viewModel { CategoryVM() }
         viewModel { HistoryVM(get()) }
         viewModel { ProductSavingViewModel(get(), get()) }
+        viewModel { ProductVM() }
         single { provideSharedPrefsMain(androidApplication()) }
         single(named("barcodeScanner")) { provideBarcodeScanner(androidApplication()) }
         single(named("termsAndConditions")) { provideHtmlContent(get(), R.raw.terms_and_conditions) }
