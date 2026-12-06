@@ -3,7 +3,7 @@ package com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature
 import android.content.Context
 import com.jumparoundcreations.mva_sugarcounter.api.useCases.GetEntryFromApiUseCase
 import com.jumparoundcreations.mva_sugarcounter.data.SugarEntry
-import com.jumparoundcreations.mva_sugarcounter.data.categoryData.Category
+import com.jumparoundcreations.mva_sugarcounter.data.productData.Product
 import com.jumparoundcreations.mva_sugarcounter.database.AppDatabase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.CheckThresholdResult
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.CheckUserInputResult
@@ -12,9 +12,11 @@ import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckDailyGramThresholdUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckForDefaultSavingValuesUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckUserInputUseCase
+import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.DisplayAllProductsUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.GetEntryByCategoryUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveEntryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.ScanBarcodeUseCase
+import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.SaveProductInDatabaseUseCase
 import io.mockk.coEvery
 import io.mockk.coJustRun
 import io.mockk.every
@@ -46,13 +48,13 @@ class EntrySavingViewModelTest {
     private val saveEntryInDatabaseUseCase = mockk<SaveEntryInDatabaseUseCase>()
 
     private val getEntryFromApiUseCase = mockk<GetEntryFromApiUseCase>()
-    private val saveCategoryInDatabaseUseCase = mockk<SaveCategoryInDatabaseUseCase>()
+    private val saveProductInDatabaseUseCase = mockk<SaveProductInDatabaseUseCase>()
     private val checkUserInputUseCase = mockk<CheckUserInputUseCase>()
     private val checkForDefaultSavingValuesUseCase = mockk<CheckForDefaultSavingValuesUseCase>()
-    private val displayAllCategoriesUseCase = mockk<DisplayAllCategoriesUseCase>(relaxed = true)
+    private val displayAllProductsUseCase = mockk<DisplayAllProductsUseCase>(relaxed = true)
     private val checkDailyGramThresholdUseCase = mockk<CheckDailyGramThresholdUseCase>()
 
-    private val category = Category(category = "Apple", barcodeNumber = "123")
+    private val product = Product(productName = "Apple", barcodeNumber = "123")
     private val mockDatabase = mockk<AppDatabase>(relaxed = true)
     private lateinit var viewModel: EntrySavingViewModel
     private val testDispatcher = StandardTestDispatcher()
@@ -78,16 +80,16 @@ class EntrySavingViewModelTest {
                 getEntryByCategoryUseCase,
                 getEntryFromApiUseCase,
                 saveEntryInDatabaseUseCase,
-                saveCategoryInDatabaseUseCase,
+                saveProductInDatabaseUseCase,
                 checkUserInputUseCase,
                 checkForDefaultSavingValuesUseCase,
-                displayAllCategoriesUseCase,
+                displayAllProductsUseCase,
                 checkDailyGramThresholdUseCase,
             )
 
-        every { displayAllCategoriesUseCase() } returns flowOf(listOf(category))
+        every { displayAllProductsUseCase() } returns flowOf(listOf(product))
         coJustRun { saveEntryInDatabaseUseCase(any()) }
-        coJustRun { saveCategoryInDatabaseUseCase(any()) }
+        coJustRun { saveProductInDatabaseUseCase(any(), any(), any()) }
     }
 
     @After
