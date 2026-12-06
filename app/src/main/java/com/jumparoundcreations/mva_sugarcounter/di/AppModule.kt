@@ -23,9 +23,8 @@ import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.Entr
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckDailyGramThresholdUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckForDefaultSavingValuesUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckUserInputUseCase
-import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.DisplayAllCategoriesUseCase
+import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.DisplayAllProductsUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.GetEntryByCategoryUseCase
-import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveCategoryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveEntryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.ScanBarcodeUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.productListDisplayingFeature.ProductVM
@@ -49,10 +48,10 @@ val appModule =
                 scanBarcodeUseCase = get(),
                 getEntryByCategoryUseCase = get(),
                 saveEntryInDatabaseUseCase = get(),
-                saveCategoryInDatabaseUseCase = get(),
+                saveProductInDatabaseUseCase = get(),
                 checkUserInputUseCase = get(),
                 checkForDefaultSavingValuesUseCase = get(),
-                displayAllCategoriesUseCase = get(),
+                displayAllProductsUseCase = get(),
                 checkDailyGramThresholdUseCase = get(),
                 getEntryFromApiUseCase = get(),
             )
@@ -93,11 +92,10 @@ val appModule =
         single { GetEntryFromApiUseCase(get()) }
         single { GetDataFromApiUseCase(get()) }
         single { SaveEntryInDatabaseUseCase(get()) }
-        single { SaveCategoryInDatabaseUseCase(get()) }
         single { SaveProductInDatabaseUseCase(get()) }
         single { CheckUserInputUseCase() }
         single { CheckForDefaultSavingValuesUseCase() }
-        single { DisplayAllCategoriesUseCase(get()) }
+        single { DisplayAllProductsUseCase(get()) }
         single { CheckDailyGramThresholdUseCase(get()) }
         single { GetEntryGroupPerDayUseCase(get()) }
         single { DeleteEntryUseCase(get()) }

@@ -61,9 +61,9 @@ class EditDatabaseEntryUseCase(
                 endPoint = HelperMethods.getEndOfTodayAsLong(),
             )
 
-            database.appDao().updateCategoryOnEdit(
-                oldCategory = oldCategory,
-                newCategory = newCategory,
+            database.appDao().updateProductOnEdit(
+                oldProduct = oldCategory,
+                newProduct = newCategory,
             )
         }
     }

@@ -6,7 +6,6 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
 import com.jumparoundcreations.mva_sugarcounter.data.SugarEntry
-import com.jumparoundcreations.mva_sugarcounter.data.categoryData.Category
 import com.jumparoundcreations.mva_sugarcounter.data.historyData.DateGramSummary
 import com.jumparoundcreations.mva_sugarcounter.data.productData.Product
 import kotlinx.coroutines.flow.Flow
@@ -151,42 +150,4 @@ interface DaoAppDatabase {
     @Query("SELECT COUNT(*) FROM product_table")
     suspend fun getProductTableRowCount(): Int
 
-
-    // Categories
-
-    @Insert
-    suspend fun insertCategory(vararg category: Category)
-
-    @Update
-    suspend fun updateCategory(vararg category: Category)
-
-    @Query("UPDATE category_table SET category = :newCategory WHERE category = :oldCategory ")
-    suspend fun updateCategoryOnEdit(
-        oldCategory: String,
-        newCategory: String,
-    )
-
-    @Query("""SELECT * FROM category_table""")
-    fun getAllCategories(): LiveData<List<Category>>
-
-    @Query("""SELECT * FROM category_table""")
-    fun observeAllCategories(): Flow<List<Category>>
-
-    @Query("""DELETE FROM category_table WHERE id = :id""")
-    fun deleteSpecificCategory(id: Int)
-
-    @Query("""DELETE FROM category_table WHERE category = :categoryName""")
-    suspend fun deleteSpecificCategoryByName(categoryName: String)
-
-    @Query("""DELETE FROM category_table WHERE deletionCheckbox = 1""") // 1 = Boolean: true
-    fun deleteCheckedCategories()
-
-    @Query("""SELECT * from category_table WHERE category = :category LIMIT 1""")
-    suspend fun getCategoryByCategoryName(category: String): Category
-
-    @Query("""SELECT category from category_table WHERE barcodeNumber = :barcodeNumber""")
-    suspend fun getCategoryByBarcodeNumber(barcodeNumber: String): String?
-
-    @Query("SELECT COUNT(*) FROM category_table")
-    suspend fun getCategoryTableRowCount(): Int
 }

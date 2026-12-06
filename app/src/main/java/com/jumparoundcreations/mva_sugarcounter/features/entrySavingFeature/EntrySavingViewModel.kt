@@ -15,11 +15,11 @@ import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckDailyGramThresholdUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckForDefaultSavingValuesUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckUserInputUseCase
-import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.DisplayAllCategoriesUseCase
+import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.DisplayAllProductsUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.GetEntryByCategoryUseCase
-import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveCategoryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveEntryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.ScanBarcodeUseCase
+import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.SaveProductInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.ui.events.ScanUiEvents
 import com.jumparoundcreations.mva_sugarcounter.util.EntrySavingConstants
 import com.jumparoundcreations.mva_sugarcounter.util.extensions.hasInternetAccess
@@ -40,10 +40,10 @@ class EntrySavingViewModel(
     private val getEntryByCategoryUseCase: GetEntryByCategoryUseCase,
     private val getEntryFromApiUseCase: GetEntryFromApiUseCase,
     private val saveEntryInDatabaseUseCase: SaveEntryInDatabaseUseCase,
-    private val saveCategoryInDatabaseUseCase: SaveCategoryInDatabaseUseCase,
+    private val saveProductInDatabaseUseCase: SaveProductInDatabaseUseCase,
     private val checkUserInputUseCase: CheckUserInputUseCase,
     private val checkForDefaultSavingValuesUseCase: CheckForDefaultSavingValuesUseCase,
-    private val displayAllCategoriesUseCase: DisplayAllCategoriesUseCase,
+    private val displayAllProductsUseCase: DisplayAllProductsUseCase,
     private val checkDailyGramThresholdUseCase: CheckDailyGramThresholdUseCase,
 ) : ViewModel(),
     KoinComponent {
@@ -130,8 +130,8 @@ class EntrySavingViewModel(
 
     private fun observeAllCategories() {
         viewModelScope.launch {
-            displayAllCategoriesUseCase().collect { list ->
-                val stringList = list.map { it.category }
+            displayAllProductsUseCase().collect { list ->
+                val stringList = list.map { it.productName }
                 _entrySavingStates.update { old ->
                     old.copy(categoryListInDropdown = stringList)
                 }
