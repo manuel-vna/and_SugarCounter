@@ -145,7 +145,7 @@ interface DaoAppDatabase {
     suspend fun getProductByProductName(productName: String): Product?
 
     @Query("""SELECT productName from product_table WHERE barcodeNumber = :barcodeNumber""")
-    suspend fun getProductByBarcodeNumber(barcodeNumber: String): String?
+    suspend fun getProductNameByBarcodeNumber(barcodeNumber: String): String?
 
     @Query("SELECT COUNT(*) FROM product_table")
     suspend fun getProductTableRowCount(): Int

@@ -1,7 +1,7 @@
 package com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature
 
 import android.content.Context
-import com.jumparoundcreations.mva_sugarcounter.api.useCases.GetEntryFromApiUseCase
+import com.jumparoundcreations.mva_sugarcounter.api.useCases.GetDataFromApiUseCase
 import com.jumparoundcreations.mva_sugarcounter.data.SugarEntry
 import com.jumparoundcreations.mva_sugarcounter.data.productData.Product
 import com.jumparoundcreations.mva_sugarcounter.database.AppDatabase
@@ -47,7 +47,7 @@ class EntrySavingViewModelTest {
     private val getEntryByCategoryUseCase = mockk<GetEntryByCategoryUseCase>()
     private val saveEntryInDatabaseUseCase = mockk<SaveEntryInDatabaseUseCase>()
 
-    private val getEntryFromApiUseCase = mockk<GetEntryFromApiUseCase>()
+    private val getDataFromApiUseCase = mockk<GetDataFromApiUseCase>()
     private val saveProductInDatabaseUseCase = mockk<SaveProductInDatabaseUseCase>()
     private val checkUserInputUseCase = mockk<CheckUserInputUseCase>()
     private val checkForDefaultSavingValuesUseCase = mockk<CheckForDefaultSavingValuesUseCase>()
@@ -78,7 +78,7 @@ class EntrySavingViewModelTest {
                 mockContext,
                 mockScanBarcodeUseCase,
                 getEntryByCategoryUseCase,
-                getEntryFromApiUseCase,
+                getDataFromApiUseCase,
                 saveEntryInDatabaseUseCase,
                 saveProductInDatabaseUseCase,
                 checkUserInputUseCase,
@@ -89,7 +89,7 @@ class EntrySavingViewModelTest {
 
         every { displayAllProductsUseCase() } returns flowOf(listOf(product))
         coJustRun { saveEntryInDatabaseUseCase(any()) }
-        coJustRun { saveProductInDatabaseUseCase(any(), any(), any()) }
+        coJustRun { saveProductInDatabaseUseCase(any(), any(), any(), any()) }
     }
 
     @After

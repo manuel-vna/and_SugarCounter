@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 class ProductSavingViewModel(
-    foodApiRepository: FoodApiRepository,
+    private val foodApiRepository: FoodApiRepository,
     private val saveProductInDatabaseUseCase: SaveProductInDatabaseUseCase
 ) : ViewModel() {
 
@@ -17,6 +17,7 @@ class ProductSavingViewModel(
     fun actionSaveProduct(productName: String, barcode: String) {
         viewModelScope.launch {
             saveProductInDatabaseUseCase(
+                foodApiRepository,
                 apiRetrievalState.value,
                 productName,
                 barcode

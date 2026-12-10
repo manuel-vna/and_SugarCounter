@@ -6,7 +6,7 @@ import kotlinx.serialization.Serializable
 // OFF = Open Food Facts API
 @Serializable
 data class ProductResponseOFF(
-    @SerialName("productOFF") val productOFF: ProductOFF? = null,
+    @SerialName("product") val productOFF: ProductOFF? = null,
     @SerialName("status") val status: Int,
     @SerialName("status_verbose") val statusVerbose: String? = null
 )

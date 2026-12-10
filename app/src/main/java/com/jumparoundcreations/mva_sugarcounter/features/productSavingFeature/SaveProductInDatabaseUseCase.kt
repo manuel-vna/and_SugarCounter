@@ -1,5 +1,6 @@
 package com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature
 
+import com.jumparoundcreations.mva_sugarcounter.api.FoodApiRepository
 import com.jumparoundcreations.mva_sugarcounter.api.FoodApiRetrievalState
 import com.jumparoundcreations.mva_sugarcounter.data.productData.Product
 import com.jumparoundcreations.mva_sugarcounter.database.AppDatabase
@@ -8,6 +9,7 @@ class SaveProductInDatabaseUseCase(
     private val database: AppDatabase,
 ) {
     suspend operator fun invoke(
+        foodApiRepository: FoodApiRepository,
         foodApiRetrievalState: FoodApiRetrievalState,
         productName: String,
         barcode: String,
@@ -51,5 +53,7 @@ class SaveProductInDatabaseUseCase(
             }
             database.appDao().insertProduct(newProduct)
         }
+
+        foodApiRepository.clearState()
     }
 }

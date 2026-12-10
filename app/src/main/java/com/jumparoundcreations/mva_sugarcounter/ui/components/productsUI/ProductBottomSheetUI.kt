@@ -97,6 +97,44 @@ fun ProductBottomSheet() {
                     }
                 }
 
+                if (clickedProduct.brand.isNotEmpty()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            modifier = Modifier.padding(start = 24.dp, bottom = 16.dp),
+                            text =
+                                stringResource(
+                                    R.string.product_bottom_sheet_brand,
+                                ),
+                        )
+                        Text(
+                            modifier = Modifier.padding(end = 24.dp, bottom = 16.dp),
+                            text = clickedProduct.brand,
+                        )
+                    }
+                }
+
+                if (clickedProduct.countriesAvailableIn.isNotEmpty()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            modifier = Modifier.padding(start = 24.dp, bottom = 16.dp),
+                            text =
+                                stringResource(
+                                    R.string.product_bottom_sheet_barcode,
+                                ),
+                        )
+                        Text(
+                            modifier = Modifier.padding(end = 24.dp, bottom = 16.dp),
+                            text = clickedProduct.countriesAvailableIn,
+                        )
+                    }
+                }
+
                 Spacer(modifier = Modifier.padding(60.dp))
             }
         }

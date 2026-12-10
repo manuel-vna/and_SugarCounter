@@ -9,7 +9,6 @@ import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import com.jumparoundcreations.mva_sugarcounter.R
 import com.jumparoundcreations.mva_sugarcounter.api.useCases.GetDataFromApiUseCase
-import com.jumparoundcreations.mva_sugarcounter.api.useCases.GetEntryFromApiUseCase
 import com.jumparoundcreations.mva_sugarcounter.database.AppDatabase
 import com.jumparoundcreations.mva_sugarcounter.features.entryCalendarFeature.EntryCalendarViewModel
 import com.jumparoundcreations.mva_sugarcounter.features.entryCalendarFeature.GetGramSummaryPerDateUseCase
@@ -53,8 +52,8 @@ val appModule =
                 checkForDefaultSavingValuesUseCase = get(),
                 displayAllProductsUseCase = get(),
                 checkDailyGramThresholdUseCase = get(),
-                getEntryFromApiUseCase = get(),
-            )
+                getDataFromApiUseCase = get(),
+)
         }
         viewModel {
             EntryListDisplayingViewModel(
@@ -89,7 +88,6 @@ val appModule =
         single(named("imprint")) { provideHtmlContent(get(), R.raw.imprint) }
         single { ScanBarcodeUseCase() }
         single { GetEntryByCategoryUseCase(get()) }
-        single { GetEntryFromApiUseCase(get()) }
         single { GetDataFromApiUseCase(get()) }
         single { SaveEntryInDatabaseUseCase(get()) }
         single { SaveProductInDatabaseUseCase(get()) }

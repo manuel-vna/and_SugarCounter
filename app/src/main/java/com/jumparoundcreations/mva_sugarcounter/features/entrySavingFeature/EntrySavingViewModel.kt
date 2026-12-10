@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.jumparoundcreations.mva_sugarcounter.api.data.GetEntryByApiResult
-import com.jumparoundcreations.mva_sugarcounter.api.useCases.GetEntryFromApiUseCase
+import com.jumparoundcreations.mva_sugarcounter.api.useCases.GetDataFromApiUseCase
 import com.jumparoundcreations.mva_sugarcounter.database.AppDatabase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.CheckThresholdResult
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.CheckUserInputResult
@@ -38,7 +38,7 @@ class EntrySavingViewModel(
     private val context: Context,
     private val scanBarcodeUseCase: ScanBarcodeUseCase,
     private val getEntryByCategoryUseCase: GetEntryByCategoryUseCase,
-    private val getEntryFromApiUseCase: GetEntryFromApiUseCase,
+    private val getDataFromApiUseCase: GetDataFromApiUseCase,
     private val saveEntryInDatabaseUseCase: SaveEntryInDatabaseUseCase,
     private val saveProductInDatabaseUseCase: SaveProductInDatabaseUseCase,
     private val checkUserInputUseCase: CheckUserInputUseCase,
@@ -158,11 +158,11 @@ class EntrySavingViewModel(
     private fun actionScanBarcode() {
         viewModelScope.launch {
             when (val result = scanBarcodeUseCase()) {
-                is ScanResult.FoundCategoryForBarcode -> {
+                is ScanResult.FoundProductForBarcode -> {
                     actionSetBarcodeState(result.barcode)
-                    actionSetCategoryForBarcode(result.category)
-                    getEntryByCategory(result.category)
-                    println("FoundCategoryForBarcode")
+                    actionSetCategoryForBarcode(result.productName)
+                    getEntryByCategory(result.productName)
+                    println("FoundProductForBarcode")
                 }
 
                 is ScanResult.ScanResultNoEntryInDbForBarcode -> {
@@ -170,7 +170,7 @@ class EntrySavingViewModel(
                     actionSetBarcodeState(result.barcode)
 
                     if (context.hasInternetAccess()) {
-                        val apiResult = getEntryFromApiUseCase(
+                        val apiResult = getDataFromApiUseCase(
                             barcode = result.barcode
                         )
 
