@@ -456,6 +456,7 @@ class EntrySavingViewModel(
     private fun actionClearInputFields() {
         _entrySavingStates.update { current ->
             current.copy(
+                barcodeNumber = "",
                 categoryInField = "",
                 entryFieldGramPerHundred = "",
                 entryFieldGramPerPiece = "",

@@ -9,6 +9,7 @@ import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.CheckUserInputResult
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.GetEntryByCategoryResult
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.GramCountMode
+import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.ScanResult
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckDailyGramThresholdUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckForDefaultSavingValuesUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckUserInputUseCase
@@ -421,12 +422,28 @@ class EntrySavingViewModelTest {
     @Test
     fun testEntrySavingIntentsClearInputFields() =
         runTest {
+            // Arrange
+            coEvery { mockScanBarcodeUseCase() } returns
+                ScanResult.FoundProductForBarcode(productName = "Apple", barcode = "1234567890123")
+            coEvery { getEntryByCategoryUseCase("Apple") } returns GetEntryByCategoryResult.NoEntryFound
+
+            viewModel.onAction(EntrySavingIntents.ScanBarcode)
+            advanceUntilIdle()
+            assertEquals(
+                expected = "1234567890123",
+                actual = viewModel.entrySavingStates.value.barcodeNumber,
+            )
+
             // Act
             viewModel.onAction(
                 action = EntrySavingIntents.ClearInputFields,
             )
             advanceUntilIdle()
             // Assert
+            assertEquals(
+                expected = "",
+                actual = viewModel.entrySavingStates.value.barcodeNumber,
+            )
             assertEquals(
                 expected = "",
                 actual = viewModel.entrySavingStates.value.categoryInField,
@@ -442,6 +459,40 @@ class EntrySavingViewModelTest {
             assertEquals(
                 expected = 0,
                 actual = viewModel.entrySavingStates.value.gramCountModeTabIndex,
+            )
+        }
+
+    @Test
+    fun testEntrySavingIntentsClearBarcodeDataClearsBarcodeNumber() =
+        runTest {
+            // Arrange
+            coEvery { mockScanBarcodeUseCase() } returns
+                ScanResult.FoundProductForBarcode(productName = "Apple", barcode = "1234567890123")
+            coEvery { getEntryByCategoryUseCase("Apple") } returns GetEntryByCategoryResult.NoEntryFound
+
+            viewModel.onAction(EntrySavingIntents.ScanBarcode)
+            advanceUntilIdle()
+            assertEquals(
+                expected = "1234567890123",
+                actual = viewModel.entrySavingStates.value.barcodeNumber,
+            )
+
+            // Act
+            viewModel.onAction(EntrySavingIntents.ClearBarcodeData)
+            advanceUntilIdle()
+
+            // Assert
+            assertEquals(
+                expected = "",
+                actual = viewModel.entrySavingStates.value.barcodeNumber,
+            )
+            assertEquals(
+                expected = false,
+                actual = viewModel.entrySavingStates.value.barcodeNotPresentInDb,
+            )
+            assertEquals(
+                expected = false,
+                actual = viewModel.entrySavingStates.value.barcodeInfoSheetShown,
             )
         }
 }

@@ -75,6 +75,7 @@ fun ApiBarcodeCard(
                 IconButton(
                     onClick = {
                         foodApiRepository.clearState()
+                        entrySavingViewModel.onAction(EntrySavingIntents.ClearBarcodeData)
                         entrySavingViewModel.onAction(EntrySavingIntents.ClearInputFields)
                     },
                 ) {
