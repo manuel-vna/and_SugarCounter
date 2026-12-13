@@ -157,30 +157,35 @@ abstract class AppDatabase : RoomDatabase() {
                         "CREATE UNIQUE INDEX IF NOT EXISTS `index_product_table_productName` ON `product_table` (`productName`)",
                     )
 
-                    // Copy all fields from category_table to product_table
-                    db.execSQL(
-                        """
-                        INSERT INTO `product_table` (
-                            `id`,
-                            `productName`,
-                            `brand`,
-                            `barcodeNumber`,
-                            `countriesAvailableIn`,
-                            `deletionCheckbox`
-                        )
-                        SELECT
-                            `id`,
-                            `category` AS `productName`,
-                            '' AS `brand`,
-                            `barcodeNumber`,
-                            '' AS `countriesAvailableIn`,
-                            `deletionCheckbox`
-                        FROM `category_table`
-                        """.trimIndent(),
-                    )
+                    // Copy all fields from category_table to product_table if category_table exists
+                    val categoryTableExists =
+                        db.query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'category_table'").use { cursor ->
+                            cursor.moveToFirst()
+                        }
 
-                    // Drop the old table now that data has been migrated
-                    db.execSQL("DROP TABLE category_table")
+                    if (categoryTableExists) {
+                        db.execSQL(
+                            """
+                            INSERT OR IGNORE INTO `product_table` (
+                                `productName`,
+                                `brand`,
+                                `barcodeNumber`,
+                                `countriesAvailableIn`,
+                                `deletionCheckbox`
+                            )
+                            SELECT
+                                `category` AS `productName`,
+                                '' AS `brand`,
+                                `barcodeNumber`,
+                                '' AS `countriesAvailableIn`,
+                                `deletionCheckbox`
+                            FROM `category_table`
+                            """.trimIndent(),
+                        )
+
+                        // Drop the old table now that data has been migrated
+                        db.execSQL("DROP TABLE IF EXISTS `category_table`")
+                    }
                 }
             }
 

@@ -87,4 +87,88 @@ class AppDatabaseTest {
         assertEquals(5, columnCountBefore)
         assertEquals(7, columnCountAfter)
     }
+
+    @Test
+    @Throws(IOException::class)
+    fun migrate12To13() {
+        val db = helper.createDatabase(TEST_DB, 12)
+        db.execSQL(
+            "INSERT INTO category_table (id, category, deletionCheckbox, barcodeNumber) VALUES (1, 'Smarties', 0, '40345512')",
+        )
+        db.execSQL(
+            "INSERT INTO category_table (id, category, deletionCheckbox, barcodeNumber) VALUES (2, 'Oreo', 1, '7622210826251')",
+        )
+        db.close()
+
+        val dbMigrated = helper.runMigrationsAndValidate(TEST_DB, 13, true, AppDatabase.migration_12_13)
+
+        val cursor =
+            dbMigrated.query(
+                "SELECT productName, brand, barcodeNumber, countriesAvailableIn, deletionCheckbox " +
+                    "FROM product_table ORDER BY productName ASC",
+            )
+        assertEquals(2, cursor.count)
+
+        cursor.moveToFirst()
+        assertEquals("Oreo", cursor.getString(0))
+        assertEquals("", cursor.getString(1))
+        assertEquals("7622210826251", cursor.getString(2))
+        assertEquals("", cursor.getString(3))
+        assertEquals(1, cursor.getInt(4))
+
+        cursor.moveToNext()
+        assertEquals("Smarties", cursor.getString(0))
+        assertEquals("", cursor.getString(1))
+        assertEquals("40345512", cursor.getString(2))
+        assertEquals("", cursor.getString(3))
+        assertEquals(0, cursor.getInt(4))
+        cursor.close()
+    }
+
+    @Test
+    @Throws(IOException::class)
+    fun migrate12To13WhenProductTableAlreadyHasRows() {
+        val db = helper.createDatabase(TEST_DB, 12)
+        db.execSQL(
+            "INSERT INTO category_table (id, category, deletionCheckbox, barcodeNumber) VALUES (1, 'Smarties', 0, '40345512')",
+        )
+        db.execSQL(
+            "INSERT INTO category_table (id, category, deletionCheckbox, barcodeNumber) VALUES (2, 'Biscoff', 0, '7622202295133')",
+        )
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS `product_table` (
+                `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                `productName` TEXT NOT NULL,
+                `brand` TEXT NOT NULL,
+                `barcodeNumber` TEXT NOT NULL,
+                `countriesAvailableIn` TEXT NOT NULL,
+                `deletionCheckbox` INTEGER NOT NULL
+            )
+            """.trimIndent(),
+        )
+        db.execSQL(
+            "CREATE UNIQUE INDEX IF NOT EXISTS `index_product_table_productName` ON `product_table` (`productName`)",
+        )
+        db.execSQL(
+            "INSERT INTO product_table " +
+                "(id, productName, brand, barcodeNumber, countriesAvailableIn, deletionCheckbox) " +
+                "VALUES (1, 'Biscoff', 'Lotus', '7622202295133', 'Germany', 0)",
+        )
+        db.close()
+
+        val dbMigrated = helper.runMigrationsAndValidate(TEST_DB, 13, true, AppDatabase.migration_12_13)
+
+        val cursor = dbMigrated.query("SELECT productName, brand FROM product_table ORDER BY productName ASC")
+        assertEquals(2, cursor.count)
+
+        cursor.moveToFirst()
+        assertEquals("Biscoff", cursor.getString(0))
+        assertEquals("Lotus", cursor.getString(1))
+
+        cursor.moveToNext()
+        assertEquals("Smarties", cursor.getString(0))
+        assertEquals("", cursor.getString(1))
+        cursor.close()
+    }
 }
