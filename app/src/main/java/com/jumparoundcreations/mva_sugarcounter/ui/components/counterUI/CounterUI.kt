@@ -13,13 +13,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -60,7 +55,7 @@ fun Counter(
     val interactionSource = remember { MutableInteractionSource() }
     val entrySavingStates by entrySavingViewModel.entrySavingStates.collectAsStateWithLifecycle()
     val entryListDisplayingStates by
-        entryListDisplayingViewModel.entryListDisplayingStates.collectAsStateWithLifecycle()
+    entryListDisplayingViewModel.entryListDisplayingStates.collectAsStateWithLifecycle()
 
     // Keyboard
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -121,7 +116,16 @@ fun Counter(
             }
 
             item {
-                Row(modifier = Modifier.fillMaxWidth()) {
+                ApiBarcodeCard(entrySavingViewModel = entrySavingViewModel)
+            }
+
+            item {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 12.dp),
+
+                    ) {
                     CategoryDropdownField(
                         onAction = entrySavingViewModel::onAction,
                         entrySavingStates = entrySavingStates,
@@ -141,7 +145,7 @@ fun Counter(
                 Button(
                     modifier =
                         Modifier
-                            .padding(vertical = 8.dp)
+                            .padding(vertical = 12.dp)
                             .width(160.dp),
                     onClick = {
                         entrySavingViewModel.onAction(EntrySavingIntents.SaveSugarEntry)
@@ -167,7 +171,9 @@ fun Counter(
                 is EntryListDisplayingStates.Loading -> {
                     item {
                         Box(
-                            modifier = Modifier.fillParentMaxHeight(0.4f).fillMaxWidth(),
+                            modifier = Modifier
+                                .fillParentMaxHeight(0.4f)
+                                .fillMaxWidth(),
                             contentAlignment = Alignment.Center,
                         ) {
                             CircularProgressIndicator(
@@ -195,21 +201,22 @@ fun Counter(
                 }
             }
         }
-
-        FloatingActionButton(
-            onClick = {
-                entrySavingViewModel.onAction(EntrySavingIntents.ShowDataSourceBottomSheet(true))
-            },
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(16.dp),
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-        ) {
-            Icon(
-                Icons.Outlined.Info,
-                contentDescription = stringResource(R.string.accessibility_data_source_info),
-            )
-        }
+        /*
+                FloatingActionButton(
+                    onClick = {
+                        entrySavingViewModel.onAction(EntrySavingIntents.ShowDataSourceBottomSheet(true))
+                    },
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(16.dp),
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                ) {
+                    Icon(
+                        Icons.Outlined.Info,
+                        contentDescription = stringResource(R.string.accessibility_data_source_info),
+                    )
+                }
+         */
     }
 
     if (entryListDisplayingStates is EntryListDisplayingStates.Success) {

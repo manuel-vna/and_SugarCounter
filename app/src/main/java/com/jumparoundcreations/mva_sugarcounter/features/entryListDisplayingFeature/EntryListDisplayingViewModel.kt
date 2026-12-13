@@ -99,7 +99,7 @@ class EntryListDisplayingViewModel(
     fun groupEntriesPerDayCounter() {
         viewModelScope.launch {
             getEntryGroupPerDayUseCase(
-                timeFrameBeginning = TimeConstants.ONE_DAY_IN_SECONDS,
+                timeFrameBeginning = 0L,
             ).catch { throwable ->
                 _entryListDisplayingStates.update {
                     EntryListDisplayingStates.Error(

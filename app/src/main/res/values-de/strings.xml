@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SugarCounter</string>
-    <string name="foodType">Kategorie</string>
+    <string name="foodType">Produktname</string>
     <string name="gramSugar">Zucker pro Stück</string>
     <string name="quantitySugar">Verzehrte Anzahl</string>
     <string name="gramPerHundredLabel">Zucker pro 100g</string>
