@@ -60,6 +60,7 @@ fun ProductBottomSheet() {
                             modifier = Modifier.padding(start = 24.dp, bottom = 16.dp),
                             text = stringResource(R.string.product_bottom_sheet_sugar_value),
                         )
+                        Spacer(modifier = Modifier.padding(12.dp))
                         Text(
                             modifier = Modifier.padding(end = 24.dp, bottom = 16.dp),
                             text =
@@ -90,6 +91,7 @@ fun ProductBottomSheet() {
                                     R.string.product_bottom_sheet_barcode,
                                 ),
                         )
+                        Spacer(modifier = Modifier.padding(12.dp))
                         Text(
                             modifier = Modifier.padding(end = 24.dp, bottom = 16.dp),
                             text = clickedProduct.barcodeNumber,
@@ -109,6 +111,7 @@ fun ProductBottomSheet() {
                                     R.string.product_bottom_sheet_brand,
                                 ),
                         )
+                        Spacer(modifier = Modifier.padding(12.dp))
                         Text(
                             modifier = Modifier.padding(end = 24.dp, bottom = 16.dp),
                             text = clickedProduct.brand,
@@ -125,9 +128,10 @@ fun ProductBottomSheet() {
                             modifier = Modifier.padding(start = 24.dp, bottom = 16.dp),
                             text =
                                 stringResource(
-                                    R.string.product_bottom_sheet_barcode,
+                                    R.string.product_bottom_sheet_countriesAvailableIn,
                                 ),
                         )
+                        Spacer(modifier = Modifier.padding(12.dp))
                         Text(
                             modifier = Modifier.padding(end = 24.dp, bottom = 16.dp),
                             text = clickedProduct.countriesAvailableIn,

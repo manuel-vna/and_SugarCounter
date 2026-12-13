@@ -87,6 +87,7 @@
     <string name="category_bottom_sheet_sugar_value">Zuckerwert</string>
     <string name="product_bottom_sheet_barcode">Barcode (EAN)</string>
     <string name="product_bottom_sheet_brand">Marke</string>
+    <string name="product_bottom_sheet_countriesAvailableIn">Vertriebsgebiet</string>
     <string name="product_bottom_sheet_per_piece_gram"> %1$s g Zucker pro Stück</string>
     <string name="product_bottom_sheet_per_hundred_gram"> %1$s g Zucker pro 100 Gramm</string>
     <string name="product_bottom_sheet_no_entry_yet">Für diese Kategorie gibt es noch keinen Eintrag.</string>

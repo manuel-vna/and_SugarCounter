@@ -87,6 +87,7 @@
     <string name="category_bottom_sheet_sugar_value">Valor del azúcar</string>
     <string name="product_bottom_sheet_barcode">Barcode (EAN)</string>
     <string name="product_bottom_sheet_brand">Marca</string>
+    <string name="product_bottom_sheet_countriesAvailableIn">Territorio de ventas</string>
     <string name="product_bottom_sheet_per_piece_gram"> %1$s g de azúcar por pieza</string>
     <string name="product_bottom_sheet_per_hundred_gram"> %1$s g de azúcar por 100 gramos</string>
     <string name="product_bottom_sheet_no_entry_yet">Aún no hay entradas para esta categoría.</string>
