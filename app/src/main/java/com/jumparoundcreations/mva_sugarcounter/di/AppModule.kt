@@ -23,6 +23,7 @@ import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useC
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckForDefaultSavingValuesUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckUserInputUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.DisplayAllProductsUseCase
+import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.GetEmptyFieldsInProductUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.GetEntryByCategoryUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveEntryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.ScanBarcodeUseCase
@@ -87,6 +88,7 @@ val appModule =
         single(named("privacyPolicy")) { provideHtmlContent(get(), R.raw.privacy_policy) }
         single(named("imprint")) { provideHtmlContent(get(), R.raw.imprint) }
         single { ScanBarcodeUseCase() }
+        single { GetEmptyFieldsInProductUseCase(get()) }
         single { GetEntryByCategoryUseCase(get()) }
         single { GetDataFromApiUseCase(get()) }
         single { SaveEntryInDatabaseUseCase(get()) }
