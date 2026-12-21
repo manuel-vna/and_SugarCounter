@@ -49,13 +49,13 @@ object ExportData : KoinComponent {
             for (entry in allEntries) {
                 writer.append(
                     "${entry.date}," +
-                            "${entry.category}," +
-                            "${entry.entryType}," +
-                            "${entry.gramPerHundred}," +
-                            "${entry.gramPerPiece}," +
-                            "${entry.quantity}," +
-                            "${entry.amount}," +
-                            "${entry.gramTotal}\n",
+                        "${entry.category}," +
+                        "${entry.entryType}," +
+                        "${entry.gramPerHundred}," +
+                        "${entry.gramPerPiece}," +
+                        "${entry.quantity}," +
+                        "${entry.amount}," +
+                        "${entry.gramTotal}\n",
                 )
 
                 // progress indicator
@@ -116,18 +116,17 @@ object ExportData : KoinComponent {
                     // END: Variables for ProgressIndicator
 
                     for (entry in allEntries) {
-
                         outputStream.write(
                             (
-                                    "${entry.date}," +
-                                            "${entry.category}," +
-                                            "${entry.entryType}," +
-                                            "${entry.gramPerHundred}," +
-                                            "${entry.gramPerPiece}," +
-                                            "${entry.quantity}," +
-                                            "${entry.amount}," +
-                                            "${entry.gramTotal}\n"
-                                    ).toByteArray(),
+                                "${entry.date}," +
+                                    "${entry.category}," +
+                                    "${entry.entryType}," +
+                                    "${entry.gramPerHundred}," +
+                                    "${entry.gramPerPiece}," +
+                                    "${entry.quantity}," +
+                                    "${entry.amount}," +
+                                    "${entry.gramTotal}\n"
+                            ).toByteArray(),
                         )
                     }
 
@@ -140,7 +139,6 @@ object ExportData : KoinComponent {
                     }
                 }
             }
-
 
             settingsVM.actionChangExportProgressIndicatorVisibility(isShown = false)
             settingsVM.actionChangeExportBottomSheetVisibility(isShown = true)

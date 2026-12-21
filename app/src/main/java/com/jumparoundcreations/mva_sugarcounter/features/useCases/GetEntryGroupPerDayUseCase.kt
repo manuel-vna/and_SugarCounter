@@ -25,8 +25,12 @@ class GetEntryGroupPerDayUseCase(
                         val todayStr = LocalDate.now().toString()
                         EntryGroup(
                             date = date,
-                            dayDisplayFormat = if (date == todayStr) "TODAY"
-                                else date.formatDateForDisplay("EEEE (dd.MM.)"),
+                            dayDisplayFormat =
+                                if (date == todayStr) {
+                                    "TODAY"
+                                } else {
+                                    date.formatDateForDisplay("EEEE (dd.MM.)")
+                                },
                             entryList = items.sortedBy { it.currentTimestamp },
                         )
                     }.sortedByDescending { it.date }

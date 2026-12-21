@@ -103,12 +103,14 @@ interface DaoAppDatabase {
         endPoint: Long,
     )
 
-    @Query("""
+    @Query(
+        """
     SELECT date, SUM(gramTotal) as totalGram 
     FROM sugarEntriesTable 
     WHERE currentTimestamp >= :sinceTimestamp 
     GROUP BY date
-""")
+""",
+    )
     fun getGramSummariesByDate(sinceTimestamp: Long): Flow<List<DateGramSummary>>
 
     // Products
@@ -117,7 +119,10 @@ interface DaoAppDatabase {
     suspend fun insertProduct(vararg product: Product)
 
     @Query("UPDATE product_table SET deletionCheckbox = :checked WHERE id = :id")
-    suspend fun setProductDeletionChecked(id: Int, checked: Boolean)
+    suspend fun setProductDeletionChecked(
+        id: Int,
+        checked: Boolean,
+    )
 
     @Query("UPDATE product_table SET productName = :newProduct WHERE productName = :oldProduct ")
     suspend fun updateProductOnEdit(
@@ -156,16 +161,24 @@ interface DaoAppDatabase {
            WHERE barcodeNumber = :barcode AND barcodeNumber != ''
              AND ((:brand != '' AND brand != :brand) OR (:countries != '' AND countriesAvailableIn != :countries))""",
     )
-    suspend fun refreshProductMetadata(barcode: String, brand: String, countries: String)
+    suspend fun refreshProductMetadata(
+        barcode: String,
+        brand: String,
+        countries: String,
+    )
 
     @Query(
         """UPDATE product_table
            SET barcodeNumber = :barcode, brand = :brand, countriesAvailableIn = :countries
            WHERE id = :id AND (barcodeNumber IS NULL OR TRIM(barcodeNumber) = '')""",
     )
-    suspend fun linkFirstBarcode(id: Int, barcode: String, brand: String, countries: String)
+    suspend fun linkFirstBarcode(
+        id: Int,
+        barcode: String,
+        brand: String,
+        countries: String,
+    )
 
     @Query("SELECT COUNT(*) FROM product_table")
     suspend fun getProductTableRowCount(): Int
-
 }

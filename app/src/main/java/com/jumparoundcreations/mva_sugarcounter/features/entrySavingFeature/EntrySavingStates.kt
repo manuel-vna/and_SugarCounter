@@ -34,4 +34,3 @@ data class EntrySavingStates(
     val entrySavingButtonDisabled: Boolean
         get() = savingProduct || isProductNameTooLong
 }
-

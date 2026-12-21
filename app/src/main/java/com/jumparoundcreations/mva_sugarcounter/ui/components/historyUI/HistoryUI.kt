@@ -87,7 +87,6 @@ fun History(
         }
 
         if (historyTabTwoShown) {
-
             EntryCalendarFeature()
 
             /*
@@ -96,8 +95,7 @@ fun History(
                 entryGraphDisplayingStates,
                 isLandscape
             )
-            */
-
+             */
         }
     }
 }

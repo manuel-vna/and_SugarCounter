@@ -157,17 +157,18 @@ class AppDatabaseTest {
         db.close()
 
         val migrated = helper.runMigrationsAndValidate(TEST_DB, 13, true, AppDatabase.migration_12_13)
-        migrated.query(
-            "SELECT id, productName, brand, countriesAvailableIn, deletionCheckbox FROM product_table WHERE barcodeNumber = '00123'",
-        ).use {
-            assertEquals(1, it.count)
-            assertTrue(it.moveToFirst())
-            assertEquals(2, it.getInt(0))
-            assertEquals("New", it.getString(1))
-            assertEquals("", it.getString(2))
-            assertEquals("", it.getString(3))
-            assertEquals(1, it.getInt(4))
-        }
+        migrated
+            .query(
+                "SELECT id, productName, brand, countriesAvailableIn, deletionCheckbox FROM product_table WHERE barcodeNumber = '00123'",
+            ).use {
+                assertEquals(1, it.count)
+                assertTrue(it.moveToFirst())
+                assertEquals(2, it.getInt(0))
+                assertEquals("New", it.getString(1))
+                assertEquals("", it.getString(2))
+                assertEquals("", it.getString(3))
+                assertEquals(1, it.getInt(4))
+            }
         migrated.query("SELECT id FROM product_table WHERE barcodeNumber IS NULL").use { assertEquals(2, it.count) }
         migrated.query("SELECT category FROM sugarEntriesTable").use {
             assertTrue(it.moveToFirst())

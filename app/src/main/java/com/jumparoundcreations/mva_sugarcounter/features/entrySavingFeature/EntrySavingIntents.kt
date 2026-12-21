@@ -46,7 +46,6 @@ sealed interface EntrySavingIntents {
         val entryFieldGramPerPiece: String,
     ) : EntrySavingIntents
 
-
     data class ChangeEntryFieldQuantity(
         val entryFieldQuantity: String,
     ) : EntrySavingIntents

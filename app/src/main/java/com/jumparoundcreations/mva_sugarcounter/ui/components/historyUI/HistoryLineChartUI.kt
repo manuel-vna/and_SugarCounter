@@ -90,7 +90,6 @@ fun LineChartState(
     }
 }
 
-
 @Composable
 fun LineChart(
     context: Context,
@@ -352,16 +351,16 @@ fun getHeightOfDataPoint(
     valueToSubtractFrom90Percent = valueTotal
 
     return (
-            if (valueTotal <= maximalValue) {
-                // 90 = 90% height line graph, 10% height bottom date line
-                onePercentHeight * (90 - valueToSubtractFrom90Percent)
-            } else {
-                // multiplying one percent of the height with '-10'
-                // sets the data point above the top x-axis
-                onePercentHeight * -10
-                // by having a minus value on the vertical axis
-            }
-            ) as Float
+        if (valueTotal <= maximalValue) {
+            // 90 = 90% height line graph, 10% height bottom date line
+            onePercentHeight * (90 - valueToSubtractFrom90Percent)
+        } else {
+            // multiplying one percent of the height with '-10'
+            // sets the data point above the top x-axis
+            onePercentHeight * -10
+            // by having a minus value on the vertical axis
+        }
+    ) as Float
 }
 
 /**

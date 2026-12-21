@@ -52,27 +52,26 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 
-
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun EntryCalendarFeature(
     entryCalendarViewModel: EntryCalendarViewModel = koinViewModel(),
     sharedPrefsMain: SharedPreferences = koinInject(),
 ) {
-
     val entryCalendarStates by entryCalendarViewModel.entryCalendarStates.collectAsStateWithLifecycle()
     val currentMonth = remember { YearMonth.now() }
     val pagerState = rememberPagerState(initialPage = 11, pageCount = { 12 })
 
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState()),
     ) {
         HorizontalPager(
             state = pagerState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(0.dp)
+            contentPadding = PaddingValues(0.dp),
         ) { page ->
             val month = remember(page) { currentMonth.minusMonths((11 - page).toLong()) }
             val days = remember(month) { buildMonthGrid(month) }
@@ -86,35 +85,42 @@ fun EntryCalendarFeature(
                 onDayClick = { day ->
                     println("Clicked day: ${day.date}")
                     Log.d("EntryCalendarFeature", "Clicked day: ${day.date}")
-                }
+                },
             )
         }
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                text = entryCalendarStates.selectedDate.toString().formatDateForDisplay(
-                    "EEEE"
-                ),
-                style = MaterialTheme.typography.bodyMedium
+                text =
+                    entryCalendarStates.selectedDate.toString().formatDateForDisplay(
+                        "EEEE",
+                    ),
+                style = MaterialTheme.typography.bodyMedium,
             )
             Text(
-                text = entryCalendarStates.selectedDate.toString().formatDateForDisplay(
-                    "dd.MM."
-                ),
-                style = MaterialTheme.typography.bodyMedium
+                text =
+                    entryCalendarStates.selectedDate.toString().formatDateForDisplay(
+                        "dd.MM.",
+                    ),
+                style = MaterialTheme.typography.bodyMedium,
             )
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = if (entryCalendarStates.selectedDayTotalGram == 0.0)
-                    ""
-                else
-                    entryCalendarStates.selectedDayTotalGram.toString()+" "+stringResource(
-                        R.string.general_gram),
-                style = MaterialTheme.typography.bodyLarge
+                text =
+                    if (entryCalendarStates.selectedDayTotalGram == 0.0) {
+                        ""
+                    } else {
+                        entryCalendarStates.selectedDayTotalGram.toString() + " " +
+                            stringResource(
+                                R.string.general_gram,
+                            )
+                    },
+                style = MaterialTheme.typography.bodyLarge,
             )
         }
     }
@@ -128,30 +134,31 @@ private fun MonthPage(
     entryCalendarViewModel: EntryCalendarViewModel,
     month: YearMonth,
     days: List<CalendarDayUi>,
-    onDayClick: (CalendarDayUi) -> Unit
+    onDayClick: (CalendarDayUi) -> Unit,
 ) {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .padding(16.dp),
     ) {
         Text(
             text = month.formatMonthTitle(),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 16.dp)
+            modifier = Modifier.padding(bottom = 16.dp),
         )
 
         WeekdayHeader()
 
         Column(
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             val rows = days.chunked(7)
             rows.forEach { rowDays ->
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     rowDays.forEach { day ->
                         Box(modifier = Modifier.weight(1f)) {
@@ -160,7 +167,7 @@ private fun MonthPage(
                                 entryCalendarStates = entryCalendarStates,
                                 entryCalendarViewModel = entryCalendarViewModel,
                                 day = day,
-                                onClick = { onDayClick(day) }
+                                onClick = { onDayClick(day) },
                             )
                         }
                     }
@@ -172,32 +179,35 @@ private fun MonthPage(
 
 @Composable
 private fun WeekdayHeader() {
-    val weekdays = listOf(
-        R.string.weekday_mon,
-        R.string.weekday_tue,
-        R.string.weekday_wed,
-        R.string.weekday_thu,
-        R.string.weekday_fri,
-        R.string.weekday_sat,
-        R.string.weekday_sun
-    )
+    val weekdays =
+        listOf(
+            R.string.weekday_mon,
+            R.string.weekday_tue,
+            R.string.weekday_wed,
+            R.string.weekday_thu,
+            R.string.weekday_fri,
+            R.string.weekday_sat,
+            R.string.weekday_sun,
+        )
 
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         weekdays.forEach { weekdayRes ->
             Box(
-                modifier = Modifier
-                    .weight(1f),
-                contentAlignment = Alignment.Center
+                modifier =
+                    Modifier
+                        .weight(1f),
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = stringResource(id = weekdayRes),
                     style = MaterialTheme.typography.labelMedium,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
                 )
             }
         }
@@ -210,22 +220,23 @@ private fun DayCell(
     entryCalendarStates: EntryCalendarStates,
     entryCalendarViewModel: EntryCalendarViewModel,
     day: CalendarDayUi,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     val gramThresholdValue = sharedPrefsMain.getInt("gramThresholdValue", 50).toDouble()
     val dateString = day.date.format(DateTimeFormatter.ISO_LOCAL_DATE)
     val summary = entryCalendarStates.gramSummariesPerDate.find { it.date == dateString }
-    val status = remember(entryCalendarStates.gramSummariesPerDate, day.date) {
-        if (!day.isInCurrentMonth) {
-            DayStatus.NO_DATA
-        } else {
-            when (summary?.totalGram) {
-                null -> DayStatus.NO_DATA
-                in 0.0..gramThresholdValue -> DayStatus.LIMIT_OK
-                else -> DayStatus.LIMIT_BREACHED
+    val status =
+        remember(entryCalendarStates.gramSummariesPerDate, day.date) {
+            if (!day.isInCurrentMonth) {
+                DayStatus.NO_DATA
+            } else {
+                when (summary?.totalGram) {
+                    null -> DayStatus.NO_DATA
+                    in 0.0..gramThresholdValue -> DayStatus.LIMIT_OK
+                    else -> DayStatus.LIMIT_BREACHED
+                }
             }
         }
-    }
 
     val backgroundColor = status.toBackgroundColor()
     val contentAlpha = if (day.isInCurrentMonth) 1f else 0.35f
@@ -233,44 +244,44 @@ private fun DayCell(
         if (day.isToday) Color.Blue else Color.LightGray.copy(alpha = 0.3f)
 
     Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .aspectRatio(1f)
-            .clip(RoundedCornerShape(8.dp))
-            .clickable {
-                println("Day summary (g): $summary")
-                onClick()
-                entryCalendarViewModel.onAction(
-                    EntryCalendarIntents.CalendarDaySelection(
-                        date = day.date,
-                        totalDayGram = summary?.totalGram ?: 0.0
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .aspectRatio(1f)
+                .clip(RoundedCornerShape(8.dp))
+                .clickable {
+                    println("Day summary (g): $summary")
+                    onClick()
+                    entryCalendarViewModel.onAction(
+                        EntryCalendarIntents.CalendarDaySelection(
+                            date = day.date,
+                            totalDayGram = summary?.totalGram ?: 0.0,
+                        ),
                     )
-                )
-            },
+                },
         shape = RoundedCornerShape(8.dp),
         color = backgroundColor,
-        tonalElevation = 0.dp
+        tonalElevation = 0.dp,
     ) {
         Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .border(1.dp, currentDayBorder, RoundedCornerShape(8.dp))
-                .padding(4.dp),
-            contentAlignment = Alignment.TopStart
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .border(1.dp, currentDayBorder, RoundedCornerShape(8.dp))
+                    .padding(4.dp),
+            contentAlignment = Alignment.TopStart,
         ) {
             Text(
                 text = day.date.dayOfMonth.toString(),
                 modifier = Modifier.padding(4.dp),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.Black.copy(alpha = contentAlpha)
+                color = Color.Black.copy(alpha = contentAlpha),
             )
         }
     }
 }
 
-private fun buildMonthGrid(
-    month: YearMonth
-): List<CalendarDayUi> {
+private fun buildMonthGrid(month: YearMonth): List<CalendarDayUi> {
     val firstDayOfMonth: LocalDate = month.atDay(1)
     val startOffset: Int = firstDayOfMonth.dayOfWeek.toMondayBasedIndex()
 
@@ -282,7 +293,7 @@ private fun buildMonthGrid(
         CalendarDayUi(
             date = date,
             isInCurrentMonth = date.month == month.month,
-            isToday = date.isEqual(today)
+            isToday = date.isEqual(today),
         )
     }
 }

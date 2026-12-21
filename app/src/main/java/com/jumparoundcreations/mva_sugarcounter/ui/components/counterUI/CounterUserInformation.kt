@@ -27,10 +27,11 @@ fun CounterUserInformation(
     if (entrySavingStates.savingProcessProductNameConflict) {
         ShowAlertDialogSingleBtn(
             dialogTitle = stringResource(R.string.product_name_conflict_title),
-            dialogDescription = stringResource(
-                R.string.product_name_conflict,
-                entrySavingStates.categoryInField.trim(),
-            ),
+            dialogDescription =
+                stringResource(
+                    R.string.product_name_conflict,
+                    entrySavingStates.categoryInField.trim(),
+                ),
             confirmBtnText = stringResource(android.R.string.ok),
             confirmBtnAction = {
                 onAction(EntrySavingIntents.DismissProductNameConflictAlert)

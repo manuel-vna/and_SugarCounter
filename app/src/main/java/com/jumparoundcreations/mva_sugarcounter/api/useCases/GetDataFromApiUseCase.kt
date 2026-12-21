@@ -7,9 +7,9 @@ import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data
 class GetDataFromApiUseCase(
     private val foodApiRepository: FoodApiRepository,
 ) {
-
-    suspend operator fun invoke(barcode: String):  GetEntryByApiResult{
-        foodApiRepository.fetchProductByBarcode(barcode)
+    suspend operator fun invoke(barcode: String): GetEntryByApiResult {
+        foodApiRepository
+            .fetchProductByBarcode(barcode)
             .onSuccess { productResponse ->
 
                 val category = productResponse.productOFF?.productName
@@ -22,31 +22,27 @@ class GetDataFromApiUseCase(
                     return GetEntryByApiResult.ProductNotFound
                 }
 
-                if (servingQuantity != null && sugarsServing != null && sugars100g != sugarsServing){
+                if (servingQuantity != null && sugarsServing != null && sugars100g != sugarsServing) {
                     return GetEntryByApiResult.ProductFound(
                         entryType = GramCountMode.PerPiece,
                         category = category,
                         gramPerHundred = sugars100g,
-                        gramPerPiece = sugarsServing
+                        gramPerPiece = sugarsServing,
                     )
-                } else if ( sugars100g != null ) {
+                } else if (sugars100g != null) {
                     return GetEntryByApiResult.ProductFound(
                         entryType = GramCountMode.PerHundred,
                         category = category,
                         gramPerHundred = sugars100g,
-                        gramPerPiece = sugarsServing
+                        gramPerPiece = sugarsServing,
                     )
                 } else {
                     return GetEntryByApiResult.ProductNotFound
                 }
-
-            }
-            .onFailure { error ->
+            }.onFailure { error ->
                 println("Failed to fetch productOFF: ${error.message}")
                 return GetEntryByApiResult.ProductNotFound
             }
         return GetEntryByApiResult.ProductNotFound
-
     }
-
 }

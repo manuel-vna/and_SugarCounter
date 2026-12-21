@@ -14,29 +14,31 @@ class FoodApiRepository(
 
     suspend fun fetchProductByBarcode(barcode: String): Result<ProductResponseOFF> {
         val result = foodApiService.getProductByBarcode(barcode)
-        result.onSuccess { response ->
-            val product = response.productOFF
-            if (product != null) {
-                _apiRetrievalState.update {
-                    FoodApiRetrievalState(
-                        productName = product.productName ?: "",
-                        servingQuantity = product.servingQuantity ?: 0.0,
-                        nutriments = FoodApiRetrievalState.Nutriments(
-                            sugars100g = product.nutriments?.sugars100g ?: 0.0,
-                            sugarsServing = product.nutriments?.sugarsServing ?: 0.0,
-                            sugarsUnit = product.nutriments?.sugarsUnit ?: "",
-                        ),
-                        code = product.code ?: barcode,
-                        brands = product.brands,
-                        countriesAvailableIn = product.countriesAvailableIn,
-                    )
+        result
+            .onSuccess { response ->
+                val product = response.productOFF
+                if (product != null) {
+                    _apiRetrievalState.update {
+                        FoodApiRetrievalState(
+                            productName = product.productName ?: "",
+                            servingQuantity = product.servingQuantity ?: 0.0,
+                            nutriments =
+                                FoodApiRetrievalState.Nutriments(
+                                    sugars100g = product.nutriments?.sugars100g ?: 0.0,
+                                    sugarsServing = product.nutriments?.sugarsServing ?: 0.0,
+                                    sugarsUnit = product.nutriments?.sugarsUnit ?: "",
+                                ),
+                            code = product.code ?: barcode,
+                            brands = product.brands,
+                            countriesAvailableIn = product.countriesAvailableIn,
+                        )
+                    }
+                } else {
+                    clearState()
                 }
-            } else {
+            }.onFailure {
                 clearState()
             }
-        }.onFailure {
-            clearState()
-        }
         return result
     }
 

@@ -55,7 +55,7 @@ val appModule =
                 displayAllProductsUseCase = get(),
                 checkDailyGramThresholdUseCase = get(),
                 getDataFromApiUseCase = get(),
-)
+            )
         }
         viewModel {
             EntryListDisplayingViewModel(
@@ -72,7 +72,8 @@ val appModule =
             )
         }
         viewModel {
-            EntryCalendarViewModel(get()
+            EntryCalendarViewModel(
+                get(),
             )
         }
         viewModel {
@@ -103,7 +104,7 @@ val appModule =
         single { ReuseEntryForTodayUseCase(get()) }
         single { FilterEntriesBySearchFieldUseCase() }
         single { ExportEntriesUseCase() }
-        single { GetGramSummaryPerDateUseCase( get() ) }
+        single { GetGramSummaryPerDateUseCase(get()) }
     }
 
 fun provideSharedPrefsMain(application: Application): SharedPreferences =

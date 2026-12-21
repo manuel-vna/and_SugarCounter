@@ -53,7 +53,7 @@ fun Counter(
     val interactionSource = remember { MutableInteractionSource() }
     val entrySavingStates by entrySavingViewModel.entrySavingStates.collectAsStateWithLifecycle()
     val entryListDisplayingStates by
-    entryListDisplayingViewModel.entryListDisplayingStates.collectAsStateWithLifecycle()
+        entryListDisplayingViewModel.entryListDisplayingStates.collectAsStateWithLifecycle()
 
     // Keyboard
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -80,7 +80,7 @@ fun Counter(
                             )
                         },
                     ),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             item {
                 Row(
@@ -119,11 +119,11 @@ fun Counter(
 
             item {
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 12.dp),
-
-                    ) {
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 12.dp),
+                ) {
                     CategoryDropdownField(
                         onAction = entrySavingViewModel::onAction,
                         entrySavingStates = entrySavingStates,
@@ -149,7 +149,7 @@ fun Counter(
                         entrySavingViewModel.onAction(EntrySavingIntents.SaveData)
                         keyboardController?.hide()
                     },
-                    enabled = entrySavingStates.entrySavingButtonDisabled.not()
+                    enabled = entrySavingStates.entrySavingButtonDisabled.not(),
                 ) {
                     Text(
                         text = stringResource(id = R.string.saveButton),
@@ -163,9 +163,10 @@ fun Counter(
                 is EntryListDisplayingStates.Loading -> {
                     item {
                         Box(
-                            modifier = Modifier
-                                .fillParentMaxHeight(0.4f)
-                                .fillMaxWidth(),
+                            modifier =
+                                Modifier
+                                    .fillParentMaxHeight(0.4f)
+                                    .fillMaxWidth(),
                             contentAlignment = Alignment.Center,
                         ) {
                             CircularProgressIndicator(
@@ -180,7 +181,7 @@ fun Counter(
                         currentScreen = Screens.COUNTER,
                         data = states.data,
                         onAction = entryListDisplayingViewModel::onAction,
-                        sharedPrefsMain = sharedPrefsMain
+                        sharedPrefsMain = sharedPrefsMain,
                     )
                 }
 
@@ -214,7 +215,7 @@ fun Counter(
     if (entryListDisplayingStates is EntryListDisplayingStates.Success) {
         EntryListBottomSheet(
             data = (entryListDisplayingStates as EntryListDisplayingStates.Success).data,
-            onAction = entryListDisplayingViewModel::onAction
+            onAction = entryListDisplayingViewModel::onAction,
         )
     }
 

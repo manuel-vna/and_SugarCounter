@@ -428,80 +428,83 @@ class EntrySavingViewModelTest {
         }
 
     @Test
-    fun nameConflictStaysVisibleUntilDismissedAndPreservesTheForm() = runTest {
-        every { checkForDefaultSavingValuesUseCase(any()) } returns false
-        every { checkUserInputUseCase(any()) } returns CheckUserInputResult.InputDataComplete
-        coEvery { saveProductInDatabaseUseCase(any(), any()) } returns SaveResult.NameConflict
-        viewModel.onAction(EntrySavingIntents.EditOfCategoryField("Smarties", false))
-        viewModel.onAction(EntrySavingIntents.ChangeEntryFieldGramPerHundred("20"))
-        viewModel.onAction(EntrySavingIntents.ChangeEntryFieldQuantity("50"))
-        advanceUntilIdle()
-        val before = viewModel.entrySavingStates.value
+    fun nameConflictStaysVisibleUntilDismissedAndPreservesTheForm() =
+        runTest {
+            every { checkForDefaultSavingValuesUseCase(any()) } returns false
+            every { checkUserInputUseCase(any()) } returns CheckUserInputResult.InputDataComplete
+            coEvery { saveProductInDatabaseUseCase(any(), any()) } returns SaveResult.NameConflict
+            viewModel.onAction(EntrySavingIntents.EditOfCategoryField("Smarties", false))
+            viewModel.onAction(EntrySavingIntents.ChangeEntryFieldGramPerHundred("20"))
+            viewModel.onAction(EntrySavingIntents.ChangeEntryFieldQuantity("50"))
+            advanceUntilIdle()
+            val before = viewModel.entrySavingStates.value
 
-        viewModel.onAction(EntrySavingIntents.SaveData)
-        advanceUntilIdle()
+            viewModel.onAction(EntrySavingIntents.SaveData)
+            advanceUntilIdle()
 
-        assertEquals(before.copy(savingProcessProductNameConflict = true), viewModel.entrySavingStates.value)
+            assertEquals(before.copy(savingProcessProductNameConflict = true), viewModel.entrySavingStates.value)
 
-        viewModel.onAction(EntrySavingIntents.DismissProductNameConflictAlert)
-        advanceUntilIdle()
-        assertEquals(before, viewModel.entrySavingStates.value)
-        coVerify(exactly = 0) { saveEntryInDatabaseUseCase(any()) }
-    }
+            viewModel.onAction(EntrySavingIntents.DismissProductNameConflictAlert)
+            advanceUntilIdle()
+            assertEquals(before, viewModel.entrySavingStates.value)
+            coVerify(exactly = 0) { saveEntryInDatabaseUseCase(any()) }
+        }
 
     @Test
-    fun repeatedUnknownScansKeepCardVisibleUntilLocalOrApiMatch() = runTest {
-        mockkStatic(Context::hasInternetAccess)
-        try {
-            every { mockContext.hasInternetAccess() } returns true
-            coEvery { getDataFromApiUseCase("123") } returns GetEntryByApiResult.ProductNotFound
-            coEvery { mockScanBarcodeUseCase() } returns ScanResult.ScanResultNoEntryInDbForBarcode("123")
+    fun repeatedUnknownScansKeepCardVisibleUntilLocalOrApiMatch() =
+        runTest {
+            mockkStatic(Context::hasInternetAccess)
+            try {
+                every { mockContext.hasInternetAccess() } returns true
+                coEvery { getDataFromApiUseCase("123") } returns GetEntryByApiResult.ProductNotFound
+                coEvery { mockScanBarcodeUseCase() } returns ScanResult.ScanResultNoEntryInDbForBarcode("123")
 
-            repeat(2) {
+                repeat(2) {
+                    viewModel.onAction(EntrySavingIntents.ScanBarcode)
+                    advanceUntilIdle()
+                    assertEquals(true, viewModel.entrySavingStates.value.showBarcodeNotFoundCard)
+                }
+
+                coEvery { getDataFromApiUseCase("123") } returns
+                    GetEntryByApiResult.ProductFound(GramCountMode.PerHundred, "Apple", 10.0, null)
+                viewModel.onAction(EntrySavingIntents.ScanBarcode)
+                advanceUntilIdle()
+                assertEquals(false, viewModel.entrySavingStates.value.showBarcodeNotFoundCard)
+
+                every { mockContext.hasInternetAccess() } returns false
                 viewModel.onAction(EntrySavingIntents.ScanBarcode)
                 advanceUntilIdle()
                 assertEquals(true, viewModel.entrySavingStates.value.showBarcodeNotFoundCard)
+
+                coEvery { mockScanBarcodeUseCase() } returns ScanResult.FoundProductForBarcode("Pear", "456")
+                coEvery { getEntryByCategoryUseCase("Pear") } returns GetEntryByCategoryResult.NoEntryFound
+                viewModel.onAction(EntrySavingIntents.ScanBarcode)
+                advanceUntilIdle()
+                assertEquals(false, viewModel.entrySavingStates.value.showBarcodeNotFoundCard)
+            } finally {
+                unmockkStatic(Context::hasInternetAccess)
             }
-
-            coEvery { getDataFromApiUseCase("123") } returns
-                GetEntryByApiResult.ProductFound(GramCountMode.PerHundred, "Apple", 10.0, null)
-            viewModel.onAction(EntrySavingIntents.ScanBarcode)
-            advanceUntilIdle()
-            assertEquals(false, viewModel.entrySavingStates.value.showBarcodeNotFoundCard)
-
-            every { mockContext.hasInternetAccess() } returns false
-            viewModel.onAction(EntrySavingIntents.ScanBarcode)
-            advanceUntilIdle()
-            assertEquals(true, viewModel.entrySavingStates.value.showBarcodeNotFoundCard)
-
-            coEvery { mockScanBarcodeUseCase() } returns ScanResult.FoundProductForBarcode("Pear", "456")
-            coEvery { getEntryByCategoryUseCase("Pear") } returns GetEntryByCategoryResult.NoEntryFound
-            viewModel.onAction(EntrySavingIntents.ScanBarcode)
-            advanceUntilIdle()
-            assertEquals(false, viewModel.entrySavingStates.value.showBarcodeNotFoundCard)
-        } finally {
-            unmockkStatic(Context::hasInternetAccess)
         }
-    }
 
     @Test
-    fun knownBarcodeIsSavedWithoutGramDataOnlyWhenSaveIsPressed() = runTest {
-        coEvery { mockScanBarcodeUseCase() } returns ScanResult.FoundProductForBarcode("Apple", "00123")
-        coEvery { getEntryByCategoryUseCase("Apple") } returns GetEntryByCategoryResult.NoEntryFound
-        every { checkForDefaultSavingValuesUseCase(any()) } returns false
-        every { checkUserInputUseCase(any()) } returns CheckUserInputResult.NoGramDataGivenButCategoryGiven
+    fun knownBarcodeIsSavedWithoutGramDataOnlyWhenSaveIsPressed() =
+        runTest {
+            coEvery { mockScanBarcodeUseCase() } returns ScanResult.FoundProductForBarcode("Apple", "00123")
+            coEvery { getEntryByCategoryUseCase("Apple") } returns GetEntryByCategoryResult.NoEntryFound
+            every { checkForDefaultSavingValuesUseCase(any()) } returns false
+            every { checkUserInputUseCase(any()) } returns CheckUserInputResult.NoGramDataGivenButCategoryGiven
 
-        viewModel.onAction(EntrySavingIntents.ScanBarcode)
-        advanceUntilIdle()
-        coVerify(exactly = 0) { saveProductInDatabaseUseCase(any(), any()) }
+            viewModel.onAction(EntrySavingIntents.ScanBarcode)
+            advanceUntilIdle()
+            coVerify(exactly = 0) { saveProductInDatabaseUseCase(any(), any()) }
 
-        viewModel.onAction(EntrySavingIntents.SaveData)
-        advanceUntilIdle()
-        coVerify(exactly = 0) { saveEntryInDatabaseUseCase(any()) }
-        coVerify(exactly = 1) {
-            saveProductInDatabaseUseCase(match { it.barcodeNumber == "00123" }, any())
+            viewModel.onAction(EntrySavingIntents.SaveData)
+            advanceUntilIdle()
+            coVerify(exactly = 0) { saveEntryInDatabaseUseCase(any()) }
+            coVerify(exactly = 1) {
+                saveProductInDatabaseUseCase(match { it.barcodeNumber == "00123" }, any())
+            }
         }
-    }
 
     @Test
     fun testEntrySavingIntentsClearInputFields() =

@@ -34,14 +34,13 @@ fun EntryGroup.toIntModel(): EntryGroupInt =
 
 fun List<EntryGroup>.toIntModel(): List<EntryGroupInt> = map { it.toIntModel() }
 
-fun DayStatus.toBackgroundColor(): Color {
-    return when (this) {
+fun DayStatus.toBackgroundColor(): Color =
+    when (this) {
         DayStatus.LIMIT_OK -> Color(0xFF81C784)
         DayStatus.LIMIT_BREACHED -> Color(0xFFE57373)
         DayStatus.SPECIAL -> Color(0xFFFFF176)
         DayStatus.NO_DATA -> Color(0xFFE0E0E0)
     }
-}
 
 fun DayOfWeek.toMondayBasedIndex(): Int {
     return value - 1 // Monday = 0 ... Sunday = 6

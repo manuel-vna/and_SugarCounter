@@ -11,6 +11,6 @@ data class FoodApiRetrievalState(
     data class Nutriments(
         val sugars100g: Double = 0.0,
         val sugarsServing: Double = 0.0,
-        val sugarsUnit: String = ""
+        val sugarsUnit: String = "",
     )
 }

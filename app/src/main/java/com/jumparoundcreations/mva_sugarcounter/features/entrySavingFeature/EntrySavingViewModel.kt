@@ -57,7 +57,7 @@ class EntrySavingViewModel(
     private val _scanUiEvents = MutableSharedFlow<ScanUiEvents>()
     val scanUiEvents = _scanUiEvents.asSharedFlow()
 
-    private val _entrySavingStates = MutableStateFlow(EntrySavingStates() )
+    private val _entrySavingStates = MutableStateFlow(EntrySavingStates())
     val entrySavingStates = _entrySavingStates.asStateFlow()
 
     fun onAction(action: EntrySavingIntents) {
@@ -179,9 +179,10 @@ class EntrySavingViewModel(
                     actionSetBarcodeState(result.barcode)
 
                     if (context.hasInternetAccess()) {
-                        val apiResult = getDataFromApiUseCase(
-                            barcode = result.barcode
-                        )
+                        val apiResult =
+                            getDataFromApiUseCase(
+                                barcode = result.barcode,
+                            )
 
                         if (entrySavingStates.value.barcodeNumber != result.barcode) return@launch
                         when (apiResult) {
@@ -190,13 +191,13 @@ class EntrySavingViewModel(
                                 _entrySavingStates.update { current ->
                                     current.copy(
                                         entryFieldGramPerHundred =
-                                        apiResult.gramPerHundred?.toString() ?: "",
+                                            apiResult.gramPerHundred?.toString() ?: "",
                                         entryFieldGramPerPiece =
-                                        apiResult.gramPerPiece?.toString() ?: "",
+                                            apiResult.gramPerPiece?.toString() ?: "",
                                         entryFieldQuantity = "",
                                         entryFieldAmount = "",
                                         gramCountModeTabIndex =
-                                        if (apiResult.entryType == GramCountMode.PerHundred) 0 else 1,
+                                            if (apiResult.entryType == GramCountMode.PerHundred) 0 else 1,
                                     )
                                 }
                                 _scanUiEvents.emit(value = ScanUiEvents.ScanResultNoEntryInDbForBarcode)
@@ -253,7 +254,7 @@ class EntrySavingViewModel(
                             entryFieldGramPerHundred = "",
                             entryFieldGramPerPiece = "",
                             entryFieldQuantity = "",
-                            entryFieldAmount = ""
+                            entryFieldAmount = "",
                         )
                     }
                 }
@@ -388,11 +389,12 @@ class EntrySavingViewModel(
         if (entrySavingStates.savingProduct) return
 
         // Default to one piece for saving without changing the amount shown in the entrySavingStates.
-        val entry = if (checkForDefaultSavingValuesUseCase(entrySavingStates)) {
-            entrySavingStates.copy(entryFieldAmount = EntrySavingConstants.DEFAULT_PER_PIECE_VALUE)
-        } else {
-            entrySavingStates
-        }
+        val entry =
+            if (checkForDefaultSavingValuesUseCase(entrySavingStates)) {
+                entrySavingStates.copy(entryFieldAmount = EntrySavingConstants.DEFAULT_PER_PIECE_VALUE)
+            } else {
+                entrySavingStates
+            }
         val input = checkUserInputUseCase(entry)
         if (input == CheckUserInputResult.NoCategoryGiven) {
             _entrySavingStates.update { it.copy(savingProcessMissingCategoryData = true) }
@@ -423,10 +425,11 @@ class EntrySavingViewModel(
                     )
                 }
                 if (input == CheckUserInputResult.InputDataComplete) {
-                    val threshold = withContext(Dispatchers.IO) {
-                        saveEntryInDatabaseUseCase(entry)
-                        checkDailyGramThresholdUseCase(entry)
-                    }
+                    val threshold =
+                        withContext(Dispatchers.IO) {
+                            saveEntryInDatabaseUseCase(entry)
+                            checkDailyGramThresholdUseCase(entry)
+                        }
                     if (threshold == CheckThresholdResult.DailyThresholdBreached) {
                         _entrySavingStates.update { it.copy(savingProcessDailyGramThreshold = threshold) }
                     }

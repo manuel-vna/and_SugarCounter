@@ -43,7 +43,7 @@ fun NavigationGraph(
             Counter(
                 context = context,
                 snackbarHostState = snackbarHostState,
-                entryListDisplayingViewModel = entryListDisplayingViewModel
+                entryListDisplayingViewModel = entryListDisplayingViewModel,
             )
         }
         composable(route = BottomNavItem.SugarHistory.screenRoute) {

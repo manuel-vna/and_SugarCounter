@@ -70,8 +70,7 @@ fun RowScope.CategoryDropdownField(
                         width = 1.8.dp,
                         shape = RoundedCornerShape(15.dp),
                         color = Color.Transparent,
-                    )
-                    .semantics {
+                    ).semantics {
                         contentDescription = accessibilityCategoryInputField
                     },
             value = entrySavingStates.categoryInField,
@@ -117,10 +116,11 @@ fun RowScope.CategoryDropdownField(
                 }
             },
             supportingText = {
-                if (entrySavingStates.isProductNameTooLong)
+                if (entrySavingStates.isProductNameTooLong) {
                     Text(stringResource(R.string.categoryMaxInput))
+                }
             },
-            isError = entrySavingStates.isProductNameTooLong
+            isError = entrySavingStates.isProductNameTooLong,
         )
 
         AnimatedVisibility(visible = entrySavingStates.categoryDropdownExpanded) {
@@ -187,8 +187,7 @@ fun CategoryItems(
                 .fillMaxWidth()
                 .clickable {
                     onSelect(title)
-                }
-                .padding(10.dp),
+                }.padding(10.dp),
     ) {
         Text(text = title, fontSize = 16.sp)
     }

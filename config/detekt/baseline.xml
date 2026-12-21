@@ -2,132 +2,169 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>CyclomaticComplexMethod:CounterTabRowUI.kt$@Composable fun TabRow( onAction: (EntrySavingIntents) -&gt; Unit, entrySavingStates: EntrySavingStates, )</ID>
-    <ID>CyclomaticComplexMethod:EntryListDisplayingViewModel.kt$EntryListDisplayingViewModel$fun onAction(action: EntryListDisplayingIntents)</ID>
-    <ID>CyclomaticComplexMethod:EntryListUI.kt$fun LazyListScope.entryListItems( currentScreen: Screens, data: SuccessData, onAction: (EntryListDisplayingIntents) -&gt; Unit, sharedPrefsMain: SharedPreferences, )</ID>
-    <ID>CyclomaticComplexMethod:EntrySavingViewModel.kt$EntrySavingViewModel$fun onAction(action: EntrySavingIntents)</ID>
-    <ID>EmptyKtFile:SettingsDonationUI.kt$.SettingsDonationUI.kt</ID>
-    <ID>LongMethod:CategoryUI.kt$@Composable fun CategoryList( categoryVM: CategoryVM, categories: Map&lt;Char, List&lt;Category&gt;&gt;, deletionCheckboxes: CategoryStates, scrollState: LazyListState, )</ID>
-    <ID>LongMethod:CounterDropdownFieldUI.kt$@Composable fun RowScope.CategoryDropdownField( context: Context, onAction: (EntrySavingIntents) -&gt; Unit, entrySavingStates: EntrySavingStates, keyboardController: SoftwareKeyboardController?, )</ID>
-    <ID>LongMethod:CounterTabRowUI.kt$@Composable fun TabRow( onAction: (EntrySavingIntents) -&gt; Unit, entrySavingStates: EntrySavingStates, )</ID>
-    <ID>LongMethod:CounterUI.kt$@Composable fun Counter( context: Context, snackbarHostState: SnackbarHostState, entrySavingViewModel: EntrySavingViewModel = koinViewModel(), entryListDisplayingViewModel: EntryListDisplayingViewModel, sharedPrefsMain: SharedPreferences = koinInject(), )</ID>
-    <ID>LongMethod:EntryListItemUI.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun EntryListItemUI( data: SuccessData, onAction: (EntryListDisplayingIntents) -&gt; Unit, )</ID>
-    <ID>LongMethod:EntryListUI.kt$fun LazyListScope.entryListItems( currentScreen: Screens, data: SuccessData, onAction: (EntryListDisplayingIntents) -&gt; Unit, sharedPrefsMain: SharedPreferences, )</ID>
-    <ID>LongMethod:HistoryLineChartUI.kt$@Composable fun LineChart( context: Context, savedSugarCountGrouped: List&lt;EntryGroupInt&gt;, sharedPrefsMain: SharedPreferences = koinInject(), )</ID>
-    <ID>LongMethod:SettingsIntroductionPagesUI.kt$OnboardingPage1$@Composable override fun Content(paddingValues: PaddingValues)</ID>
-    <ID>LongMethod:SettingsIntroductionPagesUI.kt$OnboardingPage2$@Composable override fun Content(paddingValues: PaddingValues)</ID>
-    <ID>LongParameterList:CounterTabRowFieldsUI.kt$( valueGram: String, valueQuantity: String, accessibilityGramTextField: String, accessibilityGramTextFieldConsumed: String, labelGramField: String, labelQuantityField: String, onValueChangeGramField: (String) -&gt; Unit, onValueChangeQuantityField: (String) -&gt; Unit, onClearGramField: () -&gt; Unit, onClearQuantityField: () -&gt; Unit, quantityFieldPlaceholder: String, )</ID>
-    <ID>LongParameterList:DaoAppDatabase.kt$DaoAppDatabase$( id: Int, gramPerHundred: Double?, gramPerPiece: Double?, quantity: Double?, amount: Double?, gramTotal: Double?, )</ID>
-    <ID>LongParameterList:EditDatabaseEntryUseCase.kt$EditDatabaseEntryUseCase$( sugarEntryID: Int, sugarEntryType: GramCountMode, oldCategory: String, newCategory: String, newGramPerHundred: Double?, newGramPerPiece: Double?, newQuantity: Double?, newAmount: Double?, )</ID>
-    <ID>LongParameterList:EntrySavingViewModel.kt$EntrySavingViewModel$( private val context: Context, private val scanBarcodeUseCase: ScanBarcodeUseCase, private val getEntryByCategoryUseCase: GetEntryByCategoryUseCase, private val getEntryFromApiUseCase: GetEntryFromApiUseCase, private val saveEntryInDatabaseUseCase: SaveEntryInDatabaseUseCase, private val saveCategoryInDatabaseUseCase: SaveCategoryInDatabaseUseCase, private val checkUserInputUseCase: CheckUserInputUseCase, private val checkForDefaultSavingValuesUseCase: CheckForDefaultSavingValuesUseCase, private val displayAllCategoriesUseCase: DisplayAllCategoriesUseCase, private val checkDailyGramThresholdUseCase: CheckDailyGramThresholdUseCase, )</ID>
-    <ID>LongParameterList:HistoryLineChartUI.kt$( graphDataElement: GraphData, textMeasurer: TextMeasurer, styleSmall: TextStyle, onePercentWidth: Float, previousTotalValue: Int, // Double onePercentHeight: Float, heightDataPoint: Float, xAxisPointHorizontalLines: Float, )</ID>
-    <ID>LongParameterList:HistoryLineChartUI.kt$( horizontalLinesCount: Int, drawColor: Color, oneWidthSection: Float, oneHeightSection: Float, sizeGraphDataList: Int, barWidthPix: Float, )</ID>
-    <ID>LongParameterList:HistoryLineChartUI.kt$( lineGraphYAxisTag: List&lt;String&gt;, onePercentWidth: Float, oneHeightSection: Float, onePercentHeight: Float, textMeasurer: TextMeasurer, styleBig: TextStyle, styleSmall: TextStyle, )</ID>
-    <ID>LongParameterList:HistoryLineChartUI.kt$( sharedPrefsMain: SharedPreferences, onePercentHeight: Float, thresholdLineColor: Color, oneWidthSection: Float, sizeGraphDataList: Int, barWidthPix: Float, )</ID>
-    <ID>LongParameterList:HistoryLineChartUI.kt$( textMeasurer: TextMeasurer, graphDataElement: GraphData, styleSmall: TextStyle, xAxisPointVerticalLines: Float, onePercentWidth: Float, oneHeightSection: Float, )</ID>
-    <ID>LongParameterList:SharedAlertDialogDoubleBtnUI.kt$( dialogTitle: String, dialogDescription: String, confirmBtnText: String, confirmBtnAction: () -&gt; Unit, dismissBtnText: String, dismissBtnAction: () -&gt; Unit, onDismissRequest: () -&gt; Unit, )</ID>
-    <ID>MagicNumber:AppDatabase.kt$AppDatabase.Companion.&lt;no name provided&gt;$10</ID>
-    <ID>MagicNumber:AppDatabase.kt$AppDatabase.Companion.&lt;no name provided&gt;$11</ID>
-    <ID>MagicNumber:AppDatabase.kt$AppDatabase.Companion.&lt;no name provided&gt;$12</ID>
-    <ID>MagicNumber:AppDatabase.kt$AppDatabase.Companion.&lt;no name provided&gt;$8</ID>
-    <ID>MagicNumber:AppDatabase.kt$AppDatabase.Companion.&lt;no name provided&gt;$9</ID>
-    <ID>MagicNumber:CalendarUI.kt$0.35f</ID>
-    <ID>MagicNumber:CalendarUI.kt$11</ID>
-    <ID>MagicNumber:CalendarUI.kt$42</ID>
-    <ID>MagicNumber:CalendarUI.kt$50</ID>
-    <ID>MagicNumber:CalendarUI.kt$7</ID>
-    <ID>MagicNumber:CategoryVM.kt$CategoryVM$150</ID>
-    <ID>MagicNumber:Color.kt$0xFF625b71</ID>
-    <ID>MagicNumber:Color.kt$0xff365854</ID>
-    <ID>MagicNumber:Color.kt$0xff4a4b7b</ID>
-    <ID>MagicNumber:Color.kt$0xffa81712</ID>
-    <ID>MagicNumber:Color.kt$0xffc0f4ee</ID>
-    <ID>MagicNumber:Color.kt$0xffe3e4fd</ID>
-    <ID>MagicNumber:CounterUI.kt$0.4f</ID>
-    <ID>MagicNumber:CounterUI.kt$33</ID>
-    <ID>MagicNumber:CustomExtensions.kt$0xFF81C784</ID>
-    <ID>MagicNumber:CustomExtensions.kt$0xFFE0E0E0</ID>
-    <ID>MagicNumber:CustomExtensions.kt$0xFFE57373</ID>
-    <ID>MagicNumber:CustomExtensions.kt$0xFFFFF176</ID>
-    <ID>MagicNumber:DoubleExtensions.kt$10</ID>
-    <ID>MagicNumber:EditDatabaseEntryUseCase.kt$EditDatabaseEntryUseCase$100.0</ID>
-    <ID>MagicNumber:EntryListItemUI.kt$0.1F</ID>
-    <ID>MagicNumber:EntryListItemUI.kt$0.1f</ID>
-    <ID>MagicNumber:EntryListUI.kt$3f</ID>
-    <ID>MagicNumber:EntryListUI.kt$50</ID>
-    <ID>MagicNumber:EntryListUI.kt$6f</ID>
-    <ID>MagicNumber:EntrySavingStates.kt$EntrySavingStates$1000</ID>
-    <ID>MagicNumber:ExportData.kt$ExportData$10</ID>
-    <ID>MagicNumber:GetGramSummaryPerDateUseCase.kt$GetGramSummaryPerDateUseCase$31557600L</ID>
-    <ID>MagicNumber:HelperMethods.kt$HelperMethods.Companion$365</ID>
-    <ID>MagicNumber:HelperMethods.kt$HelperMethods.Companion$4</ID>
-    <ID>MagicNumber:HelperMethods.kt$HelperMethods.Companion$86400</ID>
-    <ID>MagicNumber:HistoryLineChartUI.kt$10</ID>
-    <ID>MagicNumber:HistoryLineChartUI.kt$100</ID>
-    <ID>MagicNumber:HistoryLineChartUI.kt$18</ID>
-    <ID>MagicNumber:HistoryLineChartUI.kt$20</ID>
-    <ID>MagicNumber:HistoryLineChartUI.kt$33</ID>
-    <ID>MagicNumber:HistoryLineChartUI.kt$5</ID>
-    <ID>MagicNumber:HistoryLineChartUI.kt$50</ID>
-    <ID>MagicNumber:HistoryLineChartUI.kt$6</ID>
-    <ID>MagicNumber:HistoryLineChartUI.kt$60</ID>
-    <ID>MagicNumber:HistoryLineChartUI.kt$90</ID>
-    <ID>MagicNumber:InputFilters.kt$InputFilters.Companion$100.0</ID>
-    <ID>MagicNumber:InputFilters.kt$InputFilters.Companion$1000.0</ID>
-    <ID>MagicNumber:ReuseEntryForTodayUseCase.kt$ReuseEntryForTodayUseCase$1000</ID>
-    <ID>MagicNumber:SaveEntryInDatabaseUseCase.kt$SaveEntryInDatabaseUseCase$100.0</ID>
-    <ID>MagicNumber:SettingsEntriesDeletion.kt$3</ID>
-    <ID>MagicNumber:SettingsEntriesDeletion.kt$4</ID>
-    <ID>MagicNumber:SettingsEntriesDeletion.kt$5</ID>
-    <ID>MagicNumber:SettingsEntriesDeletion.kt$6</ID>
-    <ID>MagicNumber:SettingsEntriesDeletion.kt$7</ID>
-    <ID>MagicNumber:SettingsEntriesDeletion.kt$8</ID>
-    <ID>MagicNumber:SettingsEntriesDeletion.kt$8f</ID>
-    <ID>MagicNumber:SettingsExportDataUI.kt$0.5F</ID>
-    <ID>MagicNumber:SettingsExportDataUI.kt$0.5f</ID>
-    <ID>MagicNumber:SettingsFaqUI.kt$33</ID>
-    <ID>MagicNumber:SettingsImprintUI.kt$255</ID>
-    <ID>MagicNumber:SettingsPrivacyPolicyUI.kt$255</ID>
-    <ID>MagicNumber:SettingsSharedSliderThresholdUI.kt$100f</ID>
-    <ID>MagicNumber:SettingsVM.kt$SettingsVM$3</ID>
-    <ID>MagicNumber:SettingsVM.kt$SettingsVM$50</ID>
-    <ID>MaxLineLength:AppDatabase.kt$AppDatabase.Companion.&lt;no name provided&gt;$db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_category_table_category` ON `category_table` (`category`)")</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt$EntryListDisplayingViewModel$entryList = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entriesGroupedPerDayUnfilteredHistory</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt$EntryListDisplayingViewModel$entrySugar = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entryInCardItem</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt$EntryListDisplayingViewModel$newAmount = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueAmount.toDoubleFormattedOrNull()</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt$EntryListDisplayingViewModel$newCategory = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueCategory</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt$EntryListDisplayingViewModel$newGramPerHundred = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueGramPerHundred.toDoubleFormattedOrNull()</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt$EntryListDisplayingViewModel$newGramPerPiece = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueGramPerPiece.toDoubleFormattedOrNull()</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt$EntryListDisplayingViewModel$newQuantity = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueQuantity.toDoubleFormattedOrNull()</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt$EntryListDisplayingViewModel$oldCategory = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entryInCardItem.category</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt$EntryListDisplayingViewModel$searchFieldShown = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.searchFieldShown.not()</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt$EntryListDisplayingViewModel$searchFieldText = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.searchFieldText</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt$EntryListDisplayingViewModel$sugarEntryID = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entryInCardItem.id</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt$EntryListDisplayingViewModel$sugarEntryType = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entryInCardItem.entryType</ID>
-    <ID>MaxLineLength:ScanBarcodeUseCase.kt$ScanBarcodeUseCase$is ApiException -&gt; statusCode == CommonStatusCodes.CANCELED || statusCode == CommonStatusCodes.INTERNAL_ERROR</ID>
-    <ID>MaxLineLength:ScanBarcodeUseCase.kt$ScanBarcodeUseCase$is MlKitException -&gt; errorCode == MlKitException.CODE_SCANNER_CANCELLED || errorCode == MlKitException.INTERNAL</ID>
-    <ID>MaxLineLength:ScanBarcodeUseCase.kt$ScanBarcodeUseCase$val availabilityResponse = moduleInstallClient.areModulesAvailable(optionalModuleApi).await&lt;ModuleAvailabilityResponse&gt;()</ID>
-    <ID>NestedBlockDepth:EntryListUI.kt$fun LazyListScope.entryListItems( currentScreen: Screens, data: SuccessData, onAction: (EntryListDisplayingIntents) -&gt; Unit, sharedPrefsMain: SharedPreferences, )</ID>
-    <ID>NestedBlockDepth:ExportData.kt$ExportData$@RequiresApi(Build.VERSION_CODES.Q) fun exportEntriesViaMediaStore( context: Context, allEntries: List&lt;SugarEntry&gt;, fileName: String, settingsVM: SettingsVM, header: String, )</ID>
-    <ID>PrintStackTrace:ExportData.kt$ExportData$e</ID>
-    <ID>ReturnCount:EditDatabaseEntryUseCase.kt$EditDatabaseEntryUseCase$private fun calculateGramTotal( entryType: GramCountMode, gramPerHundred: Double?, gramPerPiece: Double?, quantity: Double?, amount: Double?, ): Double?</ID>
-    <ID>ReturnCount:GetEntryFromApiUseCase.kt$GetEntryFromApiUseCase$suspend operator fun invoke(barcode: String): GetEntryByApiResult</ID>
-    <ID>ReturnCount:NetworkExtensions.kt$fun Context.hasInternetAccess(): Boolean</ID>
-    <ID>ReturnCount:SaveEntryInDatabaseUseCase.kt$SaveEntryInDatabaseUseCase$private fun calculateGramTotal(state: EntrySavingStates): Double?</ID>
-    <ID>SwallowedException:SettingsVM.kt$SettingsVM$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:FoodApiService.kt$FoodApiServiceImpl$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:ScanBarcodeUseCase.kt$ScanBarcodeUseCase$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:SettingsVM.kt$SettingsVM$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:StringExtensions.kt$e: Exception</ID>
-    <ID>TooGenericExceptionThrown:EntryGraphDisplayingViewModelTest.kt$EntryGraphDisplayingViewModelTest$throw RuntimeException("Test error")</ID>
-    <ID>TooManyFunctions:DaoAppDatabase.kt$DaoAppDatabase</ID>
-    <ID>TooManyFunctions:EntryListDisplayingViewModel.kt$EntryListDisplayingViewModel : ViewModelKoinComponent</ID>
-    <ID>TooManyFunctions:EntrySavingViewModel.kt$EntrySavingViewModel : ViewModelKoinComponent</ID>
-    <ID>TooManyFunctions:HistoryLineChartUI.kt$com.jumparoundcreations.mva_sugarcounter.ui.components.historyUI.HistoryLineChartUI.kt</ID>
-    <ID>TooManyFunctions:SettingsVM.kt$SettingsVM : ViewModelKoinComponent</ID>
-    <ID>UnusedParameter:EntryCalendarViewModel.kt$EntryCalendarViewModel$action: EntryCalendarIntents</ID>
-    <ID>UnusedParameter:HistoryUI.kt$context: Context</ID>
-    <ID>UnusedPrivateProperty:HistoryUI.kt$val isLandscape = configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE</ID>
-    <ID>UtilityClassWithPublicConstructor:InputFilters.kt$InputFilters</ID>
+    <ID>ComposableParamOrder:ApiBarcodeCard.kt:@Composable fun ApiBarcodeCard</ID>
+    <ID>ComposableParamOrder:CounterUI.kt:@Composable fun Counter</ID>
+    <ID>ComposableParamOrder:SettingsRoute.kt:@Composable fun SettingsRoute</ID>
+    <ID>ComposableParamOrder:Theme.kt:@Composable fun SugarCounterTheme</ID>
+    <ID>CyclomaticComplexMethod:CounterTabRowUI.kt:@Composable fun TabRow</ID>
+    <ID>CyclomaticComplexMethod:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$fun onAction</ID>
+    <ID>CyclomaticComplexMethod:EntryListUI.kt:fun LazyListScope.entryListItems</ID>
+    <ID>CyclomaticComplexMethod:EntrySavingViewModel.kt:EntrySavingViewModel$fun onAction</ID>
+    <ID>EmptyKotlinFile:SettingsDonationUI.kt:.SettingsDonationUI.kt</ID>
+    <ID>LambdaParameterInRestartableEffect:CounterTabRowUI.kt:onAction: (EntrySavingIntents) -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:EntryListItemUI.kt:onAction: (EntryListDisplayingIntents) -&gt; Unit</ID>
+    <ID>LongMethod:CounterTabRowUI.kt:@Composable fun TabRow</ID>
+    <ID>LongMethod:CounterUI.kt:@Composable fun Counter</ID>
+    <ID>LongMethod:EntryListItemUI.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun EntryListItemUI</ID>
+    <ID>LongMethod:EntryListUI.kt:fun LazyListScope.entryListItems</ID>
+    <ID>LongMethod:HistoryLineChartUI.kt:@Composable fun LineChart</ID>
+    <ID>LongMethod:ProductUI.kt:@Composable fun ProductsList</ID>
+    <ID>LongMethod:SettingsIntroductionPagesUI.kt:OnboardingPage1$@Composable override fun Content</ID>
+    <ID>LongMethod:SettingsIntroductionPagesUI.kt:OnboardingPage2$@Composable override fun Content</ID>
+    <ID>MagicNumber:ApiBarcodeCard.kt:0xFFF5F5F5</ID>
+    <ID>MagicNumber:AppDatabase.kt:AppDatabase.Companion.&lt;no name provided&gt;$10</ID>
+    <ID>MagicNumber:AppDatabase.kt:AppDatabase.Companion.&lt;no name provided&gt;$11</ID>
+    <ID>MagicNumber:AppDatabase.kt:AppDatabase.Companion.&lt;no name provided&gt;$12</ID>
+    <ID>MagicNumber:AppDatabase.kt:AppDatabase.Companion.&lt;no name provided&gt;$13</ID>
+    <ID>MagicNumber:AppDatabase.kt:AppDatabase.Companion.&lt;no name provided&gt;$8</ID>
+    <ID>MagicNumber:AppDatabase.kt:AppDatabase.Companion.&lt;no name provided&gt;$9</ID>
+    <ID>MagicNumber:CalendarUI.kt:0.35f</ID>
+    <ID>MagicNumber:CalendarUI.kt:11</ID>
+    <ID>MagicNumber:CalendarUI.kt:42</ID>
+    <ID>MagicNumber:CalendarUI.kt:50</ID>
+    <ID>MagicNumber:CalendarUI.kt:7</ID>
+    <ID>MagicNumber:Color.kt:0xFF625b71</ID>
+    <ID>MagicNumber:Color.kt:0xff365854</ID>
+    <ID>MagicNumber:Color.kt:0xff4a4b7b</ID>
+    <ID>MagicNumber:Color.kt:0xffa81712</ID>
+    <ID>MagicNumber:Color.kt:0xffc0f4ee</ID>
+    <ID>MagicNumber:Color.kt:0xffe3e4fd</ID>
+    <ID>MagicNumber:CounterUI.kt:0.4f</ID>
+    <ID>MagicNumber:CounterUI.kt:33</ID>
+    <ID>MagicNumber:CustomExtensions.kt:0xFF81C784</ID>
+    <ID>MagicNumber:CustomExtensions.kt:0xFFE0E0E0</ID>
+    <ID>MagicNumber:CustomExtensions.kt:0xFFE57373</ID>
+    <ID>MagicNumber:CustomExtensions.kt:0xFFFFF176</ID>
+    <ID>MagicNumber:DoubleExtensions.kt:10</ID>
+    <ID>MagicNumber:EditDatabaseEntryUseCase.kt:EditDatabaseEntryUseCase$100.0</ID>
+    <ID>MagicNumber:EntryListItemUI.kt:0.1F</ID>
+    <ID>MagicNumber:EntryListItemUI.kt:0.1f</ID>
+    <ID>MagicNumber:EntryListUI.kt:3f</ID>
+    <ID>MagicNumber:EntryListUI.kt:50</ID>
+    <ID>MagicNumber:EntryListUI.kt:6f</ID>
+    <ID>MagicNumber:EntrySavingStates.kt:EntrySavingStates$1000</ID>
+    <ID>MagicNumber:ExportData.kt:ExportData$10</ID>
+    <ID>MagicNumber:GetGramSummaryPerDateUseCase.kt:GetGramSummaryPerDateUseCase$31557600L</ID>
+    <ID>MagicNumber:HelperMethods.kt:HelperMethods.Companion$365</ID>
+    <ID>MagicNumber:HelperMethods.kt:HelperMethods.Companion$4</ID>
+    <ID>MagicNumber:HelperMethods.kt:HelperMethods.Companion$86400</ID>
+    <ID>MagicNumber:HistoryLineChartUI.kt:10</ID>
+    <ID>MagicNumber:HistoryLineChartUI.kt:100</ID>
+    <ID>MagicNumber:HistoryLineChartUI.kt:18</ID>
+    <ID>MagicNumber:HistoryLineChartUI.kt:20</ID>
+    <ID>MagicNumber:HistoryLineChartUI.kt:33</ID>
+    <ID>MagicNumber:HistoryLineChartUI.kt:5</ID>
+    <ID>MagicNumber:HistoryLineChartUI.kt:50</ID>
+    <ID>MagicNumber:HistoryLineChartUI.kt:6</ID>
+    <ID>MagicNumber:HistoryLineChartUI.kt:60</ID>
+    <ID>MagicNumber:HistoryLineChartUI.kt:90</ID>
+    <ID>MagicNumber:InputFilters.kt:InputFilters.Companion$100.0</ID>
+    <ID>MagicNumber:InputFilters.kt:InputFilters.Companion$1000.0</ID>
+    <ID>MagicNumber:ProductVM.kt:ProductVM$150</ID>
+    <ID>MagicNumber:ReuseEntryForTodayUseCase.kt:ReuseEntryForTodayUseCase$1000</ID>
+    <ID>MagicNumber:SaveEntryInDatabaseUseCase.kt:SaveEntryInDatabaseUseCase$100.0</ID>
+    <ID>MagicNumber:SettingsEntriesDeletion.kt:3</ID>
+    <ID>MagicNumber:SettingsEntriesDeletion.kt:4</ID>
+    <ID>MagicNumber:SettingsEntriesDeletion.kt:5</ID>
+    <ID>MagicNumber:SettingsEntriesDeletion.kt:6</ID>
+    <ID>MagicNumber:SettingsEntriesDeletion.kt:7</ID>
+    <ID>MagicNumber:SettingsEntriesDeletion.kt:8</ID>
+    <ID>MagicNumber:SettingsEntriesDeletion.kt:8f</ID>
+    <ID>MagicNumber:SettingsExportDataUI.kt:0.5F</ID>
+    <ID>MagicNumber:SettingsExportDataUI.kt:0.5f</ID>
+    <ID>MagicNumber:SettingsFaqUI.kt:33</ID>
+    <ID>MagicNumber:SettingsImprintUI.kt:255</ID>
+    <ID>MagicNumber:SettingsPrivacyPolicyUI.kt:255</ID>
+    <ID>MagicNumber:SettingsSharedSliderThresholdUI.kt:100f</ID>
+    <ID>MagicNumber:SettingsVM.kt:SettingsVM$3</ID>
+    <ID>MagicNumber:SettingsVM.kt:SettingsVM$50</ID>
+    <ID>MaxLineLength:AppDatabase.kt:AppDatabase.Companion.&lt;no name provided&gt;$db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_category_table_category` ON `category_table` (`category`)")</ID>
+    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$entryList = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entriesGroupedPerDayUnfilteredHistory</ID>
+    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$entrySugar = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entryInCardItem</ID>
+    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$newAmount = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueAmount.toDoubleFormattedOrNull()</ID>
+    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$newCategory = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueCategory</ID>
+    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$newGramPerHundred = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueGramPerHundred.toDoubleFormattedOrNull()</ID>
+    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$newGramPerPiece = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueGramPerPiece.toDoubleFormattedOrNull()</ID>
+    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$newQuantity = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueQuantity.toDoubleFormattedOrNull()</ID>
+    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$oldCategory = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entryInCardItem.category</ID>
+    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$searchFieldShown = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.searchFieldShown.not()</ID>
+    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$searchFieldText = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.searchFieldText</ID>
+    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$sugarEntryID = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entryInCardItem.id</ID>
+    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$sugarEntryType = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entryInCardItem.entryType</ID>
+    <ID>MaxLineLength:ScanBarcodeUseCase.kt:ScanBarcodeUseCase$is ApiException -&gt; statusCode == CommonStatusCodes.CANCELED || statusCode == CommonStatusCodes.INTERNAL_ERROR</ID>
+    <ID>MaxLineLength:ScanBarcodeUseCase.kt:ScanBarcodeUseCase$is MlKitException -&gt; errorCode == MlKitException.CODE_SCANNER_CANCELLED || errorCode == MlKitException.INTERNAL</ID>
+    <ID>MaxLineLength:ScanBarcodeUseCase.kt:ScanBarcodeUseCase$val availabilityResponse = moduleInstallClient.areModulesAvailable(optionalModuleApi).await&lt;ModuleAvailabilityResponse&gt;()</ID>
+    <ID>ModifierMissing:ApiBarcodeCard.kt:@Composable fun ApiBarcodeCard</ID>
+    <ID>ModifierMissing:CalendarUI.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun EntryCalendarFeature</ID>
+    <ID>ModifierMissing:CounterBarcodeScannerUI.kt:@Composable fun RowScope.Barcode</ID>
+    <ID>ModifierMissing:CounterBarcodeScannerUI.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun BarcodeInfoSheet</ID>
+    <ID>ModifierMissing:CounterDatePickerUI.kt:@Composable fun RowScope.ElevatedButton</ID>
+    <ID>ModifierMissing:CounterDropdownFieldUI.kt:@Composable fun CategoryItems</ID>
+    <ID>ModifierMissing:CounterDropdownFieldUI.kt:@Suppress("LongMethod") @Composable fun RowScope.CategoryDropdownField</ID>
+    <ID>ModifierMissing:CounterTabRowFieldsUI.kt:@Composable fun CounterTabRowFieldsUI</ID>
+    <ID>ModifierMissing:CounterTabRowUI.kt:@Composable fun TabRow</ID>
+    <ID>ModifierMissing:CounterUI.kt:@Composable fun Counter</ID>
+    <ID>ModifierMissing:EmptyDataInfo.kt:@Composable fun EmptyDataInfo</ID>
+    <ID>ModifierMissing:HistoryCardsUI.kt:@Composable fun CardsScreen</ID>
+    <ID>ModifierMissing:HistoryLineChartUI.kt:@Composable fun LineChart</ID>
+    <ID>ModifierMissing:HistoryLineChartUI.kt:@Composable fun LineChartState</ID>
+    <ID>ModifierMissing:HistoryTabRowUI.kt:@Composable fun HistoryTabRowUI</ID>
+    <ID>ModifierMissing:HistoryUI.kt:@Composable fun History</ID>
+    <ID>ModifierMissing:MainScreenView.kt:@Composable fun NavigationSideBar</ID>
+    <ID>ModifierMissing:MainScreenView.kt:@OptIn(ExperimentalMaterial3WindowSizeClassApi::class) @Composable fun MainScreenView</ID>
+    <ID>ModifierMissing:NavigationComponents.kt:@Composable fun BottomNavigation</ID>
+    <ID>ModifierMissing:ProductScrollHelper.kt:@Composable fun ScrollToSpecificLetter</ID>
+    <ID>ModifierMissing:ProductUI.kt:@Composable fun ProductsList</ID>
+    <ID>ModifierMissing:SettingsExportDataUI.kt:@Composable fun ExportProgressIndicator</ID>
+    <ID>ModifierMissing:SettingsFaqUI.kt:@Composable fun FAQScreen</ID>
+    <ID>ModifierMissing:SettingsFaqUI.kt:@Composable fun FaqItem</ID>
+    <ID>ModifierMissing:SettingsImprintUI.kt:@Composable fun ImprintUI</ID>
+    <ID>ModifierMissing:SettingsIntroductionUI.kt:@Composable fun OnboardingUI</ID>
+    <ID>ModifierMissing:SettingsPrivacyPolicyUI.kt:@Composable fun PrivacyPolicyUI</ID>
+    <ID>ModifierMissing:SettingsScreen.kt:@Composable fun SettingsScreen</ID>
+    <ID>ModifierMissing:SettingsSectionBoxUI.kt:@Composable fun SettingsSectionBoxUI</ID>
+    <ID>ModifierMissing:SettingsSharedSliderThresholdUI.kt:@Composable fun SettingsSharedSliderThreshold</ID>
+    <ID>ModifierMissing:SettingsTermsAndConditionsUI.kt:@Composable fun TermsAndConditionsUI</ID>
+    <ID>ModifierMissing:SettingsThirdPartyLibrariesUI.kt:@Composable fun SettingsThirdPartyLibrariesUI</ID>
+    <ID>ModifierMissing:SettingsUI.kt:@Composable fun SettingsUI</ID>
+    <ID>ModifierMissing:SettingsUI.kt:@Composable fun SettingsVersionCode</ID>
+    <ID>ModifierMissing:SharedTopAppBar.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun SharedTopAppBar</ID>
+    <ID>MultipleEmitters:EmptyDataInfo.kt:@Composable fun EmptyDataInfo</ID>
+    <ID>MultipleEmitters:SettingsSectionBoxUI.kt:@Composable fun SettingsSectionBoxUI</ID>
+    <ID>MultipleEmitters:SettingsSharedSliderThresholdUI.kt:@Composable fun SettingsSharedSliderThreshold</ID>
+    <ID>MultipleEmitters:SettingsUI.kt:@Composable fun SettingsVersionCode</ID>
+    <ID>PrintStackTrace:ExportData.kt:ExportData$e</ID>
+    <ID>ReturnCount:EditDatabaseEntryUseCase.kt:EditDatabaseEntryUseCase$private fun calculateGramTotal: Double?</ID>
+    <ID>ReturnCount:GetDataFromApiUseCase.kt:GetDataFromApiUseCase$suspend operator fun invoke: GetEntryByApiResult</ID>
+    <ID>ReturnCount:GetEntryFromApiUseCase.kt:GetEntryFromApiUseCase$suspend operator fun invoke: GetEntryByApiResult</ID>
+    <ID>ReturnCount:NetworkExtensions.kt:fun Context.hasInternetAccess: Boolean</ID>
+    <ID>ReturnCount:RefreshProductMetadataUseCase.kt:RefreshProductMetadataUseCase$suspend operator fun invoke</ID>
+    <ID>ReturnCount:SaveEntryInDatabaseUseCase.kt:SaveEntryInDatabaseUseCase$private fun calculateGramTotal: Double?</ID>
+    <ID>SwallowedException:SettingsVM.kt:SettingsVM$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:FoodApiService.kt:FoodApiServiceImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ScanBarcodeUseCase.kt:ScanBarcodeUseCase$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SettingsVM.kt:SettingsVM$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:StringExtensions.kt:e: Exception</ID>
+    <ID>TooGenericExceptionThrown:EntryGraphDisplayingViewModelTest.kt:EntryGraphDisplayingViewModelTest$throw RuntimeException("Test error")</ID>
+    <ID>TooManyFunctions:DaoAppDatabase.kt:DaoAppDatabase</ID>
+    <ID>TooManyFunctions:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel : ViewModelKoinComponent</ID>
+    <ID>TooManyFunctions:EntrySavingViewModel.kt:EntrySavingViewModel : ViewModelKoinComponent</ID>
+    <ID>TooManyFunctions:SettingsVM.kt:SettingsVM : ViewModelKoinComponent</ID>
+    <ID>UtilityClassWithPublicConstructor:InputFilters.kt:InputFilters</ID>
+    <ID>ViewModelForwarding:CalendarUI.kt:DayCell( sharedPrefsMain = sharedPrefsMain, entryCalendarStates = entryCalendarStates, entryCalendarViewModel = entryCalendarViewModel, day = day, onClick = { onDayClick(day) } )</ID>
+    <ID>ViewModelForwarding:CalendarUI.kt:MonthPage( sharedPrefsMain = sharedPrefsMain, entryCalendarStates = entryCalendarStates, entryCalendarViewModel = entryCalendarViewModel, month = month, days = days, onDayClick = { day -&gt; println("Clicked day: ${day.date}") Log.d("EntryCalendarFeature", "Clicked day: ${day.date}") } )</ID>
+    <ID>ViewModelForwarding:CounterUI.kt:ApiBarcodeCard(entrySavingViewModel = entrySavingViewModel)</ID>
+    <ID>ViewModelForwarding:NavigationComponents.kt:Counter( context = context, snackbarHostState = snackbarHostState, entryListDisplayingViewModel = entryListDisplayingViewModel )</ID>
+    <ID>ViewModelForwarding:NavigationComponents.kt:History( context = context, entryListDisplayingViewModel = entryListDisplayingViewModel, )</ID>
   </CurrentIssues>
 </SmellBaseline>
