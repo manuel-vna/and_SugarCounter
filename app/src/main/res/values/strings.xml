@@ -171,4 +171,6 @@
     <string name="accessibility_data_source_info">Data source information</string>
     <string name="data_source_info_title">Data Source Information</string>
     <string name="data_source_info_description">There are two general options the sugar data in this app originated from.\n\nEither you have entered that data by yourself when adding a new sugar entry. Or you have used the ‘Barcode Scanning’ feature at the top of this screen which automatically retrieves sugar data about the product you scanned and additionally you have saved this data without editing it.\n\nThe sugar data of the barcode scanning process is retrieved from Open Food Facts. This is a collaborative project that gathers information and data on food products from around the world from its contributors. If you want to learn more about Open Food Facts you can visit their web page: https://world.openfoodfacts.org/</string>
+    <string name="product_name_conflict_title">Product name already in use</string>
+    <string name="product_name_conflict">A product with the name \"%1$s\" already exists.\n\nTo save a different product under this name, first delete the existing product in \'Products\'.</string>
 </resources>

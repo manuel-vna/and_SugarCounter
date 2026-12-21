@@ -24,6 +24,23 @@ fun CounterUserInformation(
     scanUiEvents: Flow<ScanUiEvents>,
     snackbarHostState: SnackbarHostState,
 ) {
+    if (entrySavingStates.savingProcessProductNameConflict) {
+        ShowAlertDialogSingleBtn(
+            dialogTitle = stringResource(R.string.product_name_conflict_title),
+            dialogDescription = stringResource(
+                R.string.product_name_conflict,
+                entrySavingStates.categoryInField.trim(),
+            ),
+            confirmBtnText = stringResource(android.R.string.ok),
+            confirmBtnAction = {
+                onAction(EntrySavingIntents.DismissProductNameConflictAlert)
+            },
+            onDismissRequest = {
+                onAction(EntrySavingIntents.DismissProductNameConflictAlert)
+            },
+        )
+    }
+
     if (entrySavingStates.savingProcessMissingSugarData) {
         ShowAlertDialogSingleBtn(
             dialogTitle = stringResource(id = R.string.foodType),

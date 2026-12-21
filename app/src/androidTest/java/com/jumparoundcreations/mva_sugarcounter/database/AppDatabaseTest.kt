@@ -127,48 +127,56 @@ class AppDatabaseTest {
 
     @Test
     @Throws(IOException::class)
-    fun migrate12To13WhenProductTableAlreadyHasRows() {
+    fun migrate12To13WithNoCategories() {
+        helper.createDatabase(TEST_DB, 12).close()
+
+        val migrated = helper.runMigrationsAndValidate(TEST_DB, 13, true, AppDatabase.migration_12_13)
+
+        migrated.query("SELECT id FROM product_table").use { assertEquals(0, it.count) }
+        migrated.query("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'category_table'").use {
+            assertEquals(0, it.count)
+        }
+    }
+
+    @Test
+    fun migrate12To13KeepsHighestIdPerBarcodeAndPreservesHistory() {
         val db = helper.createDatabase(TEST_DB, 12)
         db.execSQL(
-            "INSERT INTO category_table (id, category, deletionCheckbox, barcodeNumber) VALUES (1, 'Smarties', 0, '40345512')",
-        )
-        db.execSQL(
-            "INSERT INTO category_table (id, category, deletionCheckbox, barcodeNumber) VALUES (2, 'Biscoff', 0, '7622202295133')",
-        )
-        db.execSQL(
             """
-            CREATE TABLE IF NOT EXISTS `product_table` (
-                `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-                `productName` TEXT NOT NULL,
-                `brand` TEXT NOT NULL,
-                `barcodeNumber` TEXT NOT NULL,
-                `countriesAvailableIn` TEXT NOT NULL,
-                `deletionCheckbox` INTEGER NOT NULL
-            )
+            INSERT INTO category_table (id, category, barcodeNumber, deletionCheckbox)
+            VALUES (1, 'Old', '00123', 0),
+                   (2, 'New', ' 00123 ', 1),
+                   (3, 'Other', '123', 0),
+                   (4, 'Apple', '', 0),
+                   (5, 'Pear', '   ', 0)
             """.trimIndent(),
         )
         db.execSQL(
-            "CREATE UNIQUE INDEX IF NOT EXISTS `index_product_table_productName` ON `product_table` (`productName`)",
-        )
-        db.execSQL(
-            "INSERT INTO product_table " +
-                "(id, productName, brand, barcodeNumber, countriesAvailableIn, deletionCheckbox) " +
-                "VALUES (1, 'Biscoff', 'Lotus', '7622202295133', 'Germany', 0)",
+            "INSERT INTO sugarEntriesTable (currentTimestamp, date, category, entryType) VALUES (1, '2026-01-01', 'Old', 'PerPiece')",
         )
         db.close()
 
-        val dbMigrated = helper.runMigrationsAndValidate(TEST_DB, 13, true, AppDatabase.migration_12_13)
-
-        val cursor = dbMigrated.query("SELECT productName, brand FROM product_table ORDER BY productName ASC")
-        assertEquals(2, cursor.count)
-
-        cursor.moveToFirst()
-        assertEquals("Biscoff", cursor.getString(0))
-        assertEquals("Lotus", cursor.getString(1))
-
-        cursor.moveToNext()
-        assertEquals("Smarties", cursor.getString(0))
-        assertEquals("", cursor.getString(1))
-        cursor.close()
+        val migrated = helper.runMigrationsAndValidate(TEST_DB, 13, true, AppDatabase.migration_12_13)
+        migrated.query(
+            "SELECT id, productName, brand, countriesAvailableIn, deletionCheckbox FROM product_table WHERE barcodeNumber = '00123'",
+        ).use {
+            assertEquals(1, it.count)
+            assertTrue(it.moveToFirst())
+            assertEquals(2, it.getInt(0))
+            assertEquals("New", it.getString(1))
+            assertEquals("", it.getString(2))
+            assertEquals("", it.getString(3))
+            assertEquals(1, it.getInt(4))
+        }
+        migrated.query("SELECT id FROM product_table WHERE barcodeNumber IS NULL").use { assertEquals(2, it.count) }
+        migrated.query("SELECT category FROM sugarEntriesTable").use {
+            assertTrue(it.moveToFirst())
+            assertEquals("Old", it.getString(0))
+        }
+        migrated.execSQL("UPDATE OR IGNORE product_table SET barcodeNumber = '00123' WHERE id = 3")
+        migrated.query("SELECT barcodeNumber FROM product_table WHERE id = 3").use {
+            assertTrue(it.moveToFirst())
+            assertEquals("123", it.getString(0))
+        }
     }
 }

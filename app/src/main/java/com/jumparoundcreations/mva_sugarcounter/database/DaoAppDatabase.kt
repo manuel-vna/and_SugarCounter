@@ -4,7 +4,6 @@ import androidx.lifecycle.LiveData
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
-import androidx.room.Update
 import com.jumparoundcreations.mva_sugarcounter.data.SugarEntry
 import com.jumparoundcreations.mva_sugarcounter.data.historyData.DateGramSummary
 import com.jumparoundcreations.mva_sugarcounter.data.productData.Product
@@ -117,8 +116,8 @@ interface DaoAppDatabase {
     @Insert
     suspend fun insertProduct(vararg product: Product)
 
-    @Update
-    suspend fun updateProduct(vararg product: Product)
+    @Query("UPDATE product_table SET deletionCheckbox = :checked WHERE id = :id")
+    suspend fun setProductDeletionChecked(id: Int, checked: Boolean)
 
     @Query("UPDATE product_table SET productName = :newProduct WHERE productName = :oldProduct ")
     suspend fun updateProductOnEdit(
@@ -146,6 +145,25 @@ interface DaoAppDatabase {
 
     @Query("""SELECT productName from product_table WHERE barcodeNumber = :barcodeNumber""")
     suspend fun getProductNameByBarcodeNumber(barcodeNumber: String): String?
+
+    @Query("""SELECT * FROM product_table WHERE barcodeNumber = :barcode LIMIT 1""")
+    suspend fun getProductByBarcode(barcode: String): Product?
+
+    @Query(
+        """UPDATE product_table
+           SET brand = CASE WHEN :brand != '' THEN :brand ELSE brand END,
+               countriesAvailableIn = CASE WHEN :countries != '' THEN :countries ELSE countriesAvailableIn END
+           WHERE barcodeNumber = :barcode AND barcodeNumber != ''
+             AND ((:brand != '' AND brand != :brand) OR (:countries != '' AND countriesAvailableIn != :countries))""",
+    )
+    suspend fun refreshProductMetadata(barcode: String, brand: String, countries: String)
+
+    @Query(
+        """UPDATE product_table
+           SET barcodeNumber = :barcode, brand = :brand, countriesAvailableIn = :countries
+           WHERE id = :id AND (barcodeNumber IS NULL OR TRIM(barcodeNumber) = '')""",
+    )
+    suspend fun linkFirstBarcode(id: Int, barcode: String, brand: String, countries: String)
 
     @Query("SELECT COUNT(*) FROM product_table")
     suspend fun getProductTableRowCount(): Int

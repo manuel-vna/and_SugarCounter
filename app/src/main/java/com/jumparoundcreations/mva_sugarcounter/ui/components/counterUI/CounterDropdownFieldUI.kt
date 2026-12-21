@@ -117,10 +117,10 @@ fun RowScope.CategoryDropdownField(
                 }
             },
             supportingText = {
-                if (entrySavingStates.entrySavingButtonDisabled)
+                if (entrySavingStates.isProductNameTooLong)
                     Text(stringResource(R.string.categoryMaxInput))
             },
-            isError = entrySavingStates.entrySavingButtonDisabled
+            isError = entrySavingStates.isProductNameTooLong
         )
 
         AnimatedVisibility(visible = entrySavingStates.categoryDropdownExpanded) {

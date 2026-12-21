@@ -23,12 +23,11 @@ import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useC
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckForDefaultSavingValuesUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckUserInputUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.DisplayAllProductsUseCase
-import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.GetEmptyFieldsInProductUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.GetEntryByCategoryUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveEntryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.ScanBarcodeUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.productListDisplayingFeature.ProductVM
-import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.ProductSavingViewModel
+import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.RefreshProductMetadataUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.SaveProductInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.settingsFeature.SettingsVM
 import com.jumparoundcreations.mva_sugarcounter.features.settingsFeature.useCases.ExportEntriesUseCase
@@ -45,10 +44,12 @@ val appModule =
         viewModel {
             EntrySavingViewModel(
                 context = androidApplication(),
+                foodApiRepository = get(),
                 scanBarcodeUseCase = get(),
                 getEntryByCategoryUseCase = get(),
                 saveEntryInDatabaseUseCase = get(),
                 saveProductInDatabaseUseCase = get(),
+                refreshProductMetadataUseCase = get(),
                 checkUserInputUseCase = get(),
                 checkForDefaultSavingValuesUseCase = get(),
                 displayAllProductsUseCase = get(),
@@ -80,7 +81,6 @@ val appModule =
             )
         }
         viewModel { HistoryVM(get()) }
-        viewModel { ProductSavingViewModel(get(), get()) }
         viewModel { ProductVM() }
         single { provideSharedPrefsMain(androidApplication()) }
         single(named("barcodeScanner")) { provideBarcodeScanner(androidApplication()) }
@@ -88,7 +88,7 @@ val appModule =
         single(named("privacyPolicy")) { provideHtmlContent(get(), R.raw.privacy_policy) }
         single(named("imprint")) { provideHtmlContent(get(), R.raw.imprint) }
         single { ScanBarcodeUseCase() }
-        single { GetEmptyFieldsInProductUseCase(get()) }
+        single { RefreshProductMetadataUseCase(get(), get()) }
         single { GetEntryByCategoryUseCase(get()) }
         single { GetDataFromApiUseCase(get()) }
         single { SaveEntryInDatabaseUseCase(get()) }

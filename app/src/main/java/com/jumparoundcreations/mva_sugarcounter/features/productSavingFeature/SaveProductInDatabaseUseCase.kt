@@ -1,59 +1,54 @@
 package com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature
 
-import com.jumparoundcreations.mva_sugarcounter.api.FoodApiRepository
+import androidx.room.withTransaction
 import com.jumparoundcreations.mva_sugarcounter.api.FoodApiRetrievalState
 import com.jumparoundcreations.mva_sugarcounter.data.productData.Product
 import com.jumparoundcreations.mva_sugarcounter.database.AppDatabase
+import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.EntrySavingStates
 
 class SaveProductInDatabaseUseCase(
     private val database: AppDatabase,
 ) {
+    // For this class a dedicated documentation-md-file exists
+    enum class SaveResult { Saved, Rescanned, NameConflict, Skipped }
+
     suspend operator fun invoke(
-        foodApiRepository: FoodApiRepository,
-        foodApiRetrievalState: FoodApiRetrievalState,
-        productName: String,
-        barcode: String,
-    ) {
-        val trimmedName = productName.trim()
-        if (trimmedName.isEmpty()) return
+        state: EntrySavingStates,
+        apiState: FoodApiRetrievalState,
+    ): SaveResult {
+        val productName = state.categoryInField.trim()
+        if (productName.isEmpty()) return SaveResult.Skipped
 
-        val hasApiData = foodApiRetrievalState != FoodApiRetrievalState()
-        val existingProduct: Product? = database.appDao().getProductByProductName(trimmedName)
+        val barcode = state.barcodeNumber.trim()
+        val dao = database.appDao()
+        return database.withTransaction {
+            val scanned = barcode.takeIf { it.isNotEmpty() }?.let { dao.getProductByBarcode(it) }
+            if (scanned != null) {
+                if (scanned.productName != productName) {
+                    if (dao.getProductByProductName(productName) != null) return@withTransaction SaveResult.NameConflict
+                    dao.updateProductOnEdit(scanned.productName, productName)
+                }
+                return@withTransaction SaveResult.Rescanned
+            }
 
-        if (existingProduct != null) {
-            // Product exists in database: Update the existing product
-            val updatedProduct = if (hasApiData) {
-                existingProduct.copy(
-                    productName = trimmedName,
-                    brand = foodApiRetrievalState.brands,
-                    barcodeNumber = barcode.ifEmpty { existingProduct.barcodeNumber },
-                    countriesAvailableIn = foodApiRetrievalState.countriesAvailableIn,
+            val existing = dao.getProductByProductName(productName)
+            val api = apiState.takeIf { barcode.isNotEmpty() && it.code == barcode }
+            val brand = api?.brands.orEmpty()
+            val countries = api?.countriesAvailableIn.orEmpty()
+            if (existing == null) {
+                dao.insertProduct(
+                    Product(
+                        productName = productName,
+                        barcodeNumber = barcode.ifEmpty { null },
+                        brand = brand,
+                        countriesAvailableIn = countries,
+                    ),
                 )
-            } else {
-                existingProduct.copy(
-                    productName = trimmedName,
-                    barcodeNumber = barcode.ifEmpty { existingProduct.barcodeNumber },
-                )
+            } else if (barcode.isNotEmpty()) {
+                if (!existing.barcodeNumber.isNullOrBlank()) return@withTransaction SaveResult.NameConflict
+                dao.linkFirstBarcode(existing.id, barcode, brand, countries)
             }
-            database.appDao().updateProduct(updatedProduct)
-        } else {
-            // Product does not exist in database: Insert a new product
-            val newProduct = if (hasApiData) {
-                Product(
-                    productName = trimmedName,
-                    brand = foodApiRetrievalState.brands,
-                    barcodeNumber = barcode,
-                    countriesAvailableIn = foodApiRetrievalState.countriesAvailableIn,
-                )
-            } else {
-                Product(
-                    productName = trimmedName,
-                    barcodeNumber = barcode,
-                )
-            }
-            database.appDao().insertProduct(newProduct)
+            SaveResult.Saved
         }
-
-        foodApiRepository.clearState()
     }
 }

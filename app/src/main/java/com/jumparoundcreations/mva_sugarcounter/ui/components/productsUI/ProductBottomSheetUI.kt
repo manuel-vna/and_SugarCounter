@@ -79,7 +79,7 @@ fun ProductBottomSheet() {
                     }
                 }
 
-                if (clickedProduct.barcodeNumber.isNotEmpty()) {
+                if (!clickedProduct.barcodeNumber.isNullOrEmpty()) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -94,7 +94,7 @@ fun ProductBottomSheet() {
                         Spacer(modifier = Modifier.padding(12.dp))
                         Text(
                             modifier = Modifier.padding(end = 24.dp, bottom = 16.dp),
-                            text = clickedProduct.barcodeNumber,
+                            text = clickedProduct.barcodeNumber.orEmpty(),
                         )
                     }
                 }

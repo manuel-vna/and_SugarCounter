@@ -3,6 +3,7 @@ package com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.jumparoundcreations.mva_sugarcounter.api.FoodApiRepository
 import com.jumparoundcreations.mva_sugarcounter.api.data.GetEntryByApiResult
 import com.jumparoundcreations.mva_sugarcounter.api.useCases.GetDataFromApiUseCase
 import com.jumparoundcreations.mva_sugarcounter.database.AppDatabase
@@ -19,7 +20,9 @@ import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useC
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.GetEntryByCategoryUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveEntryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.ScanBarcodeUseCase
+import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.RefreshProductMetadataUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.SaveProductInDatabaseUseCase
+import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.SaveProductInDatabaseUseCase.SaveResult
 import com.jumparoundcreations.mva_sugarcounter.ui.events.ScanUiEvents
 import com.jumparoundcreations.mva_sugarcounter.util.EntrySavingConstants
 import com.jumparoundcreations.mva_sugarcounter.util.extensions.hasInternetAccess
@@ -36,11 +39,13 @@ import org.koin.core.component.inject
 
 class EntrySavingViewModel(
     private val context: Context,
+    private val foodApiRepository: FoodApiRepository,
     private val scanBarcodeUseCase: ScanBarcodeUseCase,
     private val getEntryByCategoryUseCase: GetEntryByCategoryUseCase,
     private val getDataFromApiUseCase: GetDataFromApiUseCase,
     private val saveEntryInDatabaseUseCase: SaveEntryInDatabaseUseCase,
     private val saveProductInDatabaseUseCase: SaveProductInDatabaseUseCase,
+    private val refreshProductMetadataUseCase: RefreshProductMetadataUseCase,
     private val checkUserInputUseCase: CheckUserInputUseCase,
     private val checkForDefaultSavingValuesUseCase: CheckForDefaultSavingValuesUseCase,
     private val displayAllProductsUseCase: DisplayAllProductsUseCase,
@@ -102,11 +107,14 @@ class EntrySavingViewModel(
             is EntrySavingIntents.ChangeEntryFieldAmount ->
                 actionChangeEntryFieldAmount(action.entryFieldAmount)
 
-            is EntrySavingIntents.SaveSugarEntry ->
-                actionSaveEntry()
+            is EntrySavingIntents.SaveData ->
+                actionSaveData()
 
             is EntrySavingIntents.DismissNoCategoryDataEnteredAlert ->
                 actionDismissNoCategoryDataEnteredAlert()
+
+            is EntrySavingIntents.DismissProductNameConflictAlert ->
+                actionDismissProductNameConflictAlert()
 
             is EntrySavingIntents.DismissNoSugarDataEnteredAlert ->
                 actionDismissNoSugarDataEnteredAlert()
@@ -159,6 +167,7 @@ class EntrySavingViewModel(
         viewModelScope.launch {
             when (val result = scanBarcodeUseCase()) {
                 is ScanResult.FoundProductForBarcode -> {
+                    foodApiRepository.clearState()
                     actionSetBarcodeState(result.barcode)
                     actionSetCategoryForBarcode(result.productName)
                     getEntryByCategory(result.productName)
@@ -174,9 +183,9 @@ class EntrySavingViewModel(
                             barcode = result.barcode
                         )
 
+                        if (entrySavingStates.value.barcodeNumber != result.barcode) return@launch
                         when (apiResult) {
                             is GetEntryByApiResult.ProductFound -> {
-                                actionSetBarcodeState(result.barcode)
                                 actionSetCategoryForBarcode(apiResult.category)
                                 _entrySavingStates.update { current ->
                                     current.copy(
@@ -194,13 +203,13 @@ class EntrySavingViewModel(
                             }
 
                             is GetEntryByApiResult.ProductNotFound -> {
-                                _scanUiEvents.emit(value = ScanUiEvents.ScanResultNoProductFoundViaApi)
                                 actionBarcodeNotFound()
+                                _scanUiEvents.emit(value = ScanUiEvents.ScanResultNoProductFoundViaApi)
                             }
                         }
                     } else {
-                        _scanUiEvents.emit(value = ScanUiEvents.ScanResultNoInternet)
                         actionBarcodeNotFound()
+                        _scanUiEvents.emit(value = ScanUiEvents.ScanResultNoInternet)
                     }
                 }
 
@@ -220,6 +229,8 @@ class EntrySavingViewModel(
         _entrySavingStates.update { current ->
             current.copy(
                 barcodeNumber = barcodeNumber,
+                showBarcodeNotFoundCard = false,
+                barcodeInfoSheetShown = false,
             )
         }
     }
@@ -267,7 +278,7 @@ class EntrySavingViewModel(
     private fun actionBarcodeNotFound() {
         _entrySavingStates.update { current ->
             current.copy(
-                barcodeNotPresentInDb = current.barcodeNotPresentInDb.not(),
+                showBarcodeNotFoundCard = true,
             )
         }
     }
@@ -276,7 +287,7 @@ class EntrySavingViewModel(
         _entrySavingStates.update { current ->
             current.copy(
                 barcodeNumber = "",
-                barcodeNotPresentInDb = false,
+                showBarcodeNotFoundCard = false,
                 barcodeInfoSheetShown = false,
             )
         }
@@ -371,68 +382,57 @@ class EntrySavingViewModel(
         }
     }
 
-    private fun actionSaveEntry() {
-        if (checkForDefaultSavingValuesUseCase(entrySavingStates.value)) {
-            _entrySavingStates.update { current ->
-                current.copy(
-                    entryFieldAmount = EntrySavingConstants.DEFAULT_PER_PIECE_VALUE,
-                )
-            }
+    private fun actionSaveData() {
+        val entrySavingStates = entrySavingStates.value
+        // Return if there's already precedent saving process in motion
+        if (entrySavingStates.savingProduct) return
+
+        // Default to one piece for saving without changing the amount shown in the entrySavingStates.
+        val entry = if (checkForDefaultSavingValuesUseCase(entrySavingStates)) {
+            entrySavingStates.copy(entryFieldAmount = EntrySavingConstants.DEFAULT_PER_PIECE_VALUE)
+        } else {
+            entrySavingStates
+        }
+        val input = checkUserInputUseCase(entry)
+        if (input == CheckUserInputResult.NoCategoryGiven) {
+            _entrySavingStates.update { it.copy(savingProcessMissingCategoryData = true) }
+            return
         }
 
-        val checkUserInputResult = checkUserInputUseCase(entrySavingStates.value)
+        _entrySavingStates.update { it.copy(savingProduct = true) }
 
-        when (checkUserInputResult) {
-            CheckUserInputResult.NoCategoryGiven -> {
-                _entrySavingStates.update { current ->
-                    current.copy(
-                        savingProcessMissingCategoryData = true,
-                    )
-                }
-            }
-
-            CheckUserInputResult.NoGramDataGivenButCategoryGiven -> {
-                viewModelScope.launch {
-                    val currentState = entrySavingStates.value
-                    withContext(Dispatchers.IO) {
-                        //saveCategoryInDatabaseUseCase(state = currentState)
+        val apiRetrievalState = foodApiRepository.apiRetrievalState.value
+        viewModelScope.launch {
+            try {
+                when (saveProductInDatabaseUseCase(entry, apiRetrievalState)) {
+                    SaveResult.NameConflict -> {
+                        _entrySavingStates.update { it.copy(savingProcessProductNameConflict = true) }
+                        return@launch
                     }
+                    SaveResult.Skipped -> return@launch
+                    SaveResult.Rescanned -> launch { refreshProductMetadataUseCase(entry.barcodeNumber.trim()) }
+                    SaveResult.Saved -> Unit
                 }
-                actionSetBarcodeState(barcodeNumber = "")
-                _entrySavingStates.update { current ->
-                    current.copy(
-                        savingProcessMissingSugarData = true,
-                    )
-                }
-            }
 
-            CheckUserInputResult.InputDataComplete -> {
-                viewModelScope.launch {
-                    // Reading the state on the main thread
-                    val currentState = entrySavingStates.value
-                    // Switching to IO AFTER capturing the correct state
-                    // Otherwise timing issues concerning state updates might appear
-                    withContext(Dispatchers.IO) {
-                        saveEntryInDatabaseUseCase(currentState)
-                        //saveCategoryInDatabaseUseCase(currentState)
-                        val result = checkDailyGramThresholdUseCase(currentState)
-                        if (result is CheckThresholdResult.DailyThresholdBreached) {
-                            _entrySavingStates.update { current ->
-                                current.copy(
-                                    savingProcessDailyGramThreshold =
-                                        CheckThresholdResult.DailyThresholdBreached,
-                                )
-                            }
-                        }
-                    }
-                }
-                _entrySavingStates.update { current ->
-                    current.copy(
-                        barcodeNotPresentInDb = false,
+                foodApiRepository.clearState()
+                actionClearInputFields()
+                _entrySavingStates.update {
+                    it.copy(
                         categoryDropdownExpanded = false,
+                        savingProcessMissingSugarData = input == CheckUserInputResult.NoGramDataGivenButCategoryGiven,
                     )
                 }
-                actionSetBarcodeState(barcodeNumber = "")
+                if (input == CheckUserInputResult.InputDataComplete) {
+                    val threshold = withContext(Dispatchers.IO) {
+                        saveEntryInDatabaseUseCase(entry)
+                        checkDailyGramThresholdUseCase(entry)
+                    }
+                    if (threshold == CheckThresholdResult.DailyThresholdBreached) {
+                        _entrySavingStates.update { it.copy(savingProcessDailyGramThreshold = threshold) }
+                    }
+                }
+            } finally {
+                _entrySavingStates.update { it.copy(savingProduct = false) }
             }
         }
     }
@@ -443,6 +443,10 @@ class EntrySavingViewModel(
                 savingProcessMissingCategoryData = false,
             )
         }
+    }
+
+    private fun actionDismissProductNameConflictAlert() {
+        _entrySavingStates.update { it.copy(savingProcessProductNameConflict = false) }
     }
 
     private fun actionDismissNoSugarDataEnteredAlert() {
@@ -457,6 +461,8 @@ class EntrySavingViewModel(
         _entrySavingStates.update { current ->
             current.copy(
                 barcodeNumber = "",
+                showBarcodeNotFoundCard = false,
+                barcodeInfoSheetShown = false,
                 categoryInField = "",
                 entryFieldGramPerHundred = "",
                 entryFieldGramPerPiece = "",

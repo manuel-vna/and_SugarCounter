@@ -127,7 +127,7 @@ class ProductVM :
     val productBottomSheetShown = _productBottomSheetShown.asStateFlow()
 
     private val _clickedProduct =
-        MutableStateFlow(Product(productName = "", deletionCheckbox = false, barcodeNumber = ""))
+        MutableStateFlow(Product(productName = "", deletionCheckbox = false))
     val clickedProduct = _clickedProduct.asStateFlow()
 
     private val _entrySugarForClickedProduct =
@@ -211,23 +211,7 @@ class ProductVM :
 
     fun actionChangeDeleteCheckbox(product: Product) {
         viewModelScope.launch(Dispatchers.IO) {
-            if (product.deletionCheckbox) {
-                database.appDao().updateProduct(
-                    Product(
-                        id = product.id,
-                        productName = product.productName.trim(),
-                        deletionCheckbox = false,
-                    ),
-                )
-            } else {
-                database.appDao().updateProduct(
-                    Product(
-                        id = product.id,
-                        productName = product.productName.trim(),
-                        deletionCheckbox = true,
-                    ),
-                )
-            }
+            database.appDao().setProductDeletionChecked(product.id, !product.deletionCheckbox)
         }
     }
 
@@ -282,7 +266,7 @@ class ProductVM :
                 database.appDao().insertProduct(
                     Product(
                         productName = randomWord.trim(),
-                        barcodeNumber = TestData.TEST_BARCODE_NUMBER,
+                        barcodeNumber = TestData.TEST_BARCODE_NUMBER + it,
                     ),
                 )
             }

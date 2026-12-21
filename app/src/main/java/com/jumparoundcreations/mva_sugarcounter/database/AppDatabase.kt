@@ -138,54 +138,35 @@ abstract class AppDatabase : RoomDatabase() {
         val migration_12_13 =
             object : Migration(12, 13) {
                 override fun migrate(db: SupportSQLiteDatabase) {
-                    // Create the new "product_table"
                     db.execSQL(
                         """
-                        CREATE TABLE IF NOT EXISTS `product_table` (
-                            `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-                            `productName` TEXT NOT NULL,
-                            `brand` TEXT NOT NULL,
-                            `barcodeNumber` TEXT NOT NULL,
-                            `countriesAvailableIn` TEXT NOT NULL,
-                            `deletionCheckbox` INTEGER NOT NULL
+                        CREATE TABLE product_table (
+                            id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                            barcodeNumber TEXT,
+                            productName TEXT NOT NULL,
+                            brand TEXT NOT NULL,
+                            countriesAvailableIn TEXT NOT NULL,
+                            deletionCheckbox INTEGER NOT NULL
                         )
                         """.trimIndent(),
                     )
+                    db.execSQL("CREATE UNIQUE INDEX index_product_table_productName ON product_table(productName)")
+                    db.execSQL("CREATE UNIQUE INDEX index_product_table_barcodeNumber ON product_table(barcodeNumber)")
 
-                    // Create unique index on productName
+                    // Keep all categories without a barcode and the highest ID for each scanned barcode.
                     db.execSQL(
-                        "CREATE UNIQUE INDEX IF NOT EXISTS `index_product_table_productName` ON `product_table` (`productName`)",
-                    )
-
-                    // Copy all fields from category_table to product_table if category_table exists
-                    val categoryTableExists =
-                        db.query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'category_table'").use { cursor ->
-                            cursor.moveToFirst()
-                        }
-
-                    if (categoryTableExists) {
-                        db.execSQL(
-                            """
-                            INSERT OR IGNORE INTO `product_table` (
-                                `productName`,
-                                `brand`,
-                                `barcodeNumber`,
-                                `countriesAvailableIn`,
-                                `deletionCheckbox`
-                            )
-                            SELECT
-                                `category` AS `productName`,
-                                '' AS `brand`,
-                                `barcodeNumber`,
-                                '' AS `countriesAvailableIn`,
-                                `deletionCheckbox`
-                            FROM `category_table`
-                            """.trimIndent(),
+                        """
+                        INSERT INTO product_table (
+                            id, barcodeNumber, productName, brand, countriesAvailableIn, deletionCheckbox
                         )
-
-                        // Drop the old table now that data has been migrated
-                        db.execSQL("DROP TABLE IF EXISTS `category_table`")
-                    }
+                        SELECT id, NULLIF(TRIM(barcodeNumber), ''), category, '', '', deletionCheckbox
+                        FROM category_table
+                        WHERE TRIM(barcodeNumber) = '' OR id IN (
+                            SELECT MAX(id) FROM category_table GROUP BY TRIM(barcodeNumber)
+                        )
+                        """.trimIndent(),
+                    )
+                    db.execSQL("DROP TABLE category_table")
                 }
             }
 
