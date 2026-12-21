@@ -101,6 +101,7 @@
     <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$searchFieldText = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.searchFieldText</ID>
     <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$sugarEntryID = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entryInCardItem.id</ID>
     <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$sugarEntryType = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entryInCardItem.entryType</ID>
+    <ID>MaxLineLength:HelperMethods.kt:HelperMethods.Companion$fun calculateTotalGramPerDayBlockTemp: Int</ID>
     <ID>MaxLineLength:ScanBarcodeUseCase.kt:ScanBarcodeUseCase$is ApiException -&gt; statusCode == CommonStatusCodes.CANCELED || statusCode == CommonStatusCodes.INTERNAL_ERROR</ID>
     <ID>MaxLineLength:ScanBarcodeUseCase.kt:ScanBarcodeUseCase$is MlKitException -&gt; errorCode == MlKitException.CODE_SCANNER_CANCELLED || errorCode == MlKitException.INTERNAL</ID>
     <ID>MaxLineLength:ScanBarcodeUseCase.kt:ScanBarcodeUseCase$val availabilityResponse = moduleInstallClient.areModulesAvailable(optionalModuleApi).await&lt;ModuleAvailabilityResponse&gt;()</ID>
@@ -162,9 +163,12 @@
     <ID>TooManyFunctions:SettingsVM.kt:SettingsVM : ViewModelKoinComponent</ID>
     <ID>UtilityClassWithPublicConstructor:InputFilters.kt:InputFilters</ID>
     <ID>ViewModelForwarding:CalendarUI.kt:DayCell( sharedPrefsMain = sharedPrefsMain, entryCalendarStates = entryCalendarStates, entryCalendarViewModel = entryCalendarViewModel, day = day, onClick = { onDayClick(day) } )</ID>
+    <ID>ViewModelForwarding:CalendarUI.kt:DayCell( sharedPrefsMain = sharedPrefsMain, entryCalendarStates = entryCalendarStates, entryCalendarViewModel = entryCalendarViewModel, day = day, onClick = { onDayClick(day) }, )</ID>
     <ID>ViewModelForwarding:CalendarUI.kt:MonthPage( sharedPrefsMain = sharedPrefsMain, entryCalendarStates = entryCalendarStates, entryCalendarViewModel = entryCalendarViewModel, month = month, days = days, onDayClick = { day -&gt; println("Clicked day: ${day.date}") Log.d("EntryCalendarFeature", "Clicked day: ${day.date}") } )</ID>
+    <ID>ViewModelForwarding:CalendarUI.kt:MonthPage( sharedPrefsMain = sharedPrefsMain, entryCalendarStates = entryCalendarStates, entryCalendarViewModel = entryCalendarViewModel, month = month, days = days, onDayClick = { day -&gt; println("Clicked day: ${day.date}") Log.d("EntryCalendarFeature", "Clicked day: ${day.date}") }, )</ID>
     <ID>ViewModelForwarding:CounterUI.kt:ApiBarcodeCard(entrySavingViewModel = entrySavingViewModel)</ID>
     <ID>ViewModelForwarding:NavigationComponents.kt:Counter( context = context, snackbarHostState = snackbarHostState, entryListDisplayingViewModel = entryListDisplayingViewModel )</ID>
+    <ID>ViewModelForwarding:NavigationComponents.kt:Counter( context = context, snackbarHostState = snackbarHostState, entryListDisplayingViewModel = entryListDisplayingViewModel, )</ID>
     <ID>ViewModelForwarding:NavigationComponents.kt:History( context = context, entryListDisplayingViewModel = entryListDisplayingViewModel, )</ID>
   </CurrentIssues>
 </SmellBaseline>
