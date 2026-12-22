@@ -122,7 +122,7 @@ fun Counter(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 12.dp),
+                            .padding(top = 20.dp, bottom = 12.dp),
                 ) {
                     CategoryDropdownField(
                         onAction = entrySavingViewModel::onAction,
@@ -143,7 +143,7 @@ fun Counter(
                 Button(
                     modifier =
                         Modifier
-                            .padding(vertical = 12.dp)
+                            .padding(top = 16.dp, bottom = 18.dp)
                             .width(160.dp),
                     onClick = {
                         entrySavingViewModel.onAction(EntrySavingIntents.SaveData)
