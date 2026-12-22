@@ -69,8 +69,6 @@ class EntrySavingViewModelTest {
     @Before
     fun setup() {
         Dispatchers.setMain(testDispatcher)
-        mockkStatic(Dispatchers::class)
-        every { Dispatchers.IO } returns testDispatcher
 
         startKoin {
             modules(
@@ -94,6 +92,7 @@ class EntrySavingViewModelTest {
                 checkForDefaultSavingValuesUseCase,
                 displayAllProductsUseCase,
                 checkDailyGramThresholdUseCase,
+                testDispatcher,
             )
 
         every { displayAllProductsUseCase() } returns flowOf(listOf(product))
@@ -105,7 +104,6 @@ class EntrySavingViewModelTest {
     fun tearDown() {
         stopKoin()
         Dispatchers.resetMain()
-        unmockkStatic(Dispatchers::class)
     }
 
     @Test

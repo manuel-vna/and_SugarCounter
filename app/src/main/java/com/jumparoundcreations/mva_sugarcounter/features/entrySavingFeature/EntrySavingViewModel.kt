@@ -26,6 +26,7 @@ import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.Sa
 import com.jumparoundcreations.mva_sugarcounter.ui.events.ScanUiEvents
 import com.jumparoundcreations.mva_sugarcounter.util.EntrySavingConstants
 import com.jumparoundcreations.mva_sugarcounter.util.extensions.hasInternetAccess
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -50,6 +51,7 @@ class EntrySavingViewModel(
     private val checkForDefaultSavingValuesUseCase: CheckForDefaultSavingValuesUseCase,
     private val displayAllProductsUseCase: DisplayAllProductsUseCase,
     private val checkDailyGramThresholdUseCase: CheckDailyGramThresholdUseCase,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel(),
     KoinComponent {
     val database by inject<AppDatabase>()
@@ -426,7 +428,7 @@ class EntrySavingViewModel(
                 }
                 if (input == CheckUserInputResult.InputDataComplete) {
                     val threshold =
-                        withContext(Dispatchers.IO) {
+                        withContext(ioDispatcher) {
                             saveEntryInDatabaseUseCase(entry)
                             checkDailyGramThresholdUseCase(entry)
                         }
@@ -484,7 +486,7 @@ class EntrySavingViewModel(
                         savingProcessDailyGramThreshold = CheckThresholdResult.WithinDailyThresholdBoundaries,
                     )
                 }
-                viewModelScope.launch(Dispatchers.IO) {
+                viewModelScope.launch(ioDispatcher) {
                     database.appDao().deleteLastEntry()
                 }
             }
