@@ -19,8 +19,6 @@
     <ID>LongMethod:EntryListUI.kt:fun LazyListScope.entryListItems</ID>
     <ID>LongMethod:HistoryLineChartUI.kt:@Composable fun LineChart</ID>
     <ID>LongMethod:ProductUI.kt:@Composable fun ProductsList</ID>
-    <ID>LongMethod:SettingsIntroductionPagesUI.kt:OnboardingPage1$@Composable override fun Content</ID>
-    <ID>LongMethod:SettingsIntroductionPagesUI.kt:OnboardingPage2$@Composable override fun Content</ID>
     <ID>MagicNumber:ApiBarcodeCard.kt:0xFFF5F5F5</ID>
     <ID>MagicNumber:AppDatabase.kt:AppDatabase.Companion.&lt;no name provided&gt;$10</ID>
     <ID>MagicNumber:AppDatabase.kt:AppDatabase.Companion.&lt;no name provided&gt;$11</ID>

@@ -58,8 +58,8 @@ fun OnboardingUI(navController: NavController) {
                 modifier = Modifier.consumeWindowInsets(WindowInsets.systemBars),
                 pages =
                     listOf(
-                        OnboardingPage1(appLanguage, fontColorOnBackground),
-                        OnboardingPage2(appLanguage, fontColorOnBackground),
+                        OnboardingPage1(fontColorOnBackground),
+                        OnboardingPage2(fontColorOnBackground),
                         OnboardingPage3(appLanguage, fontColorOnBackground),
                         OnboardingPage4(appLanguage, fontColorOnBackground),
                     ),
