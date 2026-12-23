@@ -106,7 +106,7 @@ class DeletionWorker(
 
             // <editor-fold desc="Deletion of Categories">
             categoriesToBeDeletedFromSugarEntries.forEach {
-                dao.deleteSpecificCategoryByName(it)
+                dao.deleteSpecificProductByName(it)
             }
             // </editor-fold>
 

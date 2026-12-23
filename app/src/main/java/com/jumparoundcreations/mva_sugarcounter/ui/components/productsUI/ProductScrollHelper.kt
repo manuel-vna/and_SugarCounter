@@ -1,4 +1,4 @@
-package com.jumparoundcreations.mva_sugarcounter.ui.components.categoriesUI
+package com.jumparoundcreations.mva_sugarcounter.ui.components.productsUI
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,14 +22,14 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jumparoundcreations.mva_sugarcounter.R
-import com.jumparoundcreations.mva_sugarcounter.viewModels.CategoryVM
+import com.jumparoundcreations.mva_sugarcounter.features.productListDisplayingFeature.ProductVM
 
 @Composable
 fun ScrollToSpecificLetter(
-    categoryVM: CategoryVM,
+    productVM: ProductVM,
     scrollState: LazyListState,
 ) {
-    val scrollSearchMenuExpanded = categoryVM.scrollSearchMenuExpanded.collectAsState()
+    val scrollSearchMenuExpanded = productVM.scrollSearchMenuExpanded.collectAsState()
 
     Box(
         modifier =
@@ -37,7 +37,7 @@ fun ScrollToSpecificLetter(
                 .padding(4.dp),
     ) {
         IconButton(onClick = {
-            categoryVM.actionChangeScrollSearchMenuExpanded(
+            productVM.actionChangeScrollSearchMenuExpanded(
                 scrollSearchMenuExpanded.value.not(),
             )
         }) {
@@ -51,10 +51,10 @@ fun ScrollToSpecificLetter(
     DropdownMenu(
         modifier = Modifier.width(55.dp),
         expanded = scrollSearchMenuExpanded.value,
-        onDismissRequest = { categoryVM.actionChangeScrollSearchMenuExpanded(false) },
+        onDismissRequest = { productVM.actionChangeScrollSearchMenuExpanded(false) },
         offset = DpOffset(16.dp, 0.dp),
     ) {
-        categoryVM.letters.forEach { letter ->
+        productVM.letters.forEach { letter ->
             DropdownMenuItem(
                 modifier = Modifier.height(40.dp),
                 text = {
@@ -66,11 +66,11 @@ fun ScrollToSpecificLetter(
                     }
                 },
                 onClick = {
-                    categoryVM.actionHandleCategoryScrollState(
+                    productVM.actionHandleProductScrollState(
                         index = letter.value,
                         scrollState = scrollState,
                     )
-                    categoryVM.actionChangeScrollSearchMenuExpanded(false)
+                    productVM.actionChangeScrollSearchMenuExpanded(false)
                 },
             )
         }

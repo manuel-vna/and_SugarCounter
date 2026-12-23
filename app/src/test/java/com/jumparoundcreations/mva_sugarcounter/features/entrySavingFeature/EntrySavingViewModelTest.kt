@@ -1,24 +1,31 @@
 package com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature
 
 import android.content.Context
+import com.jumparoundcreations.mva_sugarcounter.api.FoodApiRepository
+import com.jumparoundcreations.mva_sugarcounter.api.data.GetEntryByApiResult
+import com.jumparoundcreations.mva_sugarcounter.api.useCases.GetDataFromApiUseCase
 import com.jumparoundcreations.mva_sugarcounter.data.SugarEntry
-import com.jumparoundcreations.mva_sugarcounter.data.categoryData.Category
+import com.jumparoundcreations.mva_sugarcounter.data.productData.Product
 import com.jumparoundcreations.mva_sugarcounter.database.AppDatabase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.CheckThresholdResult
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.CheckUserInputResult
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.GetEntryByCategoryResult
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.GramCountMode
+import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.data.ScanResult
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckDailyGramThresholdUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckForDefaultSavingValuesUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckUserInputUseCase
-import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.DisplayAllCategoriesUseCase
+import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.DisplayAllProductsUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.GetEntryByCategoryUseCase
-import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.GetEntryFromApiUseCase
-import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveCategoryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveEntryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.ScanBarcodeUseCase
+import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.RefreshProductMetadataUseCase
+import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.SaveProductInDatabaseUseCase
+import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.SaveProductInDatabaseUseCase.SaveResult
+import com.jumparoundcreations.mva_sugarcounter.util.extensions.hasInternetAccess
 import io.mockk.coEvery
 import io.mockk.coJustRun
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic
@@ -47,14 +54,14 @@ class EntrySavingViewModelTest {
     private val getEntryByCategoryUseCase = mockk<GetEntryByCategoryUseCase>()
     private val saveEntryInDatabaseUseCase = mockk<SaveEntryInDatabaseUseCase>()
 
-    private val getEntryFromApiUseCase = mockk<GetEntryFromApiUseCase>()
-    private val saveCategoryInDatabaseUseCase = mockk<SaveCategoryInDatabaseUseCase>()
+    private val getDataFromApiUseCase = mockk<GetDataFromApiUseCase>()
+    private val saveProductInDatabaseUseCase = mockk<SaveProductInDatabaseUseCase>()
     private val checkUserInputUseCase = mockk<CheckUserInputUseCase>()
     private val checkForDefaultSavingValuesUseCase = mockk<CheckForDefaultSavingValuesUseCase>()
-    private val displayAllCategoriesUseCase = mockk<DisplayAllCategoriesUseCase>(relaxed = true)
+    private val displayAllProductsUseCase = mockk<DisplayAllProductsUseCase>(relaxed = true)
     private val checkDailyGramThresholdUseCase = mockk<CheckDailyGramThresholdUseCase>()
 
-    private val category = Category(category = "Apple", barcodeNumber = "123")
+    private val product = Product(productName = "Apple", barcodeNumber = "123")
     private val mockDatabase = mockk<AppDatabase>(relaxed = true)
     private lateinit var viewModel: EntrySavingViewModel
     private val testDispatcher = StandardTestDispatcher()
@@ -62,8 +69,6 @@ class EntrySavingViewModelTest {
     @Before
     fun setup() {
         Dispatchers.setMain(testDispatcher)
-        mockkStatic(Dispatchers::class)
-        every { Dispatchers.IO } returns testDispatcher
 
         startKoin {
             modules(
@@ -76,27 +81,29 @@ class EntrySavingViewModelTest {
         viewModel =
             EntrySavingViewModel(
                 mockContext,
+                FoodApiRepository(mockk()),
                 mockScanBarcodeUseCase,
                 getEntryByCategoryUseCase,
-                getEntryFromApiUseCase,
+                getDataFromApiUseCase,
                 saveEntryInDatabaseUseCase,
-                saveCategoryInDatabaseUseCase,
+                saveProductInDatabaseUseCase,
+                mockk<RefreshProductMetadataUseCase>(relaxed = true),
                 checkUserInputUseCase,
                 checkForDefaultSavingValuesUseCase,
-                displayAllCategoriesUseCase,
+                displayAllProductsUseCase,
                 checkDailyGramThresholdUseCase,
+                testDispatcher,
             )
 
-        every { displayAllCategoriesUseCase() } returns flowOf(listOf(category))
+        every { displayAllProductsUseCase() } returns flowOf(listOf(product))
         coJustRun { saveEntryInDatabaseUseCase(any()) }
-        coJustRun { saveCategoryInDatabaseUseCase(any()) }
+        coEvery { saveProductInDatabaseUseCase(any(), any()) } returns SaveProductInDatabaseUseCase.SaveResult.Saved
     }
 
     @After
     fun tearDown() {
         stopKoin()
         Dispatchers.resetMain()
-        unmockkStatic(Dispatchers::class)
     }
 
     @Test
@@ -304,7 +311,7 @@ class EntrySavingViewModelTest {
 
             // Act
             viewModel.onAction(
-                action = EntrySavingIntents.SaveSugarEntry,
+                action = EntrySavingIntents.SaveData,
             )
             advanceUntilIdle()
 
@@ -337,7 +344,7 @@ class EntrySavingViewModelTest {
 
             // Act
             viewModel.onAction(
-                action = EntrySavingIntents.SaveSugarEntry,
+                action = EntrySavingIntents.SaveData,
             )
             advanceUntilIdle()
 
@@ -376,7 +383,7 @@ class EntrySavingViewModelTest {
 
             // Act
             viewModel.onAction(
-                action = EntrySavingIntents.SaveSugarEntry,
+                action = EntrySavingIntents.SaveData,
             )
             advanceUntilIdle()
 
@@ -403,7 +410,7 @@ class EntrySavingViewModelTest {
 
             // Act
             viewModel.onAction(
-                action = EntrySavingIntents.SaveSugarEntry,
+                action = EntrySavingIntents.SaveData,
             )
             advanceUntilIdle()
 
@@ -419,14 +426,109 @@ class EntrySavingViewModelTest {
         }
 
     @Test
+    fun nameConflictStaysVisibleUntilDismissedAndPreservesTheForm() =
+        runTest {
+            every { checkForDefaultSavingValuesUseCase(any()) } returns false
+            every { checkUserInputUseCase(any()) } returns CheckUserInputResult.InputDataComplete
+            coEvery { saveProductInDatabaseUseCase(any(), any()) } returns SaveResult.NameConflict
+            viewModel.onAction(EntrySavingIntents.EditOfCategoryField("Smarties", false))
+            viewModel.onAction(EntrySavingIntents.ChangeEntryFieldGramPerHundred("20"))
+            viewModel.onAction(EntrySavingIntents.ChangeEntryFieldQuantity("50"))
+            advanceUntilIdle()
+            val before = viewModel.entrySavingStates.value
+
+            viewModel.onAction(EntrySavingIntents.SaveData)
+            advanceUntilIdle()
+
+            assertEquals(before.copy(savingProcessProductNameConflict = true), viewModel.entrySavingStates.value)
+
+            viewModel.onAction(EntrySavingIntents.DismissProductNameConflictAlert)
+            advanceUntilIdle()
+            assertEquals(before, viewModel.entrySavingStates.value)
+            coVerify(exactly = 0) { saveEntryInDatabaseUseCase(any()) }
+        }
+
+    @Test
+    fun repeatedUnknownScansKeepCardVisibleUntilLocalOrApiMatch() =
+        runTest {
+            mockkStatic(Context::hasInternetAccess)
+            try {
+                every { mockContext.hasInternetAccess() } returns true
+                coEvery { getDataFromApiUseCase("123") } returns GetEntryByApiResult.ProductNotFound
+                coEvery { mockScanBarcodeUseCase() } returns ScanResult.ScanResultNoEntryInDbForBarcode("123")
+
+                repeat(2) {
+                    viewModel.onAction(EntrySavingIntents.ScanBarcode)
+                    advanceUntilIdle()
+                    assertEquals(true, viewModel.entrySavingStates.value.showBarcodeNotFoundCard)
+                }
+
+                coEvery { getDataFromApiUseCase("123") } returns
+                    GetEntryByApiResult.ProductFound(GramCountMode.PerHundred, "Apple", 10.0, null)
+                viewModel.onAction(EntrySavingIntents.ScanBarcode)
+                advanceUntilIdle()
+                assertEquals(false, viewModel.entrySavingStates.value.showBarcodeNotFoundCard)
+
+                every { mockContext.hasInternetAccess() } returns false
+                viewModel.onAction(EntrySavingIntents.ScanBarcode)
+                advanceUntilIdle()
+                assertEquals(true, viewModel.entrySavingStates.value.showBarcodeNotFoundCard)
+
+                coEvery { mockScanBarcodeUseCase() } returns ScanResult.FoundProductForBarcode("Pear", "456")
+                coEvery { getEntryByCategoryUseCase("Pear") } returns GetEntryByCategoryResult.NoEntryFound
+                viewModel.onAction(EntrySavingIntents.ScanBarcode)
+                advanceUntilIdle()
+                assertEquals(false, viewModel.entrySavingStates.value.showBarcodeNotFoundCard)
+            } finally {
+                unmockkStatic(Context::hasInternetAccess)
+            }
+        }
+
+    @Test
+    fun knownBarcodeIsSavedWithoutGramDataOnlyWhenSaveIsPressed() =
+        runTest {
+            coEvery { mockScanBarcodeUseCase() } returns ScanResult.FoundProductForBarcode("Apple", "00123")
+            coEvery { getEntryByCategoryUseCase("Apple") } returns GetEntryByCategoryResult.NoEntryFound
+            every { checkForDefaultSavingValuesUseCase(any()) } returns false
+            every { checkUserInputUseCase(any()) } returns CheckUserInputResult.NoGramDataGivenButCategoryGiven
+
+            viewModel.onAction(EntrySavingIntents.ScanBarcode)
+            advanceUntilIdle()
+            coVerify(exactly = 0) { saveProductInDatabaseUseCase(any(), any()) }
+
+            viewModel.onAction(EntrySavingIntents.SaveData)
+            advanceUntilIdle()
+            coVerify(exactly = 0) { saveEntryInDatabaseUseCase(any()) }
+            coVerify(exactly = 1) {
+                saveProductInDatabaseUseCase(match { it.barcodeNumber == "00123" }, any())
+            }
+        }
+
+    @Test
     fun testEntrySavingIntentsClearInputFields() =
         runTest {
+            // Arrange
+            coEvery { mockScanBarcodeUseCase() } returns
+                ScanResult.FoundProductForBarcode(productName = "Apple", barcode = "1234567890123")
+            coEvery { getEntryByCategoryUseCase("Apple") } returns GetEntryByCategoryResult.NoEntryFound
+
+            viewModel.onAction(EntrySavingIntents.ScanBarcode)
+            advanceUntilIdle()
+            assertEquals(
+                expected = "1234567890123",
+                actual = viewModel.entrySavingStates.value.barcodeNumber,
+            )
+
             // Act
             viewModel.onAction(
                 action = EntrySavingIntents.ClearInputFields,
             )
             advanceUntilIdle()
             // Assert
+            assertEquals(
+                expected = "",
+                actual = viewModel.entrySavingStates.value.barcodeNumber,
+            )
             assertEquals(
                 expected = "",
                 actual = viewModel.entrySavingStates.value.categoryInField,
@@ -442,6 +544,40 @@ class EntrySavingViewModelTest {
             assertEquals(
                 expected = 0,
                 actual = viewModel.entrySavingStates.value.gramCountModeTabIndex,
+            )
+        }
+
+    @Test
+    fun testEntrySavingIntentsClearBarcodeDataClearsBarcodeNumber() =
+        runTest {
+            // Arrange
+            coEvery { mockScanBarcodeUseCase() } returns
+                ScanResult.FoundProductForBarcode(productName = "Apple", barcode = "1234567890123")
+            coEvery { getEntryByCategoryUseCase("Apple") } returns GetEntryByCategoryResult.NoEntryFound
+
+            viewModel.onAction(EntrySavingIntents.ScanBarcode)
+            advanceUntilIdle()
+            assertEquals(
+                expected = "1234567890123",
+                actual = viewModel.entrySavingStates.value.barcodeNumber,
+            )
+
+            // Act
+            viewModel.onAction(EntrySavingIntents.ClearBarcodeData)
+            advanceUntilIdle()
+
+            // Assert
+            assertEquals(
+                expected = "",
+                actual = viewModel.entrySavingStates.value.barcodeNumber,
+            )
+            assertEquals(
+                expected = false,
+                actual = viewModel.entrySavingStates.value.showBarcodeNotFoundCard,
+            )
+            assertEquals(
+                expected = false,
+                actual = viewModel.entrySavingStates.value.barcodeInfoSheetShown,
             )
         }
 }

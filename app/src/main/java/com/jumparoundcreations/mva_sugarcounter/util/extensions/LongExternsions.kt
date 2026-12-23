@@ -12,8 +12,8 @@ fun Long.timestampIsTodayOrYesterday(): TodayOrYesterday =
         TodayOrYesterday.TODAY
     } else if (DateUtils.isToday(
             this *
-                    TimeConstants.MILLISECONDS_TO_SECONDS_DIVIDER +
-                    TimeConstants.DAY_ONE_IN_MILLISECONDS,
+                TimeConstants.MILLISECONDS_TO_SECONDS_DIVIDER +
+                TimeConstants.DAY_ONE_IN_MILLISECONDS,
         )
     ) {
         TodayOrYesterday.YESTERDAY
@@ -21,10 +21,7 @@ fun Long.timestampIsTodayOrYesterday(): TodayOrYesterday =
         TodayOrYesterday.LATER
     }
 
-
-fun Long.convertTimestampToDateString(
-    format: String,
-): String {
+fun Long.convertTimestampToDateString(format: String): String {
     val formatter =
         DateTimeFormatter
             .ofPattern(format)
@@ -33,4 +30,3 @@ fun Long.convertTimestampToDateString(
 
     return formatter.format(instant)
 }
-

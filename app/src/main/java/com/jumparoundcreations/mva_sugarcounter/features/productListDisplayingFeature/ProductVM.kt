@@ -1,12 +1,11 @@
-package com.jumparoundcreations.mva_sugarcounter.viewModels
+package com.jumparoundcreations.mva_sugarcounter.features.productListDisplayingFeature
 
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.jumparoundcreations.mva_sugarcounter.data.SugarEntry
-import com.jumparoundcreations.mva_sugarcounter.data.categoryData.Category
-import com.jumparoundcreations.mva_sugarcounter.data.categoryData.CategoryStates
+import com.jumparoundcreations.mva_sugarcounter.data.productData.Product
 import com.jumparoundcreations.mva_sugarcounter.database.AppDatabase
 import com.jumparoundcreations.mva_sugarcounter.util.DatabaseConstants
 import com.jumparoundcreations.mva_sugarcounter.util.TestData
@@ -17,7 +16,7 @@ import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
-class CategoryVM :
+class ProductVM :
     ViewModel(),
     KoinComponent {
     private val database by inject<AppDatabase>()
@@ -111,27 +110,27 @@ class CategoryVM :
         )
 
     // SateFlows: START
-    private val _categories = MutableStateFlow(emptyMap<Char, List<Category>>())
-    val categories = _categories.asStateFlow()
+    private val _products = MutableStateFlow(emptyMap<Char, List<Product>>())
+    val products = _products.asStateFlow()
 
-    private val _categoryListScrollState =
+    private val _productListScrollState =
         MutableStateFlow(LazyListState(SCROLL_STATE_START_INDEX, SCROLL_STATE_START_INDEX))
-    val categoryListScrollState = _categoryListScrollState.asStateFlow()
+    val productListScrollState = _productListScrollState.asStateFlow()
 
     private val _scrollSearchMenuExpanded = MutableStateFlow(false)
     val scrollSearchMenuExpanded = _scrollSearchMenuExpanded.asStateFlow()
 
-    private val _deletionCheckboxes = MutableStateFlow(CategoryStates())
+    private val _deletionCheckboxes = MutableStateFlow(ProductStates())
     val deletionCheckboxes = _deletionCheckboxes.asStateFlow()
 
-    private val _categoryBottomSheetShown = MutableStateFlow(false)
-    val categoryBottomSheetShown = _categoryBottomSheetShown.asStateFlow()
+    private val _productBottomSheetShown = MutableStateFlow(false)
+    val productBottomSheetShown = _productBottomSheetShown.asStateFlow()
 
-    private val _clickedCategory =
-        MutableStateFlow(Category(category = "", deletionCheckbox = false, barcodeNumber = ""))
-    val clickedCategory = _clickedCategory.asStateFlow()
+    private val _clickedProduct =
+        MutableStateFlow(Product(productName = "", deletionCheckbox = false))
+    val clickedProduct = _clickedProduct.asStateFlow()
 
-    private val _entrySugarForClickedCategory =
+    private val _entrySugarForClickedProduct =
         MutableStateFlow(
             SugarEntry(
                 id = DatabaseConstants.DEFAULT_DATABASE_INT,
@@ -146,27 +145,27 @@ class CategoryVM :
                 gramTotal = DatabaseConstants.DEFAULT_DATABASE_DOUBLE,
             ),
         )
-    val entrySugarForClickedCategory = _entrySugarForClickedCategory.asStateFlow()
+    val entrySugarForClickedProduct = _entrySugarForClickedProduct.asStateFlow()
 
     // SateFlows: END
 
-    // Observer _categories: START
+    // Observer _products: START
     // Observer that is used to observe Dao of RoomDB
-    private val categoriesObserver =
-        Observer<List<Category>> { listOfCategories ->
-            val sortedCategories =
-                listOfCategories
-                    .filter { it.category.isNotBlank() }
-                    .groupBy(keySelector = { it.category.uppercase().first() })
+    private val productObserver =
+        Observer<List<Product>> { listOfProducts ->
+            val sortedProducts =
+                listOfProducts
+                    .filter { it.productName.isNotBlank() }
+                    .groupBy(keySelector = { it.productName.uppercase().first() })
                     .toSortedMap()
-            _categories.value = sortedCategories
+            _products.value = sortedProducts
         }
 
     init {
         database
             .appDao()
-            .getAllCategories()
-            .observeForever(categoriesObserver)
+            .getAllProducts()
+            .observeForever(productObserver)
     }
 
     override fun onCleared() {
@@ -174,20 +173,20 @@ class CategoryVM :
         // Stop observing at Dao of RoomDB when this ViewModel is cleared
         database
             .appDao()
-            .getAllCategories()
-            .removeObserver(categoriesObserver)
+            .getAllProducts()
+            .removeObserver(productObserver)
     }
-    // Observer _categories: END
+    // Observer _products: END
 
     // Actions: START
-    fun actionHandleCategoryScrollState(
+    fun actionHandleProductScrollState(
         index: Int,
         scrollState: LazyListState,
     ) {
         viewModelScope.launch {
             scrollState.scrollToItem(index)
         }
-        _categoryListScrollState.value = scrollState
+        _productListScrollState.value = scrollState
     }
 
     fun actionChangeScrollSearchMenuExpanded(expanded: Boolean) {
@@ -196,7 +195,7 @@ class CategoryVM :
 
     fun actionShowDeletionCheckboxes() {
         _deletionCheckboxes.value =
-            CategoryStates(
+            ProductStates(
                 deletionCheckboxesDisplayed = true,
                 deletionButtonsDisplayed = true,
             )
@@ -204,57 +203,41 @@ class CategoryVM :
 
     fun actionHideDeletionCheckboxes() {
         _deletionCheckboxes.value =
-            CategoryStates(
+            ProductStates(
                 deletionCheckboxesDisplayed = false,
                 deletionButtonsDisplayed = false,
             )
     }
 
-    fun actionChangeDeleteCheckbox(category: Category) {
+    fun actionChangeDeleteCheckbox(product: Product) {
         viewModelScope.launch(Dispatchers.IO) {
-            if (category.deletionCheckbox) {
-                database.appDao().updateCategory(
-                    Category(
-                        id = category.id,
-                        category = category.category.trim(),
-                        deletionCheckbox = false,
-                    ),
-                )
-            } else {
-                database.appDao().updateCategory(
-                    Category(
-                        id = category.id,
-                        category = category.category.trim(),
-                        deletionCheckbox = true,
-                    ),
-                )
-            }
+            database.appDao().setProductDeletionChecked(product.id, !product.deletionCheckbox)
         }
     }
 
-    fun actionDeleteCheckedCategories() {
+    fun actionDeleteCheckedProducts() {
         viewModelScope.launch(Dispatchers.IO) {
-            database.appDao().deleteCheckedCategories()
+            database.appDao().deleteCheckedProducts()
         }
     }
 
-    fun actionChangeCategoryBottomSheetShown(
-        categoryBottomSheet: Boolean,
-        clickedCategory: Category?,
+    fun actionChangeProductBottomSheetShown(
+        productBottomSheet: Boolean,
+        clickedProduct: Product?,
     ) {
-        _categoryBottomSheetShown.value = categoryBottomSheet
-        clickedCategory?.let {
-            _clickedCategory.value = it
-            retrieveLastEntriesForClickedCategory(clickedCategory = it)
+        _productBottomSheetShown.value = productBottomSheet
+        clickedProduct?.let {
+            _clickedProduct.value = it
+            retrieveLastEntriesForClickedProduct(clickedProduct = it)
         }
     }
     // Actions: END
 
-    private fun retrieveLastEntriesForClickedCategory(clickedCategory: Category) {
+    private fun retrieveLastEntriesForClickedProduct(clickedProduct: Product) {
         viewModelScope.launch(Dispatchers.IO) {
             val lastEntrySugar: SugarEntry? =
-                database.appDao().checkIfEntryExistsForCategory(clickedCategory.category)
-            _entrySugarForClickedCategory.value = lastEntrySugar ?: SugarEntry(
+                database.appDao().checkIfEntryExistsForCategory(clickedProduct.productName)
+            _entrySugarForClickedProduct.value = lastEntrySugar ?: SugarEntry(
                 id = DatabaseConstants.DEFAULT_DATABASE_INT,
                 currentTimestamp = DatabaseConstants.DEFAULT_DATABASE_TIMESTAMP,
                 date = DatabaseConstants.DEFAULT_DATABASE_STRING,
@@ -271,7 +254,7 @@ class CategoryVM :
 
     // Testing Purposes: START
     // Call to this method has to be added somewhere
-    fun addCategoryTestData() {
+    fun addProductTestData() {
         viewModelScope.launch(Dispatchers.IO) {
             repeat(150) {
                 val lettersKeys = letters.keys
@@ -280,10 +263,10 @@ class CategoryVM :
                 val randomLetter3 = lettersKeys.random()
                 val randomWord = randomLetter1 + randomLetter2 + randomLetter3
 
-                database.appDao().insertCategory(
-                    Category(
-                        category = randomWord.trim(),
-                        barcodeNumber = TestData.TEST_BARCODE_NUMBER,
+                database.appDao().insertProduct(
+                    Product(
+                        productName = randomWord.trim(),
+                        barcodeNumber = TestData.TEST_BARCODE_NUMBER + it,
                     ),
                 )
             }

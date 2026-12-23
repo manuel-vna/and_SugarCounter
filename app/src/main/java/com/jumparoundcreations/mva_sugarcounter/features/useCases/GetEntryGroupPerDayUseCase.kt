@@ -6,6 +6,7 @@ import com.jumparoundcreations.mva_sugarcounter.util.HelperMethods
 import com.jumparoundcreations.mva_sugarcounter.util.extensions.formatDateForDisplay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import java.time.LocalDate
 
 class GetEntryGroupPerDayUseCase(
     private val database: AppDatabase,
@@ -21,9 +22,15 @@ class GetEntryGroupPerDayUseCase(
                 entries
                     .groupBy { it.date }
                     .map { (date, items) ->
+                        val todayStr = LocalDate.now().toString()
                         EntryGroup(
                             date = date,
-                            dayDisplayFormat = date.formatDateForDisplay("EEEE (dd.MM.)"),
+                            dayDisplayFormat =
+                                if (date == todayStr) {
+                                    "TODAY"
+                                } else {
+                                    date.formatDateForDisplay("EEEE (dd.MM.)")
+                                },
                             entryList = items.sortedBy { it.currentTimestamp },
                         )
                     }.sortedByDescending { it.date }

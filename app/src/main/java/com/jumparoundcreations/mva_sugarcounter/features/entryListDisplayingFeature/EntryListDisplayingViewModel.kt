@@ -25,10 +25,12 @@ class EntryListDisplayingViewModel(
     val editDatabaseEntryUseCase: EditDatabaseEntryUseCase,
     val reuseEntryForTodayUseCase: ReuseEntryForTodayUseCase,
     val filterEntriesBySearchFieldUseCase: FilterEntriesBySearchFieldUseCase,
-) : ViewModel(), KoinComponent {
-    private val _entryListDisplayingStates = MutableStateFlow<EntryListDisplayingStates>(
-        value = EntryListDisplayingStates.Loading,
-    )
+) : ViewModel(),
+    KoinComponent {
+    private val _entryListDisplayingStates =
+        MutableStateFlow<EntryListDisplayingStates>(
+            value = EntryListDisplayingStates.Loading,
+        )
     val entryListDisplayingStates = _entryListDisplayingStates.asStateFlow()
 
     fun onAction(action: EntryListDisplayingIntents) {
@@ -99,7 +101,7 @@ class EntryListDisplayingViewModel(
     fun groupEntriesPerDayCounter() {
         viewModelScope.launch {
             getEntryGroupPerDayUseCase(
-                timeFrameBeginning = TimeConstants.ONE_DAY_IN_SECONDS,
+                timeFrameBeginning = 0L,
             ).catch { throwable ->
                 _entryListDisplayingStates.update {
                     EntryListDisplayingStates.Error(
@@ -110,15 +112,17 @@ class EntryListDisplayingViewModel(
                 _entryListDisplayingStates.update { current ->
                     if (current is EntryListDisplayingStates.Success) {
                         current.copy(
-                            data = current.data.copy(
-                                entriesGroupedPerDayCounter = entryGroupListCounter,
-                            ),
+                            data =
+                                current.data.copy(
+                                    entriesGroupedPerDayCounter = entryGroupListCounter,
+                                ),
                         )
                     } else {
                         EntryListDisplayingStates.Success(
-                            data = SuccessData(
-                                entriesGroupedPerDayCounter = entryGroupListCounter,
-                            ),
+                            data =
+                                SuccessData(
+                                    entriesGroupedPerDayCounter = entryGroupListCounter,
+                                ),
                         )
                     }
                 }
@@ -144,17 +148,19 @@ class EntryListDisplayingViewModel(
                 _entryListDisplayingStates.update { current ->
                     if (current is EntryListDisplayingStates.Success) {
                         current.copy(
-                            data = current.data.copy(
-                                entriesGroupedPerDayHistory = entryGroupListHistory,
-                                entriesGroupedPerDayUnfilteredHistory = entryGroupListHistory,
-                            ),
+                            data =
+                                current.data.copy(
+                                    entriesGroupedPerDayHistory = entryGroupListHistory,
+                                    entriesGroupedPerDayUnfilteredHistory = entryGroupListHistory,
+                                ),
                         )
                     } else {
                         EntryListDisplayingStates.Success(
-                            data = SuccessData(
-                                entriesGroupedPerDayHistory = entryGroupListHistory,
-                                entriesGroupedPerDayUnfilteredHistory = entryGroupListHistory,
-                            ),
+                            data =
+                                SuccessData(
+                                    entriesGroupedPerDayHistory = entryGroupListHistory,
+                                    entriesGroupedPerDayUnfilteredHistory = entryGroupListHistory,
+                                ),
                         )
                     }
                 }
@@ -166,10 +172,11 @@ class EntryListDisplayingViewModel(
         _entryListDisplayingStates.update { current ->
             if (current is EntryListDisplayingStates.Success) {
                 current.copy(
-                    data = current.data.copy(
-                        showCardItemBottomSheet = true,
-                        entryInCardItem = sugarEntry,
-                    ),
+                    data =
+                        current.data.copy(
+                            showCardItemBottomSheet = true,
+                            entryInCardItem = sugarEntry,
+                        ),
                 )
             } else {
                 current
@@ -181,13 +188,14 @@ class EntryListDisplayingViewModel(
         _entryListDisplayingStates.update { current ->
             if (current is EntryListDisplayingStates.Success) {
                 current.copy(
-                    data = current.data.copy(
-                        valueCategory = sugarEntry.category,
-                        valueGramPerHundred = sugarEntry.gramPerHundred?.toString() ?: "",
-                        valueGramPerPiece = sugarEntry.gramPerPiece?.toString() ?: "",
-                        valueQuantity = sugarEntry.quantity?.toString() ?: "",
-                        valueAmount = sugarEntry.amount?.toString() ?: "",
-                    ),
+                    data =
+                        current.data.copy(
+                            valueCategory = sugarEntry.category,
+                            valueGramPerHundred = sugarEntry.gramPerHundred?.toString() ?: "",
+                            valueGramPerPiece = sugarEntry.gramPerPiece?.toString() ?: "",
+                            valueQuantity = sugarEntry.quantity?.toString() ?: "",
+                            valueAmount = sugarEntry.amount?.toString() ?: "",
+                        ),
                 )
             } else {
                 current
@@ -199,9 +207,10 @@ class EntryListDisplayingViewModel(
         _entryListDisplayingStates.update { current ->
             if (current is EntryListDisplayingStates.Success) {
                 current.copy(
-                    data = current.data.copy(
-                        valueCategory = newCategory,
-                    ),
+                    data =
+                        current.data.copy(
+                            valueCategory = newCategory,
+                        ),
                 )
             } else {
                 current
@@ -209,14 +218,18 @@ class EntryListDisplayingViewModel(
         }
     }
 
-    fun actionEditGram(newGramPerHundred: String, newGramPerPiece: String) {
+    fun actionEditGram(
+        newGramPerHundred: String,
+        newGramPerPiece: String,
+    ) {
         _entryListDisplayingStates.update { current ->
             if (current is EntryListDisplayingStates.Success) {
                 current.copy(
-                    data = current.data.copy(
-                        valueGramPerHundred = newGramPerHundred,
-                        valueGramPerPiece = newGramPerPiece,
-                    ),
+                    data =
+                        current.data.copy(
+                            valueGramPerHundred = newGramPerHundred,
+                            valueGramPerPiece = newGramPerPiece,
+                        ),
                 )
             } else {
                 current
@@ -224,14 +237,18 @@ class EntryListDisplayingViewModel(
         }
     }
 
-    fun actionEditQuantity(newQuantity: String, newAmount: String) {
+    fun actionEditQuantity(
+        newQuantity: String,
+        newAmount: String,
+    ) {
         _entryListDisplayingStates.update { current ->
             if (current is EntryListDisplayingStates.Success) {
                 current.copy(
-                    data = current.data.copy(
-                        valueQuantity = newQuantity,
-                        valueAmount = newAmount,
-                    ),
+                    data =
+                        current.data.copy(
+                            valueQuantity = newQuantity,
+                            valueAmount = newAmount,
+                        ),
                 )
             } else {
                 current
@@ -243,9 +260,10 @@ class EntryListDisplayingViewModel(
         _entryListDisplayingStates.update { current ->
             if (current is EntryListDisplayingStates.Success) {
                 current.copy(
-                    data = current.data.copy(
-                        showCardItemBottomSheet = false,
-                    ),
+                    data =
+                        current.data.copy(
+                            showCardItemBottomSheet = false,
+                        ),
                 )
             } else {
                 current
@@ -257,9 +275,10 @@ class EntryListDisplayingViewModel(
         _entryListDisplayingStates.update { current ->
             if (current is EntryListDisplayingStates.Success) {
                 current.copy(
-                    data = current.data.copy(
-                        entryDeletionConfirmationDialogShown = isShown,
-                    ),
+                    data =
+                        current.data.copy(
+                            entryDeletionConfirmationDialogShown = isShown,
+                        ),
                 )
             } else {
                 current
@@ -280,11 +299,25 @@ class EntryListDisplayingViewModel(
                     sugarEntryID = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entryInCardItem.id,
                     sugarEntryType = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entryInCardItem.entryType,
                     newCategory = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueCategory,
-                    newGramPerHundred = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueGramPerHundred.toDoubleFormattedOrNull(),
-                    newGramPerPiece = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueGramPerPiece.toDoubleFormattedOrNull(),
-                    oldCategory = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entryInCardItem.category,
-                    newQuantity = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueQuantity.toDoubleFormattedOrNull(),
-                    newAmount = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueAmount.toDoubleFormattedOrNull(),
+                    newGramPerHundred =
+                        (_entryListDisplayingStates.value as EntryListDisplayingStates.Success)
+                            .data.valueGramPerHundred
+                            .toDoubleFormattedOrNull(),
+                    newGramPerPiece =
+                        (_entryListDisplayingStates.value as EntryListDisplayingStates.Success)
+                            .data.valueGramPerPiece
+                            .toDoubleFormattedOrNull(),
+                    oldCategory =
+                        (_entryListDisplayingStates.value as EntryListDisplayingStates.Success)
+                            .data.entryInCardItem.category,
+                    newQuantity =
+                        (_entryListDisplayingStates.value as EntryListDisplayingStates.Success)
+                            .data.valueQuantity
+                            .toDoubleFormattedOrNull(),
+                    newAmount =
+                        (_entryListDisplayingStates.value as EntryListDisplayingStates.Success)
+                            .data.valueAmount
+                            .toDoubleFormattedOrNull(),
                 )
             }
         }
@@ -304,9 +337,13 @@ class EntryListDisplayingViewModel(
         _entryListDisplayingStates.update { current ->
             if (current is EntryListDisplayingStates.Success) {
                 current.copy(
-                    data = current.data.copy(
-                        searchFieldShown = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.searchFieldShown.not(),
-                    ),
+                    data =
+                        current.data.copy(
+                            searchFieldShown =
+                                (_entryListDisplayingStates.value as EntryListDisplayingStates.Success)
+                                    .data.searchFieldShown
+                                    .not(),
+                        ),
                 )
             } else {
                 current
@@ -318,9 +355,10 @@ class EntryListDisplayingViewModel(
         _entryListDisplayingStates.update { current ->
             if (current is EntryListDisplayingStates.Success) {
                 current.copy(
-                    data = current.data.copy(
-                        searchFieldText = newText,
-                    ),
+                    data =
+                        current.data.copy(
+                            searchFieldText = newText,
+                        ),
                 )
             } else {
                 current
@@ -330,16 +368,20 @@ class EntryListDisplayingViewModel(
 
     fun actionFilterEntryListInHistory() {
         if (_entryListDisplayingStates.value is EntryListDisplayingStates.Success) {
-            val filteredEntryList = filterEntriesBySearchFieldUseCase(
-                searchFieldText = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.searchFieldText,
-                entryList = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entriesGroupedPerDayUnfilteredHistory,
-            )
+            val filteredEntryList =
+                filterEntriesBySearchFieldUseCase(
+                    searchFieldText = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.searchFieldText,
+                    entryList =
+                        (_entryListDisplayingStates.value as EntryListDisplayingStates.Success)
+                            .data.entriesGroupedPerDayUnfilteredHistory,
+                )
             _entryListDisplayingStates.update { current ->
                 if (current is EntryListDisplayingStates.Success) {
                     current.copy(
-                        data = current.data.copy(
-                            entriesGroupedPerDayHistory = filteredEntryList,
-                        ),
+                        data =
+                            current.data.copy(
+                                entriesGroupedPerDayHistory = filteredEntryList,
+                            ),
                     )
                 } else {
                     current
@@ -352,11 +394,12 @@ class EntryListDisplayingViewModel(
         _entryListDisplayingStates.update { current ->
             if (current is EntryListDisplayingStates.Success) {
                 current.copy(
-                    data = current.data.copy(
-                        searchFieldShown = false,
-                        searchFieldText = "",
-                        entriesGroupedPerDayHistory = current.data.entriesGroupedPerDayUnfilteredHistory,
-                    ),
+                    data =
+                        current.data.copy(
+                            searchFieldShown = false,
+                            searchFieldText = "",
+                            entriesGroupedPerDayHistory = current.data.entriesGroupedPerDayUnfilteredHistory,
+                        ),
                 )
             } else {
                 current

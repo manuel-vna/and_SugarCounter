@@ -79,7 +79,8 @@ fun CounterTabRowFieldsUI(
                 },
                 singleLine = true,
                 trailingIcon = {
-                    IconButton(onClick = onClearGramField
+                    IconButton(
+                        onClick = onClearGramField,
                     ) {
                         Icon(
                             modifier = Modifier.size(20.dp),
@@ -130,7 +131,7 @@ fun CounterTabRowFieldsUI(
                 },
                 singleLine = true,
                 trailingIcon = {
-                    IconButton(onClick = onClearQuantityField ) {
+                    IconButton(onClick = onClearQuantityField) {
                         Icon(
                             modifier = Modifier.size(20.dp),
                             imageVector = Icons.Rounded.Clear,

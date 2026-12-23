@@ -29,7 +29,7 @@ class SaveEntryInDatabaseUseCase(
                     state.entryFieldQuantity.toDoubleFormattedOrNull(),
                 amount =
                     state.entryFieldAmount.toDoubleFormattedOrNull(),
-                gramTotal = calculateGramTotal(state)
+                gramTotal = calculateGramTotal(state),
             ),
         )
     }

@@ -1,4 +1,4 @@
-package com.jumparoundcreations.mva_sugarcounter.ui.components.categoriesUI
+package com.jumparoundcreations.mva_sugarcounter.ui.components.productsUI
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -33,31 +33,31 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jumparoundcreations.mva_sugarcounter.R
-import com.jumparoundcreations.mva_sugarcounter.data.categoryData.Category
-import com.jumparoundcreations.mva_sugarcounter.data.categoryData.CategoryStates
+import com.jumparoundcreations.mva_sugarcounter.data.productData.Product
+import com.jumparoundcreations.mva_sugarcounter.features.productListDisplayingFeature.ProductStates
+import com.jumparoundcreations.mva_sugarcounter.features.productListDisplayingFeature.ProductVM
 import com.jumparoundcreations.mva_sugarcounter.ui.components.entryListUI.EmptyDataInfo
-import com.jumparoundcreations.mva_sugarcounter.viewModels.CategoryVM
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun Categories() {
+fun ProductUI() {
     // get an instance of the ViewModel
-    val categoryVM: CategoryVM = koinViewModel()
+    val productVM: ProductVM = koinViewModel()
 
-    val categories by categoryVM.categories.collectAsState()
-    val deletionCheckboxes by categoryVM.deletionCheckboxes.collectAsState()
-    val scrollState by categoryVM.categoryListScrollState.collectAsState()
+    val products by productVM.products.collectAsState()
+    val deletionCheckboxes by productVM.deletionCheckboxes.collectAsState()
+    val scrollState by productVM.productListScrollState.collectAsState()
 
-    CategoryList(categoryVM, categories, deletionCheckboxes, scrollState)
+    ProductsList(productVM, products, deletionCheckboxes, scrollState)
 
-    CategoryBottomSheet()
+    ProductBottomSheet()
 }
 
 @Composable
-fun CategoryList(
-    categoryVM: CategoryVM,
-    categories: Map<Char, List<Category>>,
-    deletionCheckboxes: CategoryStates,
+fun ProductsList(
+    productVM: ProductVM,
+    products: Map<Char, List<Product>>,
+    deletionCheckboxes: ProductStates,
     scrollState: LazyListState,
 ) {
     Column(modifier = Modifier.padding(horizontal = 16.dp)) {
@@ -68,13 +68,13 @@ fun CategoryList(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            ScrollToSpecificLetter(categoryVM = categoryVM, scrollState = scrollState)
+            ScrollToSpecificLetter(productVM = productVM, scrollState = scrollState)
 
             Text(
                 fontWeight = FontWeight.Bold,
                 fontSize = 20.sp,
                 textAlign = TextAlign.Center,
-                text = stringResource(id = R.string.categoryPlural),
+                text = stringResource(id = R.string.productPlural),
             )
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -87,9 +87,9 @@ fun CategoryList(
                             .padding(2.dp)
                             .semantics {
                                 contentDescription =
-                                    accessibilityNumberOfEntries + categories.flatMap { it.value }.size.toString()
+                                    accessibilityNumberOfEntries + products.flatMap { it.value }.size.toString()
                             },
-                    text = categories.flatMap { it.value }.size.toString(),
+                    text = products.flatMap { it.value }.size.toString(),
                     fontWeight = FontWeight.Bold,
                     fontSize = 20.sp,
                 )
@@ -99,16 +99,16 @@ fun CategoryList(
                             .padding(2.dp),
                     onClick = {
                         if (deletionCheckboxes.deletionCheckboxesDisplayed) {
-                            categoryVM.actionHideDeletionCheckboxes()
+                            productVM.actionHideDeletionCheckboxes()
                         } else {
-                            categoryVM.actionShowDeletionCheckboxes()
+                            productVM.actionShowDeletionCheckboxes()
                         }
                     },
                 ) {
                     Icon(
                         modifier = Modifier.size(28.dp),
                         imageVector = Icons.Rounded.Delete,
-                        contentDescription = stringResource(R.string.accessibility_delete_categories),
+                        contentDescription = stringResource(R.string.accessibility_delete_products),
                     )
                 }
             }
@@ -123,7 +123,7 @@ fun CategoryList(
             ) {
                 Button(
                     modifier = Modifier.padding(8.dp),
-                    onClick = { categoryVM.actionDeleteCheckedCategories() },
+                    onClick = { productVM.actionDeleteCheckedProducts() },
                 ) {
                     Text(stringResource(id = R.string.general_delete))
                 }
@@ -131,8 +131,8 @@ fun CategoryList(
         }
 
         LazyColumn(state = scrollState) {
-            if (categories.isNotEmpty()) {
-                items(categories.toList()) { (key, value) ->
+            if (products.isNotEmpty()) {
+                items(products.toList()) { (key, value) ->
                     Text(
                         modifier = Modifier.padding(start = 16.dp, end = 4.dp),
                         fontSize = 18.sp,
@@ -141,29 +141,29 @@ fun CategoryList(
                     )
 
                     Column {
-                        value.sortedBy { it.category }.forEach { category ->
+                        value.sortedBy { it.productName }.forEach { product ->
                             Box(
                                 modifier =
                                     Modifier
                                         .fillMaxWidth()
                                         .clickable {
-                                            categoryVM.actionChangeCategoryBottomSheetShown(
+                                            productVM.actionChangeProductBottomSheetShown(
                                                 true,
-                                                category,
+                                                product,
                                             )
                                         },
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Text(text = category.category)
+                                Text(text = product.productName)
                                 if (deletionCheckboxes.deletionCheckboxesDisplayed) {
                                     Checkbox(
                                         modifier =
                                             Modifier
                                                 .align(Alignment.CenterEnd)
                                                 .padding(end = 12.dp),
-                                        checked = category.deletionCheckbox,
+                                        checked = product.deletionCheckbox,
                                         onCheckedChange = {
-                                            categoryVM.actionChangeDeleteCheckbox(category)
+                                            productVM.actionChangeDeleteCheckbox(product)
                                         },
                                     )
                                 }

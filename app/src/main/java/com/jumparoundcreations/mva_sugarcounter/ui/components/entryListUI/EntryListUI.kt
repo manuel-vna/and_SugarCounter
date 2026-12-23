@@ -226,7 +226,7 @@ fun LazyListScope.entryListItems(
                                     "%.1f".format(
                                         HelperMethods.calculateTotalGramPerDayBlock(
                                             entryGroup.entryList,
-                                        )
+                                        ),
                                     ) +
                                     stringResource(id = R.string.gram_unit_short),
                             fontWeight = FontWeight.Bold,
@@ -239,7 +239,10 @@ fun LazyListScope.entryListItems(
 }
 
 @Composable
-fun EntryListBottomSheet(data: SuccessData, onAction: (EntryListDisplayingIntents) -> Unit) {
+fun EntryListBottomSheet(
+    data: SuccessData,
+    onAction: (EntryListDisplayingIntents) -> Unit,
+) {
     if (data.showCardItemBottomSheet) {
         EntryListItemUI(
             data = data,

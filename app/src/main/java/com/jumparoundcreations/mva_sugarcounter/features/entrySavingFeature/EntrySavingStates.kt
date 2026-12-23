@@ -8,7 +8,7 @@ data class EntrySavingStates(
     val datePickerShown: Boolean = false,
     val dateOfEntryEpochSec: Long = System.currentTimeMillis() / 1000,
     val barcodeNumber: String = "",
-    val barcodeNotPresentInDb: Boolean = false,
+    val showBarcodeNotFoundCard: Boolean = false,
     val barcodeInfoSheetShown: Boolean = false,
     val categoryInField: String = "",
     val categoryInDropdown: String = "",
@@ -20,13 +20,17 @@ data class EntrySavingStates(
     val entryFieldGramPerPiece: String = "",
     val entryFieldQuantity: String = "",
     val entryFieldAmount: String = "",
+    val savingProduct: Boolean = false,
     val savingProcessMissingCategoryData: Boolean = false,
+    val savingProcessProductNameConflict: Boolean = false,
     val savingProcessMissingSugarData: Boolean = false,
     val savingProcessDailyGramThreshold: CheckThresholdResult =
         CheckThresholdResult.WithinDailyThresholdBoundaries,
     val dataSourceBottomSheetShown: Boolean = false,
 ) {
-    val entrySavingButtonDisabled: Boolean
+    val isProductNameTooLong: Boolean
         get() = categoryInField.length > NumberConstants.CATEGORY_MAX_INPUT_CHARACTERS
-}
 
+    val entrySavingButtonDisabled: Boolean
+        get() = savingProduct || isProductNameTooLong
+}

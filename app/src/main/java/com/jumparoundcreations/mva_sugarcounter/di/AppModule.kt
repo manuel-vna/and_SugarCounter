@@ -8,6 +8,7 @@ import com.google.mlkit.vision.codescanner.GmsBarcodeScanner
 import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import com.jumparoundcreations.mva_sugarcounter.R
+import com.jumparoundcreations.mva_sugarcounter.api.useCases.GetDataFromApiUseCase
 import com.jumparoundcreations.mva_sugarcounter.database.AppDatabase
 import com.jumparoundcreations.mva_sugarcounter.features.entryCalendarFeature.EntryCalendarViewModel
 import com.jumparoundcreations.mva_sugarcounter.features.entryCalendarFeature.GetGramSummaryPerDateUseCase
@@ -21,16 +22,16 @@ import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.Entr
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckDailyGramThresholdUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckForDefaultSavingValuesUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.CheckUserInputUseCase
-import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.DisplayAllCategoriesUseCase
+import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.DisplayAllProductsUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.GetEntryByCategoryUseCase
-import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.GetEntryFromApiUseCase
-import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveCategoryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.SaveEntryInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.entrySavingFeature.useCases.ScanBarcodeUseCase
+import com.jumparoundcreations.mva_sugarcounter.features.productListDisplayingFeature.ProductVM
+import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.RefreshProductMetadataUseCase
+import com.jumparoundcreations.mva_sugarcounter.features.productSavingFeature.SaveProductInDatabaseUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.settingsFeature.SettingsVM
 import com.jumparoundcreations.mva_sugarcounter.features.settingsFeature.useCases.ExportEntriesUseCase
 import com.jumparoundcreations.mva_sugarcounter.features.useCases.GetEntryGroupPerDayUseCase
-import com.jumparoundcreations.mva_sugarcounter.viewModels.CategoryVM
 import com.jumparoundcreations.mva_sugarcounter.viewModels.HistoryVM
 import org.koin.android.ext.koin.androidApplication
 import org.koin.core.module.dsl.viewModel
@@ -43,15 +44,17 @@ val appModule =
         viewModel {
             EntrySavingViewModel(
                 context = androidApplication(),
+                foodApiRepository = get(),
                 scanBarcodeUseCase = get(),
                 getEntryByCategoryUseCase = get(),
                 saveEntryInDatabaseUseCase = get(),
-                saveCategoryInDatabaseUseCase = get(),
+                saveProductInDatabaseUseCase = get(),
+                refreshProductMetadataUseCase = get(),
                 checkUserInputUseCase = get(),
                 checkForDefaultSavingValuesUseCase = get(),
-                displayAllCategoriesUseCase = get(),
+                displayAllProductsUseCase = get(),
                 checkDailyGramThresholdUseCase = get(),
-                getEntryFromApiUseCase = get(),
+                getDataFromApiUseCase = get(),
             )
         }
         viewModel {
@@ -69,7 +72,8 @@ val appModule =
             )
         }
         viewModel {
-            EntryCalendarViewModel(get()
+            EntryCalendarViewModel(
+                get(),
             )
         }
         viewModel {
@@ -77,21 +81,22 @@ val appModule =
                 exportEntriesUseCase = get(),
             )
         }
-        viewModel { CategoryVM() }
         viewModel { HistoryVM(get()) }
+        viewModel { ProductVM() }
         single { provideSharedPrefsMain(androidApplication()) }
         single(named("barcodeScanner")) { provideBarcodeScanner(androidApplication()) }
         single(named("termsAndConditions")) { provideHtmlContent(get(), R.raw.terms_and_conditions) }
         single(named("privacyPolicy")) { provideHtmlContent(get(), R.raw.privacy_policy) }
         single(named("imprint")) { provideHtmlContent(get(), R.raw.imprint) }
         single { ScanBarcodeUseCase() }
+        single { RefreshProductMetadataUseCase(get(), get()) }
         single { GetEntryByCategoryUseCase(get()) }
-        single { GetEntryFromApiUseCase(get()) }
+        single { GetDataFromApiUseCase(get()) }
         single { SaveEntryInDatabaseUseCase(get()) }
-        single { SaveCategoryInDatabaseUseCase(get()) }
+        single { SaveProductInDatabaseUseCase(get()) }
         single { CheckUserInputUseCase() }
         single { CheckForDefaultSavingValuesUseCase() }
-        single { DisplayAllCategoriesUseCase(get()) }
+        single { DisplayAllProductsUseCase(get()) }
         single { CheckDailyGramThresholdUseCase(get()) }
         single { GetEntryGroupPerDayUseCase(get()) }
         single { DeleteEntryUseCase(get()) }
@@ -99,7 +104,7 @@ val appModule =
         single { ReuseEntryForTodayUseCase(get()) }
         single { FilterEntriesBySearchFieldUseCase() }
         single { ExportEntriesUseCase() }
-        single { GetGramSummaryPerDateUseCase( get() ) }
+        single { GetGramSummaryPerDateUseCase(get()) }
     }
 
 fun provideSharedPrefsMain(application: Application): SharedPreferences =

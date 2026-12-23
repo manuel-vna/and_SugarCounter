@@ -36,7 +36,6 @@ import java.io.InputStreamReader
 
 @RunWith(AndroidJUnit4::class)
 class SettingsExportE2ETest {
-
     @get:Rule
     val composeTestRule = createComposeRule()
 
@@ -46,22 +45,26 @@ class SettingsExportE2ETest {
     @Before
     fun setup() {
         context = ApplicationProvider.getApplicationContext()
-        
+
         // 1. Setup in-memory database
-        db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
-            .allowMainThreadQueries()
-            .build()
+        db =
+            Room
+                .inMemoryDatabaseBuilder(context, AppDatabase::class.java)
+                .allowMainThreadQueries()
+                .build()
 
         // 2. Setup Koin for DI used by SettingsUI and SettingsVM
         stopKoin() // Ensure a clean state
         startKoin {
             androidContext(context)
-            modules(module {
-                single { db }
-                single { context.getSharedPreferences("TEST_PREFS", Context.MODE_PRIVATE) }
-                single { ExportEntriesUseCase() }
-                viewModel { SettingsVM(get()) }
-            })
+            modules(
+                module {
+                    single { db }
+                    single { context.getSharedPreferences("TEST_PREFS", Context.MODE_PRIVATE) }
+                    single { ExportEntriesUseCase() }
+                    viewModel { SettingsVM(get()) }
+                },
+            )
         }
 
         // 3. Pre-populate database with a test entry using correct DAO method
@@ -77,7 +80,7 @@ class SettingsExportE2ETest {
                     quantity = 2.0,
                     amount = 1.0,
                     gramTotal = 20.0,
-                )
+                ),
             )
         }
     }
@@ -125,7 +128,7 @@ class SettingsExportE2ETest {
         // 4. Wait for export to finish (BottomSheet with success message should appear)
         val successText = context.getString(R.string.export_bottom_sheet_success)
         val errorText = context.getString(R.string.general_error)
-        
+
         composeTestRule.waitUntil(60000) {
             val successVisible = composeTestRule.onAllNodes(hasText(successText)).fetchSemanticsNodes().isNotEmpty()
             val errorVisible = composeTestRule.onAllNodes(hasText(errorText)).fetchSemanticsNodes().isNotEmpty()
@@ -140,19 +143,22 @@ class SettingsExportE2ETest {
 
         // 5. Verify the file in Downloads via MediaStore
         verifyExportedFileContent("TestCategory", "20.0")
-
     }
 
-    private fun verifyExportedFileContent(expectedCategory: String, expectedTotal: String) {
+    private fun verifyExportedFileContent(
+        expectedCategory: String,
+        expectedTotal: String,
+    ) {
         // Give MediaStore a moment to finish indexing
         Thread.sleep(2000)
 
-        val projection = arrayOf(
-            MediaStore.Downloads._ID,
-            MediaStore.Downloads.DISPLAY_NAME,
-            MediaStore.Downloads.DATE_ADDED
-        )
-        
+        val projection =
+            arrayOf(
+                MediaStore.Downloads._ID,
+                MediaStore.Downloads.DISPLAY_NAME,
+                MediaStore.Downloads.DATE_ADDED,
+            )
+
         // Query for files starting with "sugarCounter-"
         val selection = "${MediaStore.Downloads.DISPLAY_NAME} LIKE ?"
         val selectionArgs = arrayOf("sugarCounter-%")
@@ -160,37 +166,44 @@ class SettingsExportE2ETest {
 
         var fileFound = false
         val startTime = System.currentTimeMillis()
-        
+
         // Retry querying MediaStore for up to 10 seconds as indexing can be async
         while (System.currentTimeMillis() - startTime < 10000) {
-            context.contentResolver.query(
-                MediaStore.Downloads.EXTERNAL_CONTENT_URI,
-                projection,
-                selection,
-                selectionArgs,
-                sortOrder
-            )?.use { cursor ->
-                if (cursor.moveToFirst()) {
-                    val id = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Downloads._ID))
-                    val name = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Downloads.DISPLAY_NAME))
-                    val contentUri = MediaStore.Downloads.EXTERNAL_CONTENT_URI.buildUpon()
-                        .appendPath(id.toString()).build()
+            context.contentResolver
+                .query(
+                    MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                    projection,
+                    selection,
+                    selectionArgs,
+                    sortOrder,
+                )?.use { cursor ->
+                    if (cursor.moveToFirst()) {
+                        val id = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Downloads._ID))
+                        val name = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Downloads.DISPLAY_NAME))
+                        val contentUri =
+                            MediaStore.Downloads.EXTERNAL_CONTENT_URI
+                                .buildUpon()
+                                .appendPath(id.toString())
+                                .build()
 
-                    context.contentResolver.openInputStream(contentUri)?.use { inputStream ->
-                        val content = InputStreamReader(inputStream).readText()
-                        
-                        // Verify CSV content
-                        assertTrue("CSV file '$name' should contain category: $expectedCategory", content.contains(expectedCategory))
-                        assertTrue("CSV file '$name' should contain gramTotal: $expectedTotal", content.contains(expectedTotal))
-                        assertTrue("CSV file '$name' should contain header", content.contains("Date") && content.contains("Name") && content.contains("Mode"))
-                        fileFound = true
+                        context.contentResolver.openInputStream(contentUri)?.use { inputStream ->
+                            val content = InputStreamReader(inputStream).readText()
+
+                            // Verify CSV content
+                            assertTrue("CSV file '$name' should contain category: $expectedCategory", content.contains(expectedCategory))
+                            assertTrue("CSV file '$name' should contain gramTotal: $expectedTotal", content.contains(expectedTotal))
+                            assertTrue(
+                                "CSV file '$name' should contain header",
+                                content.contains("Date") && content.contains("Name") && content.contains("Mode"),
+                            )
+                            fileFound = true
+                        }
                     }
                 }
-            }
             if (fileFound) break
             Thread.sleep(1000)
         }
-        
+
         if (!fileFound) {
             throw AssertionError("No exported CSV file found in Downloads after 10 seconds")
         }

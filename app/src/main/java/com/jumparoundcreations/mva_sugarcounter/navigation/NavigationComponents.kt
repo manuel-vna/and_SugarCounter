@@ -17,9 +17,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.jumparoundcreations.mva_sugarcounter.features.entryListDisplayingFeature.EntryListDisplayingViewModel
 import com.jumparoundcreations.mva_sugarcounter.features.settingsFeature.SettingsRoute
-import com.jumparoundcreations.mva_sugarcounter.ui.components.categoriesUI.Categories
 import com.jumparoundcreations.mva_sugarcounter.ui.components.counterUI.Counter
 import com.jumparoundcreations.mva_sugarcounter.ui.components.historyUI.History
+import com.jumparoundcreations.mva_sugarcounter.ui.components.productsUI.ProductUI
 import com.jumparoundcreations.mva_sugarcounter.ui.components.settingsUI.FAQScreen
 import com.jumparoundcreations.mva_sugarcounter.ui.components.settingsUI.ImprintUI
 import com.jumparoundcreations.mva_sugarcounter.ui.components.settingsUI.OnboardingUI
@@ -52,8 +52,8 @@ fun NavigationGraph(
                 entryListDisplayingViewModel = entryListDisplayingViewModel,
             )
         }
-        composable(route = BottomNavItem.CategoryTitle.screenRoute) {
-            Categories()
+        composable(route = BottomNavItem.Products.screenRoute) {
+            ProductUI()
         }
         composable(route = BottomNavItem.Settings.screenRoute) {
             SettingsRoute(
@@ -101,7 +101,7 @@ fun BottomNavigation(navController: NavController) {
         listOf(
             BottomNavItem.SugarCounter,
             BottomNavItem.SugarHistory,
-            BottomNavItem.CategoryTitle,
+            BottomNavItem.Products,
             BottomNavItem.Settings,
         )
 

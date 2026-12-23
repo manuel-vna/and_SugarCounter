@@ -19,8 +19,8 @@ sealed class BottomNavItem(
     data object SugarHistory :
         BottomNavItem(R.string.historyTitle, Icons.Filled.AreaChart, "history")
 
-    data object CategoryTitle :
-        BottomNavItem(R.string.categoryPlural, Icons.Filled.Category, "category")
+    data object Products :
+        BottomNavItem(R.string.productPlural, Icons.Filled.Category, "products")
 
     data object Settings : BottomNavItem(R.string.settingsTitle, Icons.Filled.Settings, "settings")
 }

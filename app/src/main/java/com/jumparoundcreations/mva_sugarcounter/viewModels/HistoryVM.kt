@@ -7,9 +7,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import org.koin.core.component.KoinComponent
 
 class HistoryVM(
-    private val savedStateHandle: SavedStateHandle
-) :
-    ViewModel(),
+    private val savedStateHandle: SavedStateHandle,
+) : ViewModel(),
     KoinComponent {
     companion object {
         private const val INDEX_KEY = "historyTabIndex"
@@ -18,9 +17,10 @@ class HistoryVM(
 
     // SateFlows: START
 
-    private val _historyTabIndex = MutableStateFlow(
-        savedStateHandle.get<Int>(INDEX_KEY) ?: INDEX_DEFAULT
-    )
+    private val _historyTabIndex =
+        MutableStateFlow(
+            savedStateHandle.get<Int>(INDEX_KEY) ?: INDEX_DEFAULT,
+        )
     val historyTabIndex = _historyTabIndex.asStateFlow()
 
     private val _historyTabTwoShown = MutableStateFlow(_historyTabIndex.value == 1)

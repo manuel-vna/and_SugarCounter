@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SugarCounter</string>
-    <string name="foodType">Kategorie</string>
+    <string name="foodType">Produktname</string>
     <string name="gramSugar">Zucker pro Stück</string>
     <string name="quantitySugar">Verzehrte Anzahl</string>
     <string name="gramPerHundredLabel">Zucker pro 100g</string>
@@ -13,6 +13,7 @@
     <string name="counterTitle">Zähler</string>
     <string name="historyTitle">Verlauf</string>
     <string name="categoryPlural">Kategorien</string>
+    <string name="productPlural">Produkte</string>
     <string name="settingsTitle">Einstellungen</string>
     <string name="categoryMaxInput">Der Kategorietext ist zu lang. Bitte kürzen Sie ihn.</string>
     <string name="categoryInputOnlyDescription">Es wurde nur eine Lebensmittel-Kategorie ohne dazugehörigen Zuckereintrag hinzugefügt, da hierzu keine vollständigen Angaben eingegeben wurden.</string>
@@ -84,6 +85,14 @@
     <string name="category_bottom_sheet_no_entry_yet">Für diese Kategorie gibt es noch keinen Eintrag.</string>
     <string name="category_bottom_sheet_date">Letzte Verwendung</string>
     <string name="category_bottom_sheet_sugar_value">Zuckerwert</string>
+    <string name="product_bottom_sheet_barcode">Barcode (EAN)</string>
+    <string name="product_bottom_sheet_brand">Marke</string>
+    <string name="product_bottom_sheet_countriesAvailableIn">Vertriebsgebiet</string>
+    <string name="product_bottom_sheet_per_piece_gram"> %1$s g Zucker pro Stück</string>
+    <string name="product_bottom_sheet_per_hundred_gram"> %1$s g Zucker pro 100 Gramm</string>
+    <string name="product_bottom_sheet_no_entry_yet">Für diese Kategorie gibt es noch keinen Eintrag.</string>
+    <string name="product_bottom_sheet_date">Letzte Verwendung</string>
+    <string name="product_bottom_sheet_sugar_value">Zuckerwert</string>
     <string name="export__pre_bottom_sheet_description">Die Zuckereinträge können in Textdateien im CSV-Format gespeichert werden. Dabei werden 2 separate Dateien im Downloads-Ordner Ihres Gerätes abgelegt.</string>
     <string name="export_bottom_sheet_success">Deine Daten wurden erfolgreich unter Downloads gespeichert.</string>
     <string name="export_bottom_sheet_button">Zu den Dateien gehen</string>
@@ -146,6 +155,7 @@
     <string name="accessibility_search">Suche</string>
     <string name="accessibility_categories_srolling">Zu einem bestimmten Buchstaben scrollen</string>
     <string name="accessibility_delete_categories">Löschen von ausgewählten Kategorien</string>
+    <string name="accessibility_delete_products">Löschen von ausgewählten Produkten</string>
     <string name="accessibility_number_of_entries">Anzahl der Einträge</string>
     <string name="accessibility_card_status">Status dieser Karte</string>
     <string name="snackbar_threshold_change_success">Neue Obergrenze geändert zu: %1$s</string>
@@ -162,4 +172,6 @@
     <string name="accessibility_data_source_info">Informationen zur Datenquelle</string>
     <string name="data_source_info_title">Informationen zur Datenquelle</string>
     <string name="data_source_info_description">Es gibt zwei Möglichkeiten, wie die Zuckerangaben in dieser App entstanden sind.\n\nEntweder haben Sie diese Angaben selbst eingegeben, als Sie einen neuen Zuckereintrag hinzugefügt haben. Oder Sie haben die Funktion „Barcode scannen“ oben auf diesem Bildschirm verwendet, die automatisch die Zuckerangaben zu dem von Ihnen gescannten Produkt abruft, und Sie haben diese Angaben anschließend ohne Bearbeitung gespeichert.\n\nDie Zuckerangaben aus dem Barcode-Scan stammen von Open Food Facts. Dabei handelt es sich um ein gemeinschaftliches Projekt, das Informationen und Daten zu Lebensmitteln aus aller Welt von seinen Mitwirkenden sammelt. Wenn Sie mehr über Open Food Facts erfahren möchten, können Sie die Website besuchen: https://world.openfoodfacts.org/</string>
+    <string name="product_name_conflict_title">Produktname bereits vergeben</string>
+    <string name="product_name_conflict">Ein Produkt mit dem Namen \"%1$s\" existiert bereits.\n\nUm ein anderes Produkt unter diesem Namen zu speichern, lösche zunächst das vorhandene Produkt unter \"Produkte\".</string>
 </resources>
