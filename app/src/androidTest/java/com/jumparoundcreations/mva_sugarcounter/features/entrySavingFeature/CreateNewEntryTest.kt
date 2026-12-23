@@ -113,11 +113,11 @@ class CreateNewEntryTest {
         composeTestRule.onAllNodesWithText(expectedSubstring, substring = true).assertCountEquals(2)
         composeTestRule.onAllNodesWithText(gramUnit, substring = true).fetchSemanticsNodes().isNotEmpty()
 
-        // 4. Verify category on Category Screen
+        // 4. Verify the saved product on the Products screen
         // We use useUnmergedTree = true because the NavigationBarItem merges its descendants
         // (Icon + Text), and the content description might be on the internal Icon node.
         composeTestRule
-            .onNodeWithContentDescription(context.getString(R.string.categoryPlural), useUnmergedTree = true)
+            .onNodeWithContentDescription(context.getString(R.string.productPlural), useUnmergedTree = true)
             .performClick()
         composeTestRule.onNodeWithText(categoryName).assertExists()
     }

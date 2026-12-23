@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,12 +30,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jumparoundcreations.mva_sugarcounter.R
-import com.jumparoundcreations.mva_sugarcounter.data.AppLanguage
 import de.sldw.composeonboarding.OnboardingPage
 
 class OnboardingPage1(
@@ -67,6 +64,38 @@ class OnboardingPage2(
             screenshotId = R.drawable.introduction_history_cards_screen_en,
             screenshotDescription = stringResource(R.string.historyTitle),
             hints = historyHints,
+        )
+    }
+}
+
+class OnboardingPage3(
+    private val fontColorOnBackground: Color,
+) : OnboardingPage() {
+    @Composable
+    override fun Content(paddingValues: PaddingValues) {
+        ScreenshotGuide(
+            paddingValues = paddingValues,
+            title = stringResource(R.string.settings_introduction_products_title),
+            titleColor = fontColorOnBackground,
+            screenshotId = R.drawable.introduction_products_screen_en,
+            screenshotDescription = stringResource(R.string.productPlural),
+            hints = productsHints,
+        )
+    }
+}
+
+class OnboardingPage4(
+    private val fontColorOnBackground: Color,
+) : OnboardingPage() {
+    @Composable
+    override fun Content(paddingValues: PaddingValues) {
+        ScreenshotGuide(
+            paddingValues = paddingValues,
+            title = stringResource(R.string.settings_introduction_settings_title),
+            titleColor = fontColorOnBackground,
+            screenshotId = R.drawable.introduction_settings_screen_en,
+            screenshotDescription = stringResource(R.string.settingsTitle),
+            hints = settingsHints,
         )
     }
 }
@@ -156,6 +185,30 @@ private val historyHints =
         ScreenshotHint(0.133f, 0.798f, R.string.history_hint_search),
     )
 
+private val productsHints =
+    listOf(
+        ScreenshotHint(0.187f, 0.078f, R.string.products_hint_letters),
+        ScreenshotHint(0.714f, 0.078f, R.string.products_hint_count),
+        ScreenshotHint(0.906f, 0.110f, R.string.products_hint_delete),
+        ScreenshotHint(0.352f, 0.161f, R.string.products_hint_open),
+        ScreenshotHint(0.403f, 0.587f, R.string.products_hint_close),
+        ScreenshotHint(0.392f, 0.683f, R.string.products_hint_sugar),
+        ScreenshotHint(0.392f, 0.723f, R.string.products_hint_barcode),
+        ScreenshotHint(0.392f, 0.763f, R.string.products_hint_brand),
+    )
+
+private val settingsHints =
+    listOf(
+        ScreenshotHint(0.817f, 0.123f, R.string.settings_hint_limit),
+        ScreenshotHint(0.380f, 0.208f, R.string.settings_hint_save),
+        ScreenshotHint(0.788f, 0.318f, R.string.settings_hint_export),
+        ScreenshotHint(0.788f, 0.372f, R.string.settings_hint_deletion),
+        ScreenshotHint(0.788f, 0.425f, R.string.settings_hint_colors),
+        ScreenshotHint(0.788f, 0.562f, R.string.settings_hint_faq),
+        ScreenshotHint(0.788f, 0.615f, R.string.settings_hint_introduction),
+        ScreenshotHint(0.203f, 0.693f, R.string.settings_hint_about),
+    )
+
 @Composable
 private fun AnnotatedScreenshot(
     screenshotId: Int,
@@ -214,194 +267,5 @@ private fun ScreenshotMarker(
             fontSize = labelSize,
             lineHeight = labelSize,
         )
-    }
-}
-
-class OnboardingPage3(
-    private val appLanguage: AppLanguage,
-    private val fontColorOnBackground: Color,
-) : OnboardingPage() {
-    @Composable
-    override fun Content(paddingValues: PaddingValues) {
-        Column(
-            modifier =
-                Modifier
-                    .verticalScroll(rememberScrollState())
-                    .padding(paddingValues),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Box(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(8.dp)
-                        .background(
-                            MaterialTheme.colorScheme.secondary,
-                            shape = RoundedCornerShape(8.dp),
-                        ).border(
-                            BorderStroke(
-                                1.dp,
-                                MaterialTheme.colorScheme.secondary,
-                            ),
-                            shape = RoundedCornerShape(8.dp),
-                        ),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = stringResource(R.string.settings_introduction_category_title),
-                    fontSize = 20.sp,
-                    color = fontColorOnBackground,
-                )
-            }
-            Spacer(modifier = Modifier.padding(vertical = 12.dp))
-            Box(
-                modifier =
-                    Modifier
-                        .padding(8.dp)
-                        .border(
-                            BorderStroke(
-                                1.5.dp,
-                                MaterialTheme.colorScheme.secondary,
-                            ),
-                            shape = RoundedCornerShape(8.dp),
-                        ).clip(RoundedCornerShape(8.dp)),
-            ) {
-                Image(
-                    painter =
-                        when (appLanguage) {
-                            AppLanguage.GERMAN -> {
-                                painterResource(id = R.drawable.introduction_category_top_de)
-                            }
-
-                            AppLanguage.SPANISH -> {
-                                painterResource(id = R.drawable.introduction_category_top_en)
-                            }
-
-                            else -> {
-                                painterResource(id = R.drawable.introduction_category_top_en)
-                            }
-                        },
-                    contentDescription = stringResource(R.string.categoryPlural),
-                )
-            }
-            Text(
-                modifier = Modifier.padding(12.dp),
-                textAlign = TextAlign.Justify,
-                text = stringResource(R.string.settings_introduction_category_top),
-            )
-            Spacer(modifier = Modifier.padding(vertical = 12.dp))
-            Box(
-                modifier =
-                    Modifier
-                        .padding(8.dp)
-                        .border(
-                            BorderStroke(
-                                1.5.dp,
-                                MaterialTheme.colorScheme.secondary,
-                            ),
-                            shape = RoundedCornerShape(8.dp),
-                        ).clip(RoundedCornerShape(8.dp)),
-            ) {
-                Image(
-                    painter =
-                        when (appLanguage) {
-                            AppLanguage.GERMAN -> {
-                                painterResource(id = R.drawable.introduction_category_bottom_de)
-                            }
-
-                            AppLanguage.SPANISH -> {
-                                painterResource(id = R.drawable.introduction_category_bottom_en)
-                            }
-
-                            else -> {
-                                painterResource(id = R.drawable.introduction_category_bottom_en)
-                            }
-                        },
-                    contentDescription = stringResource(R.string.categoryPlural),
-                )
-            }
-            Text(
-                modifier = Modifier.padding(12.dp),
-                textAlign = TextAlign.Justify,
-                text = stringResource(R.string.settings_introduction_category_bottom),
-            )
-        }
-    }
-}
-
-class OnboardingPage4(
-    private val appLanguage: AppLanguage,
-    private val fontColorOnBackground: Color,
-) : OnboardingPage() {
-    @Composable
-    override fun Content(paddingValues: PaddingValues) {
-        Column(
-            modifier =
-                Modifier
-                    .verticalScroll(rememberScrollState())
-                    .padding(paddingValues),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Box(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(8.dp)
-                        .background(
-                            MaterialTheme.colorScheme.secondary,
-                            shape = RoundedCornerShape(8.dp),
-                        ).border(
-                            BorderStroke(
-                                1.dp,
-                                MaterialTheme.colorScheme.secondary,
-                            ),
-                            shape = RoundedCornerShape(8.dp),
-                        ),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = stringResource(R.string.settings_introduction_settings_title),
-                    fontSize = 20.sp,
-                    color = fontColorOnBackground,
-                )
-            }
-            Spacer(modifier = Modifier.padding(vertical = 12.dp))
-            Box(
-                modifier =
-                    Modifier
-                        .padding(8.dp)
-                        .border(
-                            BorderStroke(
-                                1.5.dp,
-                                MaterialTheme.colorScheme.secondary,
-                            ),
-                            shape = RoundedCornerShape(8.dp),
-                        ).clip(RoundedCornerShape(8.dp)),
-            ) {
-                Image(
-                    painter =
-                        when (appLanguage) {
-                            AppLanguage.GERMAN -> {
-                                painterResource(id = R.drawable.introduction_settings_top_de)
-                            }
-
-                            AppLanguage.SPANISH -> {
-                                painterResource(id = R.drawable.introduction_settings_top_en)
-                            }
-
-                            else -> {
-                                painterResource(id = R.drawable.introduction_settings_top_en)
-                            }
-                        },
-                    contentDescription = stringResource(R.string.settingsTitle),
-                )
-            }
-            Text(
-                modifier = Modifier.padding(12.dp),
-                textAlign = TextAlign.Justify,
-                text = stringResource(R.string.settings_introduction_settings_top),
-            )
-            Spacer(modifier = Modifier.padding(vertical = 12.dp))
-        }
     }
 }

@@ -13,10 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.intl.Locale
 import androidx.navigation.NavController
 import com.jumparoundcreations.mva_sugarcounter.R
-import com.jumparoundcreations.mva_sugarcounter.data.AppLanguage
 import com.jumparoundcreations.mva_sugarcounter.ui.components.SharedTopAppBar
 import com.jumparoundcreations.mva_sugarcounter.ui.components.entryListUI.EmptyDataInfo
 import de.sldw.composeonboarding.ComposeOnboarding
@@ -24,9 +22,6 @@ import de.sldw.composeonboarding.indicator.TextIndicator
 
 @Composable
 fun OnboardingUI(navController: NavController) {
-    val systemLanguage = Locale.current.language
-    val appLanguage = AppLanguage.fromCode(systemLanguage) ?: AppLanguage.ENGLISH
-
     var fontColorOnBackground: Color = Color.White
     val darkTheme: Boolean = isSystemInDarkTheme()
     if (darkTheme) {
@@ -60,8 +55,8 @@ fun OnboardingUI(navController: NavController) {
                     listOf(
                         OnboardingPage1(fontColorOnBackground),
                         OnboardingPage2(fontColorOnBackground),
-                        OnboardingPage3(appLanguage, fontColorOnBackground),
-                        OnboardingPage4(appLanguage, fontColorOnBackground),
+                        OnboardingPage3(fontColorOnBackground),
+                        OnboardingPage4(fontColorOnBackground),
                     ),
                 indicatorType = TextIndicator(),
                 onFinishPressed = { navController.popBackStack() },
