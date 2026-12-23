@@ -21,27 +21,44 @@ class EditDatabaseEntryUseCase(
     ) {
         val currentEntry = database.appDao().getSugarEntryById(sugarEntryID) ?: return
 
-        val gramPerHundred = if ( newGramPerHundred != currentEntry.gramPerHundred) newGramPerHundred
-        else { currentEntry.gramPerHundred  }
+        val gramPerHundred =
+            if (newGramPerHundred != currentEntry.gramPerHundred) {
+                newGramPerHundred
+            } else {
+                currentEntry.gramPerHundred
+            }
 
-        val gramPerPiece = if ( newGramPerPiece != currentEntry.gramPerPiece) newGramPerPiece
-        else { currentEntry.gramPerPiece }
+        val gramPerPiece =
+            if (newGramPerPiece != currentEntry.gramPerPiece) {
+                newGramPerPiece
+            } else {
+                currentEntry.gramPerPiece
+            }
 
-        val quantity = if ( newQuantity != currentEntry.quantity) newQuantity
-        else { currentEntry.quantity }
+        val quantity =
+            if (newQuantity != currentEntry.quantity) {
+                newQuantity
+            } else {
+                currentEntry.quantity
+            }
 
-        val amount = if ( newAmount != currentEntry.amount) newAmount
-        else { currentEntry.amount }
+        val amount =
+            if (newAmount != currentEntry.amount) {
+                newAmount
+            } else {
+                currentEntry.amount
+            }
 
         val hasCategoryChange = newCategory != oldCategory
 
-        val gramTotal = calculateGramTotal(
-            sugarEntryType,
-            gramPerHundred,
-            gramPerPiece,
-            quantity,
-            amount
-        )
+        val gramTotal =
+            calculateGramTotal(
+                sugarEntryType,
+                gramPerHundred,
+                gramPerPiece,
+                quantity,
+                amount,
+            )
 
         database.appDao().updateSugarEntry(
             id = sugarEntryID,
@@ -52,7 +69,6 @@ class EditDatabaseEntryUseCase(
             gramTotal = gramTotal,
         )
 
-
         if (hasCategoryChange) {
             database.appDao().updateEntrySugarCategoryOfLastXDays(
                 oldCategory = oldCategory,
@@ -61,9 +77,9 @@ class EditDatabaseEntryUseCase(
                 endPoint = HelperMethods.getEndOfTodayAsLong(),
             )
 
-            database.appDao().updateCategoryOnEdit(
-                oldCategory = oldCategory,
-                newCategory = newCategory,
+            database.appDao().updateProductOnEdit(
+                oldProduct = oldCategory,
+                newProduct = newCategory,
             )
         }
     }
@@ -89,5 +105,4 @@ class EditDatabaseEntryUseCase(
             }
         }
     }
-
 }

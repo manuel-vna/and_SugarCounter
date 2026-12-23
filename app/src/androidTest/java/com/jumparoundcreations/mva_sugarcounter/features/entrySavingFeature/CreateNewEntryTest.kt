@@ -30,7 +30,6 @@ import org.koin.dsl.module
 
 @RunWith(AndroidJUnit4::class)
 class CreateNewEntryTest {
-
     @get:Rule
     val composeTestRule = createComposeRule()
 
@@ -41,20 +40,23 @@ class CreateNewEntryTest {
     fun setup() {
         context = ApplicationProvider.getApplicationContext()
 
-        db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
-            .allowMainThreadQueries()
-            .build()
+        db =
+            Room
+                .inMemoryDatabaseBuilder(context, AppDatabase::class.java)
+                .allowMainThreadQueries()
+                .build()
 
         stopKoin() // Ensure a clean state
         startKoin {
             androidContext(context)
             allowOverride(true)
-            modules(appModule, module {
-                single<AppDatabase> { db }
-                single<SharedPreferences> { context.getSharedPreferences("TEST_PREFS", Context.MODE_PRIVATE) }
-
+            modules(
+                appModule,
+                module {
+                    single<AppDatabase> { db }
+                    single<SharedPreferences> { context.getSharedPreferences("TEST_PREFS", Context.MODE_PRIVATE) }
                 },
-                networkModule
+                networkModule,
             )
         }
     }
@@ -70,8 +72,8 @@ class CreateNewEntryTest {
         val categoryName = "Chocolate"
         val sugarPer100g = "39.3"
         val consumedAmount = "50"
-        
-        // The total is displayed as "19.7g" (exact match on the row) 
+
+        // The total is displayed as "19.7g" (exact match on the row)
         // OR inside the total summary as "total: 19.7" (depending on locale)
         val expectedSubstring = "19."
         val gramUnit = context.getString(R.string.gram_unit_short) // "g"
@@ -83,13 +85,16 @@ class CreateNewEntryTest {
         }
 
         // 1. Fill fields
-        composeTestRule.onNodeWithContentDescription(context.getString(R.string.accessibility_category_input_field))
+        composeTestRule
+            .onNodeWithContentDescription(context.getString(R.string.accessibility_category_input_field))
             .performTextInput(categoryName)
-        
-        composeTestRule.onNodeWithContentDescription(context.getString(R.string.accessibility_perHundredGram_textField))
+
+        composeTestRule
+            .onNodeWithContentDescription(context.getString(R.string.accessibility_perHundredGram_textField))
             .performTextInput(sugarPer100g)
 
-        composeTestRule.onNodeWithContentDescription(context.getString(R.string.accessibility_perHundredGram_textField_consumed))
+        composeTestRule
+            .onNodeWithContentDescription(context.getString(R.string.accessibility_perHundredGram_textField_consumed))
             .performTextInput(consumedAmount)
 
         // 2. Press Save
@@ -101,17 +106,18 @@ class CreateNewEntryTest {
         composeTestRule.waitUntil(timeoutMillis = 5000) {
             composeTestRule.onAllNodesWithText(categoryName).fetchSemanticsNodes().isNotEmpty()
         }
-        
-        // We look for "19." as a substring. 
+
+        // We look for "19." as a substring.
         // Note: It appears twice (in the entry row and in the day's total summary).
         // We verify that both instances exist by asserting the count is 2.
         composeTestRule.onAllNodesWithText(expectedSubstring, substring = true).assertCountEquals(2)
         composeTestRule.onAllNodesWithText(gramUnit, substring = true).fetchSemanticsNodes().isNotEmpty()
 
         // 4. Verify category on Category Screen
-        // We use useUnmergedTree = true because the NavigationBarItem merges its descendants 
+        // We use useUnmergedTree = true because the NavigationBarItem merges its descendants
         // (Icon + Text), and the content description might be on the internal Icon node.
-        composeTestRule.onNodeWithContentDescription(context.getString(R.string.categoryPlural), useUnmergedTree = true)
+        composeTestRule
+            .onNodeWithContentDescription(context.getString(R.string.categoryPlural), useUnmergedTree = true)
             .performClick()
         composeTestRule.onNodeWithText(categoryName).assertExists()
     }
@@ -121,5 +127,4 @@ class CreateNewEntryTest {
     // fun entryWithPresentDate()
     // fun entryWithAlreadyExistingCategory()
     // Unhappy paths: Wrong input tests
-
 }

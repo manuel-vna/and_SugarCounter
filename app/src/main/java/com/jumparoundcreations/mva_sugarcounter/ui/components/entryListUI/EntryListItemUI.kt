@@ -164,11 +164,12 @@ fun EntryListItemUI(
                                     MaterialTheme.colorScheme.secondaryContainer,
                                 focusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
                             ),
-                        value = if (data.entryInCardItem.entryType == GramCountMode.PerHundred) {
-                            data.valueGramPerHundred
-                        } else {
-                            data.valueGramPerPiece
-                        },
+                        value =
+                            if (data.entryInCardItem.entryType == GramCountMode.PerHundred) {
+                                data.valueGramPerHundred
+                            } else {
+                                data.valueGramPerPiece
+                            },
                         onValueChange = {
                             if (InputFilters.filterBlockingOverHundred(
                                     input = it,
@@ -179,14 +180,13 @@ fun EntryListItemUI(
                                         EntryListDisplayingIntents.EditGram(
                                             newGramPerHundred = it,
                                             newGramPerPiece = "",
-
-                                            )
+                                        )
                                     } else {
                                         EntryListDisplayingIntents.EditGram(
                                             newGramPerHundred = "",
                                             newGramPerPiece = it,
                                         )
-                                    }
+                                    },
                                 )
                             }
                         },
@@ -196,7 +196,7 @@ fun EntryListItemUI(
                                 onAction(
                                     EntryListDisplayingIntents.EditGram(
                                         newGramPerHundred = "",
-                                        newGramPerPiece = ""
+                                        newGramPerPiece = "",
                                     ),
                                 )
                             }) {
@@ -239,11 +239,12 @@ fun EntryListItemUI(
                                     MaterialTheme.colorScheme.secondaryContainer,
                                 focusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
                             ),
-                        value = if (data.entryInCardItem.entryType == GramCountMode.PerHundred) {
-                            data.valueQuantity
-                        } else {
-                            data.valueAmount
-                        },
+                        value =
+                            if (data.entryInCardItem.entryType == GramCountMode.PerHundred) {
+                                data.valueQuantity
+                            } else {
+                                data.valueAmount
+                            },
                         onValueChange = {
                             when (data.entryInCardItem.entryType) {
                                 GramCountMode.PerHundred -> {

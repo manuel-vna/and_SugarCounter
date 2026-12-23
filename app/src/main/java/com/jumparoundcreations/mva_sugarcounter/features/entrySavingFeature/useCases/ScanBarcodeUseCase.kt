@@ -47,11 +47,11 @@ class ScanBarcodeUseCase : KoinComponent {
             if (raw.isEmpty()) {
                 ScanResult.Failed(Exception("Empty barcode"))
             } else {
-                val category = dao.getCategoryByBarcodeNumber(raw)
-                if (category.isNullOrEmpty()) {
+                val productName = dao.getProductNameByBarcodeNumber(raw)
+                if (productName.isNullOrEmpty()) {
                     ScanResult.ScanResultNoEntryInDbForBarcode(raw)
                 } else {
-                    ScanResult.FoundCategoryForBarcode(category, raw)
+                    ScanResult.FoundProductForBarcode(productName, raw)
                 }
             }
         } catch (e: Exception) {

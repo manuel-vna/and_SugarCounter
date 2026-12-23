@@ -4,10 +4,9 @@ import androidx.lifecycle.LiveData
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
-import androidx.room.Update
 import com.jumparoundcreations.mva_sugarcounter.data.SugarEntry
-import com.jumparoundcreations.mva_sugarcounter.data.categoryData.Category
 import com.jumparoundcreations.mva_sugarcounter.data.historyData.DateGramSummary
+import com.jumparoundcreations.mva_sugarcounter.data.productData.Product
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -104,49 +103,82 @@ interface DaoAppDatabase {
         endPoint: Long,
     )
 
-    @Query("""
+    @Query(
+        """
     SELECT date, SUM(gramTotal) as totalGram 
     FROM sugarEntriesTable 
     WHERE currentTimestamp >= :sinceTimestamp 
     GROUP BY date
-""")
+""",
+    )
     fun getGramSummariesByDate(sinceTimestamp: Long): Flow<List<DateGramSummary>>
 
-    // Categories
+    // Products
 
     @Insert
-    suspend fun insertCategory(vararg category: Category)
+    suspend fun insertProduct(vararg product: Product)
 
-    @Update
-    suspend fun updateCategory(vararg category: Category)
-
-    @Query("UPDATE category_table SET category = :newCategory WHERE category = :oldCategory ")
-    suspend fun updateCategoryOnEdit(
-        oldCategory: String,
-        newCategory: String,
+    @Query("UPDATE product_table SET deletionCheckbox = :checked WHERE id = :id")
+    suspend fun setProductDeletionChecked(
+        id: Int,
+        checked: Boolean,
     )
 
-    @Query("""SELECT * FROM category_table""")
-    fun getAllCategories(): LiveData<List<Category>>
+    @Query("UPDATE product_table SET productName = :newProduct WHERE productName = :oldProduct ")
+    suspend fun updateProductOnEdit(
+        oldProduct: String,
+        newProduct: String,
+    )
 
-    @Query("""SELECT * FROM category_table""")
-    fun observeAllCategories(): Flow<List<Category>>
+    @Query("""SELECT * FROM product_table""")
+    fun getAllProducts(): LiveData<List<Product>>
 
-    @Query("""DELETE FROM category_table WHERE id = :id""")
-    fun deleteSpecificCategory(id: Int)
+    @Query("""SELECT * FROM product_table""")
+    fun observeAllProducts(): Flow<List<Product>>
 
-    @Query("""DELETE FROM category_table WHERE category = :categoryName""")
-    suspend fun deleteSpecificCategoryByName(categoryName: String)
+    @Query("""DELETE FROM product_table WHERE id = :id""")
+    fun deleteSpecificProduct(id: Int)
 
-    @Query("""DELETE FROM category_table WHERE deletionCheckbox = 1""") // 1 = Boolean: true
-    fun deleteCheckedCategories()
+    @Query("""DELETE FROM product_table WHERE productName = :productName""")
+    suspend fun deleteSpecificProductByName(productName: String)
 
-    @Query("""SELECT * from category_table WHERE category = :category LIMIT 1""")
-    suspend fun getCategoryByCategoryName(category: String): Category
+    @Query("""DELETE FROM product_table WHERE deletionCheckbox = 1""") // 1 = Boolean: true
+    fun deleteCheckedProducts()
 
-    @Query("""SELECT category from category_table WHERE barcodeNumber = :barcodeNumber""")
-    suspend fun getCategoryByBarcodeNumber(barcodeNumber: String): String?
+    @Query("""SELECT * from product_table WHERE productName = :productName LIMIT 1""")
+    suspend fun getProductByProductName(productName: String): Product?
 
-    @Query("SELECT COUNT(*) FROM category_table")
-    suspend fun getCategoryTableRowCount(): Int
+    @Query("""SELECT productName from product_table WHERE barcodeNumber = :barcodeNumber""")
+    suspend fun getProductNameByBarcodeNumber(barcodeNumber: String): String?
+
+    @Query("""SELECT * FROM product_table WHERE barcodeNumber = :barcode LIMIT 1""")
+    suspend fun getProductByBarcode(barcode: String): Product?
+
+    @Query(
+        """UPDATE product_table
+           SET brand = CASE WHEN :brand != '' THEN :brand ELSE brand END,
+               countriesAvailableIn = CASE WHEN :countries != '' THEN :countries ELSE countriesAvailableIn END
+           WHERE barcodeNumber = :barcode AND barcodeNumber != ''
+             AND ((:brand != '' AND brand != :brand) OR (:countries != '' AND countriesAvailableIn != :countries))""",
+    )
+    suspend fun refreshProductMetadata(
+        barcode: String,
+        brand: String,
+        countries: String,
+    )
+
+    @Query(
+        """UPDATE product_table
+           SET barcodeNumber = :barcode, brand = :brand, countriesAvailableIn = :countries
+           WHERE id = :id AND (barcodeNumber IS NULL OR TRIM(barcodeNumber) = '')""",
+    )
+    suspend fun linkFirstBarcode(
+        id: Int,
+        barcode: String,
+        brand: String,
+        countries: String,
+    )
+
+    @Query("SELECT COUNT(*) FROM product_table")
+    suspend fun getProductTableRowCount(): Int
 }

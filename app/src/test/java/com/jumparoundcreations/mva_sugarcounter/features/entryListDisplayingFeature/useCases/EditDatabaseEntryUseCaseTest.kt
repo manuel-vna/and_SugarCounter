@@ -57,9 +57,9 @@ class EditDatabaseEntryUseCaseTest {
             )
         }
         coJustRun {
-            mockDao.updateCategoryOnEdit(
-                oldCategory = any(),
-                newCategory = any(),
+            mockDao.updateProductOnEdit(
+                oldProduct = any(),
+                newProduct = any(),
             )
         }
 

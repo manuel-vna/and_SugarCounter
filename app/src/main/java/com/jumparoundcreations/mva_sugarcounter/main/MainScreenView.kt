@@ -41,7 +41,7 @@ fun MainScreenView(
         listOf(
             BottomNavItem.SugarCounter,
             BottomNavItem.SugarHistory,
-            BottomNavItem.CategoryTitle,
+            BottomNavItem.Products,
             BottomNavItem.Settings,
         )
 

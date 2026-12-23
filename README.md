@@ -1,6 +1,6 @@
 ## SugarCounter
 
-v1.5.6_61
+v1.6.0_63
 
 This is a test app within a real-scenario environment by having the app available in the Google Play
 Store.
@@ -24,6 +24,16 @@ Over time it evolved to a test app in general.
 Besides pattern implementations of e.g. workers the app uses two main architecture models:
 
 ![MVVVM and MVI architecture](documentation/architectureModel.png)
+
+**Data Separation**
+
+The app consists of three main data components: 
+- Data objects that represent a sugar entry for a food product at a time with specific sugar values
+- Data objects that represent food products that are used within sugar entries 
+- Data objects returned by a remote data source, which is the Open Food Facts API.
+These three data components are deliberately kept separated while sharing data with each other.
+This keeps the data management flexible.
+
 
 **Privacy Policy**
 

@@ -8,10 +8,10 @@ import androidx.room.TypeConverters
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.jumparoundcreations.mva_sugarcounter.data.SugarEntry
-import com.jumparoundcreations.mva_sugarcounter.data.categoryData.Category
+import com.jumparoundcreations.mva_sugarcounter.data.productData.Product
 import com.jumparoundcreations.mva_sugarcounter.util.CustomTypeConverter
 
-@Database(entities = [SugarEntry::class, Category::class], version = 12)
+@Database(entities = [SugarEntry::class, Product::class], version = 13)
 @TypeConverters(CustomTypeConverter::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun appDao(): DaoAppDatabase
@@ -135,6 +135,41 @@ abstract class AppDatabase : RoomDatabase() {
                 }
             }
 
+        val migration_12_13 =
+            object : Migration(12, 13) {
+                override fun migrate(db: SupportSQLiteDatabase) {
+                    db.execSQL(
+                        """
+                        CREATE TABLE product_table (
+                            id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                            barcodeNumber TEXT,
+                            productName TEXT NOT NULL,
+                            brand TEXT NOT NULL,
+                            countriesAvailableIn TEXT NOT NULL,
+                            deletionCheckbox INTEGER NOT NULL
+                        )
+                        """.trimIndent(),
+                    )
+                    db.execSQL("CREATE UNIQUE INDEX index_product_table_productName ON product_table(productName)")
+                    db.execSQL("CREATE UNIQUE INDEX index_product_table_barcodeNumber ON product_table(barcodeNumber)")
+
+                    // Keep all categories without a barcode and the highest ID for each scanned barcode.
+                    db.execSQL(
+                        """
+                        INSERT INTO product_table (
+                            id, barcodeNumber, productName, brand, countriesAvailableIn, deletionCheckbox
+                        )
+                        SELECT id, NULLIF(TRIM(barcodeNumber), ''), category, '', '', deletionCheckbox
+                        FROM category_table
+                        WHERE TRIM(barcodeNumber) = '' OR id IN (
+                            SELECT MAX(id) FROM category_table GROUP BY TRIM(barcodeNumber)
+                        )
+                        """.trimIndent(),
+                    )
+                    db.execSQL("DROP TABLE category_table")
+                }
+            }
+
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
@@ -149,7 +184,7 @@ abstract class AppDatabase : RoomDatabase() {
                                 application.applicationContext,
                                 AppDatabase::class.java,
                                 "app_database",
-                            ).addMigrations(migration_8_9, migration_10_11, migration_11_12)
+                            ).addMigrations(migration_8_9, migration_10_11, migration_11_12, migration_12_13)
                             .fallbackToDestructiveMigration(false)
                             .build()
 

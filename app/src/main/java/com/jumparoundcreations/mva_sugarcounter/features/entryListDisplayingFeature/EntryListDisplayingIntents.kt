@@ -17,12 +17,12 @@ sealed class EntryListDisplayingIntents {
 
     data class EditGram(
         val newGramPerHundred: String,
-        val newGramPerPiece: String
+        val newGramPerPiece: String,
     ) : EntryListDisplayingIntents()
 
     data class EditQuantity(
         val newQuantity: String,
-        val newAmount: String
+        val newAmount: String,
     ) : EntryListDisplayingIntents()
 
     object DismissCardDetails : EntryListDisplayingIntents()

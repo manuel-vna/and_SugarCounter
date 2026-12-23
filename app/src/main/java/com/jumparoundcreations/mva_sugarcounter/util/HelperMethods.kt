@@ -17,12 +17,9 @@ import kotlin.random.Random
 
 class HelperMethods : KoinComponent {
     companion object {
+        fun calculateTotalGramPerDayBlock(valueList: List<SugarEntry>): Double = valueList.sumOf { it.gramTotal ?: 0.0 }
 
-        fun calculateTotalGramPerDayBlock(valueList: List<SugarEntry>): Double =
-            valueList.sumOf { it.gramTotal ?: 0.0 }
-
-        fun calculateTotalGramPerDayBlockTemp(valueList: List<SugarEntryInt>): Int =
-            valueList.sumOf { it.gramTotal ?: 0 }
+        fun calculateTotalGramPerDayBlockTemp(valueList: List<SugarEntryInt>): Int = valueList.sumOf { it.gramTotal ?: 0 }
 
         fun checkForUIMode(context: Context): Int {
             // darkMode == 33 and brightMode = 17

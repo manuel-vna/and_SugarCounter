@@ -46,7 +46,6 @@ sealed interface EntrySavingIntents {
         val entryFieldGramPerPiece: String,
     ) : EntrySavingIntents
 
-
     data class ChangeEntryFieldQuantity(
         val entryFieldQuantity: String,
     ) : EntrySavingIntents
@@ -55,11 +54,13 @@ sealed interface EntrySavingIntents {
         val entryFieldAmount: String,
     ) : EntrySavingIntents
 
-    data object SaveSugarEntry : EntrySavingIntents
+    data object SaveData : EntrySavingIntents
 
     data object ClearInputFields : EntrySavingIntents
 
     data object DismissNoCategoryDataEnteredAlert : EntrySavingIntents
+
+    data object DismissProductNameConflictAlert : EntrySavingIntents
 
     data object DismissNoSugarDataEnteredAlert : EntrySavingIntents
 

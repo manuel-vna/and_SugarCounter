@@ -150,13 +150,12 @@ fun getAppVersionNameValue(gitVersion: String): String {
 
 detekt {
     buildUponDefaultConfig = true
-    allRules = true
     autoCorrect = true
     config.setFrom(files("$rootDir/config/detekt/detekt.yml"))
     baseline = file("$rootDir/config/detekt/baseline.xml")
 }
 
-tasks.withType<io.gitlab.arturbosch.detekt.Detekt>().configureEach {
+tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
     jvmTarget = "17"
 }
 
@@ -222,6 +221,6 @@ dependencies {
     testRuntimeOnly(libs.junit.vintage.engine) // for usage of junit4 along junit5, remove when no more junit4 tests exist
     testRuntimeOnly(libs.junit.jupiter.engine)
     ksp(libs.androidx.room.compiler)
-    detektPlugins(libs.detekt.formatting)
+    detektPlugins(libs.detekt.ktlint)
     detektPlugins(libs.detekt.compose)
 }

@@ -5,6 +5,6 @@ import java.time.LocalDate
 sealed class EntryCalendarIntents {
     data class CalendarDaySelection(
         val date: LocalDate,
-        val totalDayGram: Double
-    ): EntryCalendarIntents()
+        val totalDayGram: Double,
+    ) : EntryCalendarIntents()
 }

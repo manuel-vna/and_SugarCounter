@@ -13,13 +13,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -85,7 +80,7 @@ fun Counter(
                             )
                         },
                     ),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             item {
                 Row(
@@ -109,7 +104,7 @@ fun Counter(
             }
 
             item {
-                if (entrySavingStates.barcodeNotPresentInDb) {
+                if (entrySavingStates.showBarcodeNotFoundCard) {
                     BarcodeInfoSheet(
                         onAction = entrySavingViewModel::onAction,
                         states = entrySavingStates,
@@ -119,7 +114,16 @@ fun Counter(
             }
 
             item {
-                Row(modifier = Modifier.fillMaxWidth()) {
+                ApiBarcodeCard(entrySavingViewModel = entrySavingViewModel)
+            }
+
+            item {
+                Row(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(top = 20.dp, bottom = 12.dp),
+                ) {
                     CategoryDropdownField(
                         onAction = entrySavingViewModel::onAction,
                         entrySavingStates = entrySavingStates,
@@ -139,15 +143,13 @@ fun Counter(
                 Button(
                     modifier =
                         Modifier
-                            .padding(vertical = 8.dp)
+                            .padding(top = 16.dp, bottom = 18.dp)
                             .width(160.dp),
                     onClick = {
-                        entrySavingViewModel.onAction(EntrySavingIntents.SaveSugarEntry)
-                        // clearing fields by an empty value / setting fields back to default
-                        entrySavingViewModel.onAction(EntrySavingIntents.ClearInputFields)
+                        entrySavingViewModel.onAction(EntrySavingIntents.SaveData)
                         keyboardController?.hide()
                     },
-                    enabled = entrySavingStates.entrySavingButtonDisabled.not()
+                    enabled = entrySavingStates.entrySavingButtonDisabled.not(),
                 ) {
                     Text(
                         text = stringResource(id = R.string.saveButton),
@@ -161,7 +163,10 @@ fun Counter(
                 is EntryListDisplayingStates.Loading -> {
                     item {
                         Box(
-                            modifier = Modifier.fillParentMaxHeight(0.4f).fillMaxWidth(),
+                            modifier =
+                                Modifier
+                                    .fillParentMaxHeight(0.4f)
+                                    .fillMaxWidth(),
                             contentAlignment = Alignment.Center,
                         ) {
                             CircularProgressIndicator(
@@ -176,7 +181,7 @@ fun Counter(
                         currentScreen = Screens.COUNTER,
                         data = states.data,
                         onAction = entryListDisplayingViewModel::onAction,
-                        sharedPrefsMain = sharedPrefsMain
+                        sharedPrefsMain = sharedPrefsMain,
                     )
                 }
 
@@ -189,27 +194,28 @@ fun Counter(
                 }
             }
         }
-
-        FloatingActionButton(
-            onClick = {
-                entrySavingViewModel.onAction(EntrySavingIntents.ShowDataSourceBottomSheet(true))
-            },
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(16.dp),
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-        ) {
-            Icon(
-                Icons.Outlined.Info,
-                contentDescription = stringResource(R.string.accessibility_data_source_info),
-            )
-        }
+        /*
+                FloatingActionButton(
+                    onClick = {
+                        entrySavingViewModel.onAction(EntrySavingIntents.ShowDataSourceBottomSheet(true))
+                    },
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(16.dp),
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                ) {
+                    Icon(
+                        Icons.Outlined.Info,
+                        contentDescription = stringResource(R.string.accessibility_data_source_info),
+                    )
+                }
+         */
     }
 
     if (entryListDisplayingStates is EntryListDisplayingStates.Success) {
         EntryListBottomSheet(
             data = (entryListDisplayingStates as EntryListDisplayingStates.Success).data,
-            onAction = entryListDisplayingViewModel::onAction
+            onAction = entryListDisplayingViewModel::onAction,
         )
     }
 

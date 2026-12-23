@@ -6,5 +6,5 @@ import java.time.LocalDate
 data class EntryCalendarStates(
     val gramSummariesPerDate: List<DateGramSummary> = emptyList(),
     val selectedDate: LocalDate,
-    val selectedDayTotalGram: Double
+    val selectedDayTotalGram: Double,
 )

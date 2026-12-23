@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SugarCounter</string>
-    <string name="foodType">Cateogría</string>
+    <string name="foodType">nombre del producto</string>
     <string name="gramSugar">Azúcar por unidad</string>
     <string name="quantitySugar">Número consumido</string>
     <string name="gramPerHundredLabel">Azúcar por 100 g</string>
@@ -13,6 +13,7 @@
     <string name="counterTitle">Contador</string>
     <string name="historyTitle">Historial</string>
     <string name="categoryPlural">Categorías</string>
+    <string name="productPlural">Productos</string>
     <string name="settingsTitle">Opciones</string>
     <string name="categoryMaxInput">El texto de la categoría es demasiado largo. Por favor, acórtalo.</string>
     <string name="categoryInputOnlyDescription">Solo se ha añadido una categoría de alimentos sin el correspondiente contenido en azúcar, ya que no se ha introducido la información completa al respecto.</string>
@@ -84,6 +85,14 @@
     <string name="category_bottom_sheet_no_entry_yet">Aún no hay entradas para esta categoría.</string>
     <string name="category_bottom_sheet_date">Último uso</string>
     <string name="category_bottom_sheet_sugar_value">Valor del azúcar</string>
+    <string name="product_bottom_sheet_barcode">Barcode (EAN)</string>
+    <string name="product_bottom_sheet_brand">Marca</string>
+    <string name="product_bottom_sheet_countriesAvailableIn">Territorio de ventas</string>
+    <string name="product_bottom_sheet_per_piece_gram"> %1$s g de azúcar por pieza</string>
+    <string name="product_bottom_sheet_per_hundred_gram"> %1$s g de azúcar por 100 gramos</string>
+    <string name="product_bottom_sheet_no_entry_yet">Aún no hay entradas para esta categoría.</string>
+    <string name="product_bottom_sheet_date">Último uso</string>
+    <string name="product_bottom_sheet_sugar_value">Valor del azúcar</string>
     <string name="export__pre_bottom_sheet_description">Las entradas de azúcar pueden guardarse en archivos de texto en formato CSV. En la carpeta Descargas de tu dispositivo se guardan dos archivos distintos.</string>
     <string name="export_bottom_sheet_success">Sus datos se han guardado correctamente en Descargas.</string>
     <string name="export_bottom_sheet_button">Ir a los archivos</string>
@@ -146,6 +155,7 @@
     <string name="accessibility_search">Busca</string>
     <string name="accessibility_categories_srolling">Desplácese hasta una letra concreta</string>
     <string name="accessibility_delete_categories">Borrar categorías seleccionadas</string>
+    <string name="accessibility_delete_products">Borrar categorías productos</string>
     <string name="accessibility_number_of_entries">Número de entradas</string>
     <string name="accessibility_card_status">Estado de la tarjeta</string>
     <string name="snackbar_threshold_change_success">El nuevo umbral se ha modificado correctamente a: %1$s</string>
@@ -162,4 +172,6 @@
     <string name="accessibility_data_source_info">Información sobre la fuente de datos</string>
     <string name="data_source_info_title">Información sobre la fuente de datos</string>
     <string name="data_source_info_description">Hay dos opciones generales de las que proceden los datos sobre el azúcar de esta aplicación.\n\nO bien has introducido tú mismo esos datos al añadir una nueva entrada de azúcar, o bien has utilizado la función «Escanear código de barras», situada en la parte superior de esta pantalla, que recupera automáticamente los datos sobre el azúcar del producto que has escaneado y, además, has guardado estos datos sin editarlos.\n\nLos datos sobre el azúcar del proceso de escaneo de códigos de barras se obtienen de Open Food Facts. Se trata de un proyecto colaborativo que recopila información y datos sobre productos alimenticios de todo el mundo a través de sus colaboradores. Si quieres saber más sobre Open Food Facts, puedes visitar su página web: https://world.openfoodfacts.org/</string>
+    <string name="product_name_conflict_title">Nombre de producto en uso</string>
+    <string name="product_name_conflict">Ya existe un producto con el nombre \"%1$s\".\n\nPara guardar otro producto con este nombre, elimina primero el producto existente en \'Productos\'.</string>
 </resources>

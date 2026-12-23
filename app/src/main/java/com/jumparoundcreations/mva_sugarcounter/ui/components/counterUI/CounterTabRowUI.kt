@@ -106,36 +106,42 @@ fun TabRow(
                 val isPerHundred = tabItems[index].gramCountMode == GramCountMode.PerHundred
 
                 CounterTabRowFieldsUI(
-                    valueGram = if (isPerHundred) {
-                        entrySavingStates.entryFieldGramPerHundred
-                    } else {
-                        entrySavingStates.entryFieldGramPerPiece
-                    },
-                    valueQuantity = if (isPerHundred) {
-                        entrySavingStates.entryFieldQuantity
-                    } else {
-                        entrySavingStates.entryFieldAmount
-                    },
-                    accessibilityGramTextField = if (isPerHundred) {
-                        stringResource(R.string.accessibility_perHundredGram_textField)
-                    } else {
-                        stringResource(R.string.accessibility_perPiece_textField)
-                    },
-                    accessibilityGramTextFieldConsumed = if (isPerHundred) {
-                        stringResource(R.string.accessibility_perHundredGram_textField_consumed)
-                    } else {
-                        stringResource(R.string.accessibility_perPiece_textField_consumed)
-                    },
-                    labelGramField = if (isPerHundred) {
-                        stringResource(R.string.gramPerHundredLabel)
-                    } else {
-                        stringResource(R.string.gramSugar)
-                    },
-                    labelQuantityField = if (isPerHundred) {
-                        stringResource(R.string.amountSugar)
-                    } else {
-                        stringResource(R.string.quantitySugar)
-                    },
+                    valueGram =
+                        if (isPerHundred) {
+                            entrySavingStates.entryFieldGramPerHundred
+                        } else {
+                            entrySavingStates.entryFieldGramPerPiece
+                        },
+                    valueQuantity =
+                        if (isPerHundred) {
+                            entrySavingStates.entryFieldQuantity
+                        } else {
+                            entrySavingStates.entryFieldAmount
+                        },
+                    accessibilityGramTextField =
+                        if (isPerHundred) {
+                            stringResource(R.string.accessibility_perHundredGram_textField)
+                        } else {
+                            stringResource(R.string.accessibility_perPiece_textField)
+                        },
+                    accessibilityGramTextFieldConsumed =
+                        if (isPerHundred) {
+                            stringResource(R.string.accessibility_perHundredGram_textField_consumed)
+                        } else {
+                            stringResource(R.string.accessibility_perPiece_textField_consumed)
+                        },
+                    labelGramField =
+                        if (isPerHundred) {
+                            stringResource(R.string.gramPerHundredLabel)
+                        } else {
+                            stringResource(R.string.gramSugar)
+                        },
+                    labelQuantityField =
+                        if (isPerHundred) {
+                            stringResource(R.string.amountSugar)
+                        } else {
+                            stringResource(R.string.quantitySugar)
+                        },
                     onValueChangeGramField = { input ->
                         if (isPerHundred) {
                             if (InputFilters.filterBlockingOverHundred(input)) {
@@ -178,8 +184,8 @@ fun TabRow(
                         if (isPerHundred) {
                             onAction(
                                 EntrySavingIntents.ChangeEntryFieldGramPerHundred(
-                                    entryFieldGramPerHundred = GeneralConstants.EMPTY_STRING
-                                )
+                                    entryFieldGramPerHundred = GeneralConstants.EMPTY_STRING,
+                                ),
                             )
                         } else {
                             onAction(
@@ -193,24 +199,24 @@ fun TabRow(
                         if (isPerHundred) {
                             onAction(
                                 EntrySavingIntents.ChangeEntryFieldQuantity(
-                                    entryFieldQuantity = GeneralConstants.EMPTY_STRING
+                                    entryFieldQuantity = GeneralConstants.EMPTY_STRING,
                                 ),
                             )
                         } else {
                             onAction(
                                 EntrySavingIntents.ChangeEntryFieldAmount(
-                                    entryFieldAmount = GeneralConstants.EMPTY_STRING
+                                    entryFieldAmount = GeneralConstants.EMPTY_STRING,
                                 ),
                             )
                         }
                     },
-                    quantityFieldPlaceholder = if (isPerHundred) {
-                        stringResource(R.string.gram_unit_short)
-                    } else {
-                        NumberConstants.ONE_AS_INT.toString()
-                    }
+                    quantityFieldPlaceholder =
+                        if (isPerHundred) {
+                            stringResource(R.string.gram_unit_short)
+                        } else {
+                            NumberConstants.ONE_AS_INT.toString()
+                        },
                 )
-
             }
         }
     }
@@ -219,4 +225,3 @@ fun TabRow(
         onAction(EntrySavingIntents.ChangeGramCountMode(tabItems[pagerState.currentPage].gramCountMode))
     }
 }
-

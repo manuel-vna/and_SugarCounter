@@ -6,16 +6,16 @@ enum class DayStatus {
     LIMIT_OK,
     LIMIT_BREACHED,
     SPECIAL,
-    NO_DATA
+    NO_DATA,
 }
 
 data class CalendarDayUi(
     val date: LocalDate,
     val isInCurrentMonth: Boolean,
-    val isToday: Boolean
+    val isToday: Boolean,
 )
 
 data class DateGramSummary(
     val date: String,
-    val totalGram: Double?
+    val totalGram: Double?,
 )

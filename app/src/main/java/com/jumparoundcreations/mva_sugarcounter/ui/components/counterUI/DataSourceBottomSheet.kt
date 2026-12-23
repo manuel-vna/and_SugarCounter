@@ -19,16 +19,15 @@ import com.jumparoundcreations.mva_sugarcounter.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DataSourceBottomSheet(
-    onDismiss: () -> Unit,
-) {
+fun DataSourceBottomSheet(onDismiss: () -> Unit) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
