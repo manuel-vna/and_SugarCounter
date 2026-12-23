@@ -1,6 +1,6 @@
 ## SugarCounter
 
-v1.5.6_62
+v1.6.0_63
 
 This is a test app within a real-scenario environment by having the app available in the Google Play
 Store.
