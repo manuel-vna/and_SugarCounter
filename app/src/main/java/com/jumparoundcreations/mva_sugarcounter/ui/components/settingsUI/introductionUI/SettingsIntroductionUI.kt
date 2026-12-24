@@ -1,5 +1,6 @@
-package com.jumparoundcreations.mva_sugarcounter.ui.components.settingsUI
+package com.jumparoundcreations.mva_sugarcounter.ui.components.settingsUI.introductionUI
 
+import android.content.res.Configuration
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,7 +22,7 @@ import de.sldw.composeonboarding.ComposeOnboarding
 import de.sldw.composeonboarding.indicator.TextIndicator
 
 @Composable
-fun OnboardingUI(navController: NavController) {
+fun IntroductionUI(navController: NavController) {
     var fontColorOnBackground: Color = Color.White
     val darkTheme: Boolean = isSystemInDarkTheme()
     if (darkTheme) {
@@ -30,7 +31,7 @@ fun OnboardingUI(navController: NavController) {
 
     val configuration = LocalConfiguration.current
     val isLandscape =
-        configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+        configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     Column {
         SharedTopAppBar(
@@ -53,10 +54,10 @@ fun OnboardingUI(navController: NavController) {
                 modifier = Modifier.consumeWindowInsets(WindowInsets.systemBars),
                 pages =
                     listOf(
-                        OnboardingPage1(fontColorOnBackground),
-                        OnboardingPage2(fontColorOnBackground),
-                        OnboardingPage3(fontColorOnBackground),
-                        OnboardingPage4(fontColorOnBackground),
+                        IntroductionPage1(fontColorOnBackground),
+                        IntroductionPage2(fontColorOnBackground),
+                        IntroductionPage3(fontColorOnBackground),
+                        IntroductionPage4(fontColorOnBackground),
                     ),
                 indicatorType = TextIndicator(),
                 onFinishPressed = { navController.popBackStack() },
