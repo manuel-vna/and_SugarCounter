@@ -201,7 +201,7 @@ private val settingsHints =
     listOf(
         ScreenshotHint(0.817f, 0.123f, R.string.settings_hint_limit),
         ScreenshotHint(0.380f, 0.208f, R.string.settings_hint_save),
-        ScreenshotHint(0.788f, 0.318f, R.string.settings_hint_export),
+        ScreenshotHint(0.788f, 0.318f, R.string.export_entries_description),
         ScreenshotHint(0.788f, 0.372f, R.string.settings_hint_deletion),
         ScreenshotHint(0.788f, 0.425f, R.string.settings_hint_colors),
         ScreenshotHint(0.788f, 0.562f, R.string.settings_hint_faq),

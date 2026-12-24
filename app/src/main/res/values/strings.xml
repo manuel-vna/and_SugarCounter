@@ -91,9 +91,9 @@
     <string name="product_bottom_sheet_no_entry_yet">There is no entry for this category yet</string>
     <string name="product_bottom_sheet_date">Last usage</string>
     <string name="product_bottom_sheet_sugar_value">Sugar value</string>
-    <string name="export__pre_bottom_sheet_description">The sugar entries can be saved in text files in CSV format. Two separate files are saved in the Downloads folder of your device.</string>
+    <string name="export_entries_description">Export your sugar entries as a single CSV file to the Downloads folder on your device.</string>
     <string name="export_bottom_sheet_success">Your data was successfully saved to the Downloads folder.</string>
-    <string name="export_bottom_sheet_button">Go to the files</string>
+    <string name="export_bottom_sheet_button">View export</string>
     <string name="export_settings_button">Export entries</string>
     <string name="export_data_error_message">Unfortunately, the sugar entries could not be saved in a file. Please try again.</string>
     <string name="no_entry_found_for_given_category_Snackbar_text">No entry data found for the given category</string>
@@ -147,8 +147,7 @@
     <string name="settings_introduction_settings_title">Adjust settings</string>
     <string name="settings_hint_limit">Drag the slider to set your daily sugar limit in grams. Here it is set to 50 g.</string>
     <string name="settings_hint_save">Tap Save and confirm to apply the new limit.</string>
-    <string name="settings_hint_export">Export your entries as two CSV files to the Downloads folder on your device.</string>
-    <string name="settings_hint_deletion">Choose how long to keep your entries. With automatic deletion on, the app removes older entries once a month.</string>
+    <string name="settings_hint_deletion">Turn on automatic deletion and use the slider to choose how long to keep entries. Select 6 months or any whole number of years from 1 to 8. The default is 3 years. Every 30 days, the app deletes entries older than the selected period.</string>
     <string name="settings_hint_colors">On Android 12 or later, you can use your system colors in the app.</string>
     <string name="settings_hint_faq">Open the FAQ for answers to common questions, such as how to enter sugar per piece or per 100 g.</string>
     <string name="settings_hint_introduction">Tap Introduction to open this guide again at any time.</string>

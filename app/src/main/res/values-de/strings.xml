@@ -92,9 +92,9 @@
     <string name="product_bottom_sheet_no_entry_yet">Für diese Kategorie gibt es noch keinen Eintrag.</string>
     <string name="product_bottom_sheet_date">Letzte Verwendung</string>
     <string name="product_bottom_sheet_sugar_value">Zuckerwert</string>
-    <string name="export__pre_bottom_sheet_description">Die Zuckereinträge können in Textdateien im CSV-Format gespeichert werden. Dabei werden 2 separate Dateien im Downloads-Ordner Ihres Gerätes abgelegt.</string>
+    <string name="export_entries_description">Exportiere deine Zuckereinträge als eine CSV-Datei in den Download-Ordner deines Geräts.</string>
     <string name="export_bottom_sheet_success">Deine Daten wurden erfolgreich unter Downloads gespeichert.</string>
-    <string name="export_bottom_sheet_button">Zu den Dateien gehen</string>
+    <string name="export_bottom_sheet_button">Export anzeigen</string>
     <string name="export_settings_button">Einträge exportieren</string>
     <string name="export_data_error_message">Leider konnten die Zuckereinträge nicht in einer Datei gespeichert werden. Bitte erneut versuchen.</string>
     <string name="no_entry_found_for_given_category_Snackbar_text">Für diese Kategorie konnte kein Eintrag gefunden werden.</string>
@@ -148,8 +148,7 @@
     <string name="settings_introduction_settings_title">Einstellungen verfeinern</string>
     <string name="settings_hint_limit">Stelle mit dem Schieberegler dein tägliches Zuckerlimit in Gramm ein. Im Beispiel sind es 50 g.</string>
     <string name="settings_hint_save">Tippe auf „Speichern“ und bestätige das neue Limit.</string>
-    <string name="settings_hint_export">Exportiere deine Einträge als zwei CSV-Dateien in den Download-Ordner deines Geräts.</string>
-    <string name="settings_hint_deletion">Wähle, wie lange du deine Einträge behalten möchtest. Bei aktivierter automatischer Löschung entfernt die App einmal im Monat ältere Einträge.</string>
+    <string name="settings_hint_deletion">Aktiviere die automatische Löschung und wähle mit dem Schieberegler, wie lange du deine Einträge behalten möchtest. Du kannst 6 Monate oder 1 bis 8 Jahre in ganzen Jahresschritten wählen. Voreingestellt sind 3 Jahre. Alle 30 Tage löscht die App Einträge, die älter als der gewählte Zeitraum sind.</string>
     <string name="settings_hint_colors">Ab Android 12 kannst du die Systemfarben deines Geräts in der App verwenden.</string>
     <string name="settings_hint_faq">In den FAQ findest du Antworten auf häufige Fragen, etwa zur Eingabe des Zuckergehalts pro Stück oder pro 100 g.</string>
     <string name="settings_hint_introduction">Tippe auf „App-Einführung“, um diese Anleitung jederzeit erneut aufzurufen.</string>
