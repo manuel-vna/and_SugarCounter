@@ -33,7 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jumparoundcreations.mva_sugarcounter.R
-import com.jumparoundcreations.mva_sugarcounter.data.productData.Product
+import com.jumparoundcreations.mva_sugarcounter.features.productListDisplayingFeature.ProductListState
 import com.jumparoundcreations.mva_sugarcounter.features.productListDisplayingFeature.ProductStates
 import com.jumparoundcreations.mva_sugarcounter.features.productListDisplayingFeature.ProductVM
 import com.jumparoundcreations.mva_sugarcounter.ui.components.entryListUI.EmptyDataInfo
@@ -44,11 +44,11 @@ fun ProductUI() {
     // get an instance of the ViewModel
     val productVM: ProductVM = koinViewModel()
 
-    val products by productVM.products.collectAsState()
+    val productListState by productVM.productListState.collectAsState()
     val deletionCheckboxes by productVM.deletionCheckboxes.collectAsState()
     val scrollState by productVM.productListScrollState.collectAsState()
 
-    ProductsList(productVM, products, deletionCheckboxes, scrollState)
+    ProductsList(productVM, productListState, deletionCheckboxes, scrollState)
 
     ProductBottomSheet()
 }
@@ -56,10 +56,11 @@ fun ProductUI() {
 @Composable
 fun ProductsList(
     productVM: ProductVM,
-    products: Map<Char, List<Product>>,
+    productListState: ProductListState,
     deletionCheckboxes: ProductStates,
     scrollState: LazyListState,
 ) {
+    val firstLetterProductMap = productListState.firstLetterProductMap
     Column(modifier = Modifier.padding(horizontal = 16.dp)) {
         Row(
             modifier =
@@ -68,7 +69,11 @@ fun ProductsList(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            ScrollToSpecificLetter(productVM = productVM, scrollState = scrollState)
+            ScrollToSpecificLetter(
+                productVM = productVM,
+                scrollState = scrollState,
+                firstLetters = productListState.firstLetters,
+            )
 
             Text(
                 fontWeight = FontWeight.Bold,
@@ -87,9 +92,9 @@ fun ProductsList(
                             .padding(2.dp)
                             .semantics {
                                 contentDescription =
-                                    accessibilityNumberOfEntries + products.flatMap { it.value }.size.toString()
+                                    accessibilityNumberOfEntries + firstLetterProductMap.flatMap { it.value }.size.toString()
                             },
-                    text = products.flatMap { it.value }.size.toString(),
+                    text = firstLetterProductMap.flatMap { it.value }.size.toString(),
                     fontWeight = FontWeight.Bold,
                     fontSize = 20.sp,
                 )
@@ -131,17 +136,17 @@ fun ProductsList(
         }
 
         LazyColumn(state = scrollState) {
-            if (products.isNotEmpty()) {
-                items(products.toList()) { (key, value) ->
+            if (firstLetterProductMap.isNotEmpty()) {
+                items(productListState.firstLetters) { letter ->
                     Text(
-                        modifier = Modifier.padding(start = 16.dp, end = 4.dp),
+                        modifier = Modifier.padding(start = 16.dp, top = 8.dp, end = 4.dp),
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
-                        text = key.toString(),
+                        text = letter.toString(),
                     )
 
                     Column {
-                        value.sortedBy { it.productName }.forEach { product ->
+                        firstLetterProductMap.getValue(letter).forEach { product ->
                             Box(
                                 modifier =
                                     Modifier
