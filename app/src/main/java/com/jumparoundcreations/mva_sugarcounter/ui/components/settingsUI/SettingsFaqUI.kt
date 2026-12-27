@@ -23,6 +23,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.jumparoundcreations.mva_sugarcounter.R
@@ -32,6 +37,8 @@ import com.jumparoundcreations.mva_sugarcounter.features.settingsFeature.Setting
 import com.jumparoundcreations.mva_sugarcounter.ui.components.SharedTopAppBar
 import com.jumparoundcreations.mva_sugarcounter.util.HelperMethods
 import org.koin.androidx.compose.koinViewModel
+
+private const val OPEN_FOOD_FACTS = "Open Food Facts"
 
 @Composable
 fun FAQScreen(navController: NavController) {
@@ -104,8 +111,24 @@ fun FaqItem(
             )
         }
         if (isExpanded) {
+            val answer = stringResource(id = faq.answer)
+            val linkColor = MaterialTheme.colorScheme.primary
             Text(
-                text = stringResource(id = faq.answer),
+                text =
+                    buildAnnotatedString {
+                        append(answer)
+                        val start = answer.indexOf(OPEN_FOOD_FACTS)
+                        if (start >= 0) {
+                            addLink(
+                                LinkAnnotation.Url(
+                                    url = "https://world.openfoodfacts.org/",
+                                    styles = TextLinkStyles(SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline)),
+                                ),
+                                start,
+                                start + OPEN_FOOD_FACTS.length,
+                            )
+                        }
+                    },
                 modifier = Modifier.padding(10.dp),
                 color = fontColor,
             )
