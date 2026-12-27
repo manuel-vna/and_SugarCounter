@@ -2,7 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ComposableParamOrder:ApiBarcodeCard.kt:@Composable fun ApiBarcodeCard</ID>
     <ID>ComposableParamOrder:CounterUI.kt:@Composable fun Counter</ID>
     <ID>ComposableParamOrder:SettingsRoute.kt:@Composable fun SettingsRoute</ID>
     <ID>ComposableParamOrder:Theme.kt:@Composable fun SugarCounterTheme</ID>
@@ -21,7 +20,7 @@
     <ID>LongMethod:ProductUI.kt:@Composable fun ProductsList</ID>
     <ID>LongMethod:SettingsIntroductionPagesUI.kt:OnboardingPage1$@Composable override fun Content</ID>
     <ID>LongMethod:SettingsIntroductionPagesUI.kt:OnboardingPage2$@Composable override fun Content</ID>
-    <ID>MagicNumber:ApiBarcodeCard.kt:0xFFF5F5F5</ID>
+    <ID>MagicNumber:ScannedBarcodeCard.kt:0xFFF5F5F5</ID>
     <ID>MagicNumber:AppDatabase.kt:AppDatabase.Companion.&lt;no name provided&gt;$10</ID>
     <ID>MagicNumber:AppDatabase.kt:AppDatabase.Companion.&lt;no name provided&gt;$11</ID>
     <ID>MagicNumber:AppDatabase.kt:AppDatabase.Companion.&lt;no name provided&gt;$12</ID>
@@ -105,7 +104,6 @@
     <ID>MaxLineLength:ScanBarcodeUseCase.kt:ScanBarcodeUseCase$is ApiException -&gt; statusCode == CommonStatusCodes.CANCELED || statusCode == CommonStatusCodes.INTERNAL_ERROR</ID>
     <ID>MaxLineLength:ScanBarcodeUseCase.kt:ScanBarcodeUseCase$is MlKitException -&gt; errorCode == MlKitException.CODE_SCANNER_CANCELLED || errorCode == MlKitException.INTERNAL</ID>
     <ID>MaxLineLength:ScanBarcodeUseCase.kt:ScanBarcodeUseCase$val availabilityResponse = moduleInstallClient.areModulesAvailable(optionalModuleApi).await&lt;ModuleAvailabilityResponse&gt;()</ID>
-    <ID>ModifierMissing:ApiBarcodeCard.kt:@Composable fun ApiBarcodeCard</ID>
     <ID>ModifierMissing:CalendarUI.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun EntryCalendarFeature</ID>
     <ID>ModifierMissing:CounterBarcodeScannerUI.kt:@Composable fun RowScope.Barcode</ID>
     <ID>ModifierMissing:CounterBarcodeScannerUI.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun BarcodeInfoSheet</ID>
@@ -166,7 +164,6 @@
     <ID>ViewModelForwarding:CalendarUI.kt:DayCell( sharedPrefsMain = sharedPrefsMain, entryCalendarStates = entryCalendarStates, entryCalendarViewModel = entryCalendarViewModel, day = day, onClick = { onDayClick(day) }, )</ID>
     <ID>ViewModelForwarding:CalendarUI.kt:MonthPage( sharedPrefsMain = sharedPrefsMain, entryCalendarStates = entryCalendarStates, entryCalendarViewModel = entryCalendarViewModel, month = month, days = days, onDayClick = { day -&gt; println("Clicked day: ${day.date}") Log.d("EntryCalendarFeature", "Clicked day: ${day.date}") } )</ID>
     <ID>ViewModelForwarding:CalendarUI.kt:MonthPage( sharedPrefsMain = sharedPrefsMain, entryCalendarStates = entryCalendarStates, entryCalendarViewModel = entryCalendarViewModel, month = month, days = days, onDayClick = { day -&gt; println("Clicked day: ${day.date}") Log.d("EntryCalendarFeature", "Clicked day: ${day.date}") }, )</ID>
-    <ID>ViewModelForwarding:CounterUI.kt:ApiBarcodeCard(entrySavingViewModel = entrySavingViewModel)</ID>
     <ID>ViewModelForwarding:NavigationComponents.kt:Counter( context = context, snackbarHostState = snackbarHostState, entryListDisplayingViewModel = entryListDisplayingViewModel )</ID>
     <ID>ViewModelForwarding:NavigationComponents.kt:Counter( context = context, snackbarHostState = snackbarHostState, entryListDisplayingViewModel = entryListDisplayingViewModel, )</ID>
     <ID>ViewModelForwarding:NavigationComponents.kt:History( context = context, entryListDisplayingViewModel = entryListDisplayingViewModel, )</ID>
