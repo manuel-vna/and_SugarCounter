@@ -49,6 +49,8 @@
     <string name="tabCounterPerPiece">Zucker/Stück</string>
     <string name="gram_unit_short">g</string>
     <string name="settings_button_faq_text">FAQ</string>
+    <string name="faq_expanded">Ausgeklappt</string>
+    <string name="faq_collapsed">Eingeklappt</string>
     <string name="settings_title_faq_text">Häufige Fragen</string>
     <string name="faq_question_one">Wofür ist diese App gedacht?</string>
     <string name="faq_answer_one">Zur Kontrolle des täglichen Zuckerkonsums durch Scannen der Lebensmittel oder eigenständiges Eintragen der Zuckerwerte.</string>

@@ -23,6 +23,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
@@ -88,8 +90,12 @@ fun FaqItem(
     faq: Faq,
     fontColor: Color,
 ) {
+    val expansionState = stringResource(if (isExpanded) R.string.faq_expanded else R.string.faq_collapsed)
     ElevatedCard(
-        modifier = Modifier.padding(vertical = 5.dp),
+        modifier =
+            Modifier
+                .padding(vertical = 5.dp)
+                .semantics { stateDescription = expansionState },
         colors = CardDefaults.elevatedCardColors(contentColor = MaterialTheme.colorScheme.primaryContainer),
         onClick = { onItemClick(faq.id) },
     ) {
