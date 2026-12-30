@@ -21,100 +21,12 @@ class ProductVM :
     KoinComponent {
     private val database by inject<AppDatabase>()
 
-    companion object {
-        private const val LETTER_A = "A"
-        private const val LETTER_B = "B"
-        private const val LETTER_C = "C"
-        private const val LETTER_D = "D"
-        private const val LETTER_E = "E"
-        private const val LETTER_F = "F"
-        private const val LETTER_G = "G"
-        private const val LETTER_H = "H"
-        private const val LETTER_I = "I"
-        private const val LETTER_J = "J"
-        private const val LETTER_K = "K"
-        private const val LETTER_L = "L"
-        private const val LETTER_M = "M"
-        private const val LETTER_N = "N"
-        private const val LETTER_O = "O"
-        private const val LETTER_P = "P"
-        private const val LETTER_Q = "Q"
-        private const val LETTER_R = "R"
-        private const val LETTER_S = "S"
-        private const val LETTER_T = "T"
-        private const val LETTER_U = "U"
-        private const val LETTER_V = "V"
-        private const val LETTER_W = "W"
-        private const val LETTER_X = "X"
-        private const val LETTER_Y = "Y"
-        private const val LETTER_Z = "Z"
-
-        private const val INDEX0 = 0
-        private const val INDEX1 = 1
-        private const val INDEX2 = 2
-        private const val INDEX3 = 3
-        private const val INDEX4 = 4
-        private const val INDEX5 = 5
-        private const val INDEX6 = 6
-        private const val INDEX7 = 7
-        private const val INDEX8 = 8
-        private const val INDEX9 = 9
-        private const val INDEX10 = 10
-        private const val INDEX11 = 11
-        private const val INDEX12 = 12
-        private const val INDEX13 = 13
-        private const val INDEX14 = 14
-        private const val INDEX15 = 15
-        private const val INDEX16 = 16
-        private const val INDEX17 = 17
-        private const val INDEX18 = 18
-        private const val INDEX19 = 19
-        private const val INDEX20 = 20
-        private const val INDEX21 = 21
-        private const val INDEX22 = 22
-        private const val INDEX23 = 23
-        private const val INDEX24 = 24
-        private const val INDEX25 = 25
-
-        private const val SCROLL_STATE_START_INDEX = 0
-    }
-
-    val letters =
-        mapOf(
-            Pair(LETTER_A, INDEX0),
-            Pair(LETTER_B, INDEX1),
-            Pair(LETTER_C, INDEX2),
-            Pair(LETTER_D, INDEX3),
-            Pair(LETTER_E, INDEX4),
-            Pair(LETTER_F, INDEX5),
-            Pair(LETTER_G, INDEX6),
-            Pair(LETTER_H, INDEX7),
-            Pair(LETTER_I, INDEX8),
-            Pair(LETTER_J, INDEX9),
-            Pair(LETTER_K, INDEX10),
-            Pair(LETTER_L, INDEX11),
-            Pair(LETTER_M, INDEX12),
-            Pair(LETTER_N, INDEX13),
-            Pair(LETTER_O, INDEX14),
-            Pair(LETTER_P, INDEX15),
-            Pair(LETTER_Q, INDEX16),
-            Pair(LETTER_R, INDEX17),
-            Pair(LETTER_S, INDEX18),
-            Pair(LETTER_T, INDEX19),
-            Pair(LETTER_U, INDEX20),
-            Pair(LETTER_V, INDEX21),
-            Pair(LETTER_W, INDEX22),
-            Pair(LETTER_X, INDEX23),
-            Pair(LETTER_Y, INDEX24),
-            Pair(LETTER_Z, INDEX25),
-        )
-
     // SateFlows: START
-    private val _products = MutableStateFlow(emptyMap<Char, List<Product>>())
-    val products = _products.asStateFlow()
+    private val _productListState = MutableStateFlow(ProductListState())
+    val productListState = _productListState.asStateFlow()
 
     private val _productListScrollState =
-        MutableStateFlow(LazyListState(SCROLL_STATE_START_INDEX, SCROLL_STATE_START_INDEX))
+        MutableStateFlow(LazyListState())
     val productListScrollState = _productListScrollState.asStateFlow()
 
     private val _scrollSearchMenuExpanded = MutableStateFlow(false)
@@ -156,9 +68,10 @@ class ProductVM :
             val sortedProducts =
                 listOfProducts
                     .filter { it.productName.isNotBlank() }
-                    .groupBy(keySelector = { it.productName.uppercase().first() })
+                    .groupBy { it.productName.uppercase().first() }
+                    .mapValues { (_, products) -> products.sortedBy { it.productName } }
                     .toSortedMap()
-            _products.value = sortedProducts
+            _productListState.value = ProductListState(firstLetterProductMap = sortedProducts)
         }
 
     init {
@@ -257,11 +170,7 @@ class ProductVM :
     fun addProductTestData() {
         viewModelScope.launch(Dispatchers.IO) {
             repeat(150) {
-                val lettersKeys = letters.keys
-                val randomLetter1 = lettersKeys.random()
-                val randomLetter2 = lettersKeys.random()
-                val randomLetter3 = lettersKeys.random()
-                val randomWord = randomLetter1 + randomLetter2 + randomLetter3
+                val randomWord = List(3) { ('A'..'Z').random() }.joinToString("")
 
                 database.appDao().insertProduct(
                     Product(

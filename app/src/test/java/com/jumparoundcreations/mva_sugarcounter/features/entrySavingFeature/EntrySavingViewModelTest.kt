@@ -460,6 +460,7 @@ class EntrySavingViewModelTest {
                 repeat(2) {
                     viewModel.onAction(EntrySavingIntents.ScanBarcode)
                     advanceUntilIdle()
+                    assertEquals("123", viewModel.entrySavingStates.value.barcodeNumber)
                     assertEquals(true, viewModel.entrySavingStates.value.showBarcodeNotFoundCard)
                 }
 
@@ -467,17 +468,20 @@ class EntrySavingViewModelTest {
                     GetEntryByApiResult.ProductFound(GramCountMode.PerHundred, "Apple", 10.0, null)
                 viewModel.onAction(EntrySavingIntents.ScanBarcode)
                 advanceUntilIdle()
+                assertEquals("123", viewModel.entrySavingStates.value.barcodeNumber)
                 assertEquals(false, viewModel.entrySavingStates.value.showBarcodeNotFoundCard)
 
                 every { mockContext.hasInternetAccess() } returns false
                 viewModel.onAction(EntrySavingIntents.ScanBarcode)
                 advanceUntilIdle()
+                assertEquals("123", viewModel.entrySavingStates.value.barcodeNumber)
                 assertEquals(true, viewModel.entrySavingStates.value.showBarcodeNotFoundCard)
 
                 coEvery { mockScanBarcodeUseCase() } returns ScanResult.FoundProductForBarcode("Pear", "456")
                 coEvery { getEntryByCategoryUseCase("Pear") } returns GetEntryByCategoryResult.NoEntryFound
                 viewModel.onAction(EntrySavingIntents.ScanBarcode)
                 advanceUntilIdle()
+                assertEquals("456", viewModel.entrySavingStates.value.barcodeNumber)
                 assertEquals(false, viewModel.entrySavingStates.value.showBarcodeNotFoundCard)
             } finally {
                 unmockkStatic(Context::hasInternetAccess)

@@ -114,7 +114,10 @@ fun Counter(
             }
 
             item {
-                ApiBarcodeCard(entrySavingViewModel = entrySavingViewModel)
+                ScannedBarcodeCard(
+                    barcodeNumber = entrySavingStates.barcodeNumber,
+                    onClear = { entrySavingViewModel.onAction(EntrySavingIntents.ClearInputFields) },
+                )
             }
 
             item {
