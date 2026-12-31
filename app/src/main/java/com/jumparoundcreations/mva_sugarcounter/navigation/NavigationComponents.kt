@@ -22,10 +22,10 @@ import com.jumparoundcreations.mva_sugarcounter.ui.components.historyUI.History
 import com.jumparoundcreations.mva_sugarcounter.ui.components.productsUI.ProductUI
 import com.jumparoundcreations.mva_sugarcounter.ui.components.settingsUI.FAQScreen
 import com.jumparoundcreations.mva_sugarcounter.ui.components.settingsUI.ImprintUI
-import com.jumparoundcreations.mva_sugarcounter.ui.components.settingsUI.OnboardingUI
 import com.jumparoundcreations.mva_sugarcounter.ui.components.settingsUI.PrivacyPolicyUI
 import com.jumparoundcreations.mva_sugarcounter.ui.components.settingsUI.SettingsThirdPartyLibrariesUI
 import com.jumparoundcreations.mva_sugarcounter.ui.components.settingsUI.TermsAndConditionsUI
+import com.jumparoundcreations.mva_sugarcounter.ui.components.settingsUI.introductionUI.IntroductionUI
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -87,8 +87,8 @@ fun NavigationGraph(
                 navController,
             )
         }
-        composable(route = NavItem.Onboarding.screenRoute) {
-            OnboardingUI(
+        composable(route = NavItem.Introduction.screenRoute) {
+            IntroductionUI(
                 navController,
             )
         }

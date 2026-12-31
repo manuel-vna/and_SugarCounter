@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
@@ -22,6 +23,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.jumparoundcreations.mva_sugarcounter.R
@@ -31,6 +39,8 @@ import com.jumparoundcreations.mva_sugarcounter.features.settingsFeature.Setting
 import com.jumparoundcreations.mva_sugarcounter.ui.components.SharedTopAppBar
 import com.jumparoundcreations.mva_sugarcounter.util.HelperMethods
 import org.koin.androidx.compose.koinViewModel
+
+private const val OPEN_FOOD_FACTS = "Open Food Facts"
 
 @Composable
 fun FAQScreen(navController: NavController) {
@@ -80,8 +90,12 @@ fun FaqItem(
     faq: Faq,
     fontColor: Color,
 ) {
+    val expansionState = stringResource(if (isExpanded) R.string.faq_expanded else R.string.faq_collapsed)
     ElevatedCard(
-        modifier = Modifier.padding(vertical = 5.dp),
+        modifier =
+            Modifier
+                .padding(vertical = 5.dp)
+                .semantics { stateDescription = expansionState },
         colors = CardDefaults.elevatedCardColors(contentColor = MaterialTheme.colorScheme.primaryContainer),
         onClick = { onItemClick(faq.id) },
     ) {
@@ -97,11 +111,30 @@ fun FaqItem(
                 modifier = Modifier.weight(1f),
                 color = fontColor,
             )
-            Icon(imageVector = Icons.Default.KeyboardArrowUp, contentDescription = null)
+            Icon(
+                imageVector = if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                contentDescription = null,
+            )
         }
         if (isExpanded) {
+            val answer = stringResource(id = faq.answer)
+            val linkColor = MaterialTheme.colorScheme.primary
             Text(
-                text = stringResource(id = faq.answer),
+                text =
+                    buildAnnotatedString {
+                        append(answer)
+                        val start = answer.indexOf(OPEN_FOOD_FACTS)
+                        if (start >= 0) {
+                            addLink(
+                                LinkAnnotation.Url(
+                                    url = "https://world.openfoodfacts.org/",
+                                    styles = TextLinkStyles(SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline)),
+                                ),
+                                start,
+                                start + OPEN_FOOD_FACTS.length,
+                            )
+                        }
+                    },
                 modifier = Modifier.padding(10.dp),
                 color = fontColor,
             )

@@ -28,6 +28,7 @@ import com.jumparoundcreations.mva_sugarcounter.features.productListDisplayingFe
 fun ScrollToSpecificLetter(
     productVM: ProductVM,
     scrollState: LazyListState,
+    firstLetters: List<Char>,
 ) {
     val scrollSearchMenuExpanded = productVM.scrollSearchMenuExpanded.collectAsState()
 
@@ -36,11 +37,12 @@ fun ScrollToSpecificLetter(
             Modifier
                 .padding(4.dp),
     ) {
-        IconButton(onClick = {
-            productVM.actionChangeScrollSearchMenuExpanded(
-                scrollSearchMenuExpanded.value.not(),
-            )
-        }) {
+        IconButton(
+            enabled = firstLetters.isNotEmpty(),
+            onClick = {
+                productVM.actionChangeScrollSearchMenuExpanded(!scrollSearchMenuExpanded.value)
+            },
+        ) {
             Icon(
                 imageVector = Icons.Default.ContentPasteSearch,
                 contentDescription = stringResource(R.string.accessibility_categories_srolling),
@@ -50,11 +52,11 @@ fun ScrollToSpecificLetter(
 
     DropdownMenu(
         modifier = Modifier.width(55.dp),
-        expanded = scrollSearchMenuExpanded.value,
+        expanded = firstLetters.isNotEmpty() && scrollSearchMenuExpanded.value,
         onDismissRequest = { productVM.actionChangeScrollSearchMenuExpanded(false) },
         offset = DpOffset(16.dp, 0.dp),
     ) {
-        productVM.letters.forEach { letter ->
+        firstLetters.forEachIndexed { index, letter ->
             DropdownMenuItem(
                 modifier = Modifier.height(40.dp),
                 text = {
@@ -62,12 +64,12 @@ fun ScrollToSpecificLetter(
                         modifier = Modifier.fillMaxWidth(),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(text = letter.key, fontSize = 16.sp)
+                        Text(text = letter.toString(), fontSize = 16.sp)
                     }
                 },
                 onClick = {
                     productVM.actionHandleProductScrollState(
-                        index = letter.value,
+                        index = index,
                         scrollState = scrollState,
                     )
                     productVM.actionChangeScrollSearchMenuExpanded(false)

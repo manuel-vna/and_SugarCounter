@@ -1,5 +1,6 @@
-package com.jumparoundcreations.mva_sugarcounter.ui.components.settingsUI
+package com.jumparoundcreations.mva_sugarcounter.ui.components.settingsUI.introductionUI
 
+import android.content.res.Configuration
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,20 +14,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.intl.Locale
 import androidx.navigation.NavController
 import com.jumparoundcreations.mva_sugarcounter.R
-import com.jumparoundcreations.mva_sugarcounter.data.AppLanguage
 import com.jumparoundcreations.mva_sugarcounter.ui.components.SharedTopAppBar
 import com.jumparoundcreations.mva_sugarcounter.ui.components.entryListUI.EmptyDataInfo
 import de.sldw.composeonboarding.ComposeOnboarding
 import de.sldw.composeonboarding.indicator.TextIndicator
 
 @Composable
-fun OnboardingUI(navController: NavController) {
-    val systemLanguage = Locale.current.language
-    val appLanguage = AppLanguage.fromCode(systemLanguage) ?: AppLanguage.ENGLISH
-
+fun IntroductionUI(navController: NavController) {
     var fontColorOnBackground: Color = Color.White
     val darkTheme: Boolean = isSystemInDarkTheme()
     if (darkTheme) {
@@ -35,7 +31,7 @@ fun OnboardingUI(navController: NavController) {
 
     val configuration = LocalConfiguration.current
     val isLandscape =
-        configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+        configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     Column {
         SharedTopAppBar(
@@ -58,10 +54,10 @@ fun OnboardingUI(navController: NavController) {
                 modifier = Modifier.consumeWindowInsets(WindowInsets.systemBars),
                 pages =
                     listOf(
-                        OnboardingPage1(appLanguage, fontColorOnBackground),
-                        OnboardingPage2(appLanguage, fontColorOnBackground),
-                        OnboardingPage3(appLanguage, fontColorOnBackground),
-                        OnboardingPage4(appLanguage, fontColorOnBackground),
+                        IntroductionPage1(fontColorOnBackground),
+                        IntroductionPage2(fontColorOnBackground),
+                        IntroductionPage3(fontColorOnBackground),
+                        IntroductionPage4(fontColorOnBackground),
                     ),
                 indicatorType = TextIndicator(),
                 onFinishPressed = { navController.popBackStack() },

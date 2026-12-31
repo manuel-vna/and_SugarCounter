@@ -248,7 +248,11 @@ class EntrySavingViewModel(
 
     private fun getEntryByCategory(category: String) {
         viewModelScope.launch {
-            when (val result = getEntryByCategoryUseCase(category)) {
+            val result = getEntryByCategoryUseCase(category)
+            // The following check prevents a potential race condition when clearing the barcode
+            // card or changing the selected category while a database lookup is still running.
+            if (entrySavingStates.value.categoryInField != category) return@launch
+            when (result) {
                 is GetEntryByCategoryResult.NoEntryFound -> {
                     _scanUiEvents.emit(value = ScanUiEvents.CategoryEditNoDataForChosenCategory)
                     _entrySavingStates.update { current ->
@@ -418,7 +422,6 @@ class EntrySavingViewModel(
                     SaveResult.Saved -> Unit
                 }
 
-                foodApiRepository.clearState()
                 actionClearInputFields()
                 _entrySavingStates.update {
                     it.copy(
@@ -463,6 +466,7 @@ class EntrySavingViewModel(
     }
 
     private fun actionClearInputFields() {
+        foodApiRepository.clearState()
         _entrySavingStates.update { current ->
             current.copy(
                 barcodeNumber = "",

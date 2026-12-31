@@ -88,7 +88,7 @@ fun SettingsPostExportBottomSheet(
                 horizontalArrangement = Arrangement.Center,
             ) {
                 Text(
-                    text = stringResource(R.string.export__pre_bottom_sheet_description),
+                    text = stringResource(R.string.export_entries_description),
                 )
             }
 

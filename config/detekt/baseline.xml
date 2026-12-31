@@ -2,7 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ComposableParamOrder:ApiBarcodeCard.kt:@Composable fun ApiBarcodeCard</ID>
     <ID>ComposableParamOrder:CounterUI.kt:@Composable fun Counter</ID>
     <ID>ComposableParamOrder:SettingsRoute.kt:@Composable fun SettingsRoute</ID>
     <ID>ComposableParamOrder:Theme.kt:@Composable fun SugarCounterTheme</ID>
@@ -19,9 +18,6 @@
     <ID>LongMethod:EntryListUI.kt:fun LazyListScope.entryListItems</ID>
     <ID>LongMethod:HistoryLineChartUI.kt:@Composable fun LineChart</ID>
     <ID>LongMethod:ProductUI.kt:@Composable fun ProductsList</ID>
-    <ID>LongMethod:SettingsIntroductionPagesUI.kt:OnboardingPage1$@Composable override fun Content</ID>
-    <ID>LongMethod:SettingsIntroductionPagesUI.kt:OnboardingPage2$@Composable override fun Content</ID>
-    <ID>MagicNumber:ApiBarcodeCard.kt:0xFFF5F5F5</ID>
     <ID>MagicNumber:AppDatabase.kt:AppDatabase.Companion.&lt;no name provided&gt;$10</ID>
     <ID>MagicNumber:AppDatabase.kt:AppDatabase.Companion.&lt;no name provided&gt;$11</ID>
     <ID>MagicNumber:AppDatabase.kt:AppDatabase.Companion.&lt;no name provided&gt;$12</ID>
@@ -71,6 +67,7 @@
     <ID>MagicNumber:InputFilters.kt:InputFilters.Companion$100.0</ID>
     <ID>MagicNumber:InputFilters.kt:InputFilters.Companion$1000.0</ID>
     <ID>MagicNumber:ProductVM.kt:ProductVM$150</ID>
+    <ID>MagicNumber:ProductVM.kt:ProductVM$3</ID>
     <ID>MagicNumber:ReuseEntryForTodayUseCase.kt:ReuseEntryForTodayUseCase$1000</ID>
     <ID>MagicNumber:SaveEntryInDatabaseUseCase.kt:SaveEntryInDatabaseUseCase$100.0</ID>
     <ID>MagicNumber:SettingsEntriesDeletion.kt:3</ID>
@@ -84,28 +81,76 @@
     <ID>MagicNumber:SettingsExportDataUI.kt:0.5f</ID>
     <ID>MagicNumber:SettingsFaqUI.kt:33</ID>
     <ID>MagicNumber:SettingsImprintUI.kt:255</ID>
+    <ID>MagicNumber:SettingsIntroductionContentUI.kt:0.08f</ID>
+    <ID>MagicNumber:SettingsIntroductionContentUI.kt:0.55f</ID>
+    <ID>MagicNumber:SettingsIntroductionContentUI.kt:0xFF493596</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.074f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.078f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.082f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.091f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.100f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.105f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.110f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.116f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.123f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.133f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.161f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.169f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.187f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.203f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.208f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.245f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.257f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.261f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.270f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.278f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.305f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.318f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.352f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.372f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.374f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.380f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.392f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.403f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.425f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.458f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.468f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.500f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.535f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.562f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.573f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.587f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.615f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.679f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.683f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.687f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.693f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.714f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.723f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.739f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.746f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.763f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.788f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.798f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.817f</ID>
+    <ID>MagicNumber:SettingsIntroductionScreenshotHints.kt:0.906f</ID>
     <ID>MagicNumber:SettingsPrivacyPolicyUI.kt:255</ID>
     <ID>MagicNumber:SettingsSharedSliderThresholdUI.kt:100f</ID>
     <ID>MagicNumber:SettingsVM.kt:SettingsVM$3</ID>
     <ID>MagicNumber:SettingsVM.kt:SettingsVM$50</ID>
+    <ID>MatchingDeclarationName:SettingsIntroductionScreenshotHints.kt:ScreenshotHint</ID>
     <ID>MaxLineLength:AppDatabase.kt:AppDatabase.Companion.&lt;no name provided&gt;$db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_category_table_category` ON `category_table` (`category`)")</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$entryList = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entriesGroupedPerDayUnfilteredHistory</ID>
     <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$entrySugar = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entryInCardItem</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$newAmount = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueAmount.toDoubleFormattedOrNull()</ID>
     <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$newCategory = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueCategory</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$newGramPerHundred = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueGramPerHundred.toDoubleFormattedOrNull()</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$newGramPerPiece = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueGramPerPiece.toDoubleFormattedOrNull()</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$newQuantity = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.valueQuantity.toDoubleFormattedOrNull()</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$oldCategory = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entryInCardItem.category</ID>
-    <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$searchFieldShown = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.searchFieldShown.not()</ID>
     <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$searchFieldText = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.searchFieldText</ID>
     <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$sugarEntryID = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entryInCardItem.id</ID>
     <ID>MaxLineLength:EntryListDisplayingViewModel.kt:EntryListDisplayingViewModel$sugarEntryType = (_entryListDisplayingStates.value as EntryListDisplayingStates.Success).data.entryInCardItem.entryType</ID>
     <ID>MaxLineLength:HelperMethods.kt:HelperMethods.Companion$fun calculateTotalGramPerDayBlockTemp: Int</ID>
+    <ID>MaxLineLength:ProductUI.kt:accessibilityNumberOfEntries + firstLetterProductMap.flatMap { it.value }.size.toString()</ID>
     <ID>MaxLineLength:ScanBarcodeUseCase.kt:ScanBarcodeUseCase$is ApiException -&gt; statusCode == CommonStatusCodes.CANCELED || statusCode == CommonStatusCodes.INTERNAL_ERROR</ID>
     <ID>MaxLineLength:ScanBarcodeUseCase.kt:ScanBarcodeUseCase$is MlKitException -&gt; errorCode == MlKitException.CODE_SCANNER_CANCELLED || errorCode == MlKitException.INTERNAL</ID>
     <ID>MaxLineLength:ScanBarcodeUseCase.kt:ScanBarcodeUseCase$val availabilityResponse = moduleInstallClient.areModulesAvailable(optionalModuleApi).await&lt;ModuleAvailabilityResponse&gt;()</ID>
-    <ID>ModifierMissing:ApiBarcodeCard.kt:@Composable fun ApiBarcodeCard</ID>
+    <ID>MaxLineLength:SettingsFaqUI.kt:styles = TextLinkStyles(SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline))</ID>
     <ID>ModifierMissing:CalendarUI.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun EntryCalendarFeature</ID>
     <ID>ModifierMissing:CounterBarcodeScannerUI.kt:@Composable fun RowScope.Barcode</ID>
     <ID>ModifierMissing:CounterBarcodeScannerUI.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun BarcodeInfoSheet</ID>
@@ -130,7 +175,7 @@
     <ID>ModifierMissing:SettingsFaqUI.kt:@Composable fun FAQScreen</ID>
     <ID>ModifierMissing:SettingsFaqUI.kt:@Composable fun FaqItem</ID>
     <ID>ModifierMissing:SettingsImprintUI.kt:@Composable fun ImprintUI</ID>
-    <ID>ModifierMissing:SettingsIntroductionUI.kt:@Composable fun OnboardingUI</ID>
+    <ID>ModifierMissing:SettingsIntroductionUI.kt:@Composable fun IntroductionUI</ID>
     <ID>ModifierMissing:SettingsPrivacyPolicyUI.kt:@Composable fun PrivacyPolicyUI</ID>
     <ID>ModifierMissing:SettingsScreen.kt:@Composable fun SettingsScreen</ID>
     <ID>ModifierMissing:SettingsSectionBoxUI.kt:@Composable fun SettingsSectionBoxUI</ID>
@@ -162,12 +207,8 @@
     <ID>TooManyFunctions:EntrySavingViewModel.kt:EntrySavingViewModel : ViewModelKoinComponent</ID>
     <ID>TooManyFunctions:SettingsVM.kt:SettingsVM : ViewModelKoinComponent</ID>
     <ID>UtilityClassWithPublicConstructor:InputFilters.kt:InputFilters</ID>
-    <ID>ViewModelForwarding:CalendarUI.kt:DayCell( sharedPrefsMain = sharedPrefsMain, entryCalendarStates = entryCalendarStates, entryCalendarViewModel = entryCalendarViewModel, day = day, onClick = { onDayClick(day) } )</ID>
     <ID>ViewModelForwarding:CalendarUI.kt:DayCell( sharedPrefsMain = sharedPrefsMain, entryCalendarStates = entryCalendarStates, entryCalendarViewModel = entryCalendarViewModel, day = day, onClick = { onDayClick(day) }, )</ID>
-    <ID>ViewModelForwarding:CalendarUI.kt:MonthPage( sharedPrefsMain = sharedPrefsMain, entryCalendarStates = entryCalendarStates, entryCalendarViewModel = entryCalendarViewModel, month = month, days = days, onDayClick = { day -&gt; println("Clicked day: ${day.date}") Log.d("EntryCalendarFeature", "Clicked day: ${day.date}") } )</ID>
     <ID>ViewModelForwarding:CalendarUI.kt:MonthPage( sharedPrefsMain = sharedPrefsMain, entryCalendarStates = entryCalendarStates, entryCalendarViewModel = entryCalendarViewModel, month = month, days = days, onDayClick = { day -&gt; println("Clicked day: ${day.date}") Log.d("EntryCalendarFeature", "Clicked day: ${day.date}") }, )</ID>
-    <ID>ViewModelForwarding:CounterUI.kt:ApiBarcodeCard(entrySavingViewModel = entrySavingViewModel)</ID>
-    <ID>ViewModelForwarding:NavigationComponents.kt:Counter( context = context, snackbarHostState = snackbarHostState, entryListDisplayingViewModel = entryListDisplayingViewModel )</ID>
     <ID>ViewModelForwarding:NavigationComponents.kt:Counter( context = context, snackbarHostState = snackbarHostState, entryListDisplayingViewModel = entryListDisplayingViewModel, )</ID>
     <ID>ViewModelForwarding:NavigationComponents.kt:History( context = context, entryListDisplayingViewModel = entryListDisplayingViewModel, )</ID>
   </CurrentIssues>

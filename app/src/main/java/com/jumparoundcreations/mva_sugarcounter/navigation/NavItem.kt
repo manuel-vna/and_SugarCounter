@@ -21,6 +21,6 @@ sealed class NavItem(
     data object Imprint :
         NavItem(R.string.about_title_imprint, "imprint")
 
-    data object Onboarding :
+    data object Introduction :
         NavItem(R.string.settings_introduction_title, "onboarding")
 }

@@ -100,7 +100,7 @@ fun SettingsUI(
                         ),
                         Pair(
                             stringResource(R.string.settings_introduction_title),
-                            { navController.navigate(NavItem.Onboarding.screenRoute) },
+                            { navController.navigate(NavItem.Introduction.screenRoute) },
                         ),
                     ),
             )
